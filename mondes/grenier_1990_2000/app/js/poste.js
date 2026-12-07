@@ -23,6 +23,8 @@ export class Poste {
     this.chaiseX0 = chaise ? chaise.position.x : 0;
     this.regard = new RegardAssis(chaise);   // P001.5.1 : sépare l'assise pivotante du piétement (en mémoire)
     this.tDeverrou = 0;
+    // V001.2 : depuis la chaise, la chaîne hi-fi peut prendre la main (branché par main.js)
+    this.autreAction = () => false; this.occupe = () => false;
     this.raycaster = new THREE.Raycaster(); this.raycaster.far = 2.0;
     this.zones = [];
     const invisible = new THREE.MeshBasicMaterial({ visible: false });
@@ -76,6 +78,7 @@ export class Poste {
   }
   // clic (souris capturée) ou touche E
   agir() {
+    if (!this.cible && this.mode === 'assis' && !this.trans) return this.autreAction();   // V001.2 : chaîne hi-fi
     if (!this.cible || this.trans) return false;
     const a = this.cible;
     if (a === 'asseoir') this.asseoir();
@@ -190,6 +193,9 @@ export class Poste {
   // ------------------------------------------------------------------ par image
   // Renvoie true si la caméra est pilotée ici (assis ou transition).
   mettreAJour(dt) {
+    const occupe = this.mode !== 'debout' && this.occupe();
+    if (occupe !== !!this._occupe) { this._occupe = occupe; this.canvas.classList.toggle('poste-actif', !occupe); if (occupe && this.cible) { this.cible = null; this._indiquer(); } this._majInterface(); }
+    if (occupe) return false;
     if (this.trans) {
       const tr = this.trans; tr.t = Math.min(1, tr.t + dt / tr.duree);
       const k = lisse(tr.t);
@@ -235,7 +241,7 @@ export class Poste {
     b.querySelector('.bp-marche').addEventListener('click', () => this.machine.appuyerAlimentation());
     // en position assise, un clic dans la scène (hors de l'écran) peut viser le bouton de la tour ou du moniteur
     window.addEventListener('pointerdown', e => {
-      if (this.mode === 'debout' || this.trans) return;
+      if (this.mode === 'debout' || this.trans || this.occupe()) return;
       if (document.pointerLockElement) return;   // regard libre : le clic est traité au centre de la vue (main.js)
       if (e.target.closest('#ecran-pentium, #bandeau-poste, #accueil, #banc, #panneau-hifi, #bandeau-hifi')) return;
       const r = this.canvas.getBoundingClientRect();
@@ -256,7 +262,7 @@ export class Poste {
       if (e.target === this.ecran.element || e.target.classList.contains('ecran-contenu')) this.agrandir();
     });
     window.addEventListener('keydown', e => {
-      if (this.mode === 'debout') return;
+      if (this.mode === 'debout' || this.occupe()) return;
       if (e.key === 'Escape') {
         e.preventDefault();
         // regard libre : Échap rend d'abord la souris (le navigateur libère la capture) ; rien d'autre
@@ -289,13 +295,13 @@ export class Poste {
   _majInterface() {
     const assis = this.mode !== 'debout';
     const libre = this.mode === 'assis' && document.pointerLockElement === this.canvas;
-    this.bandeau.hidden = !assis;
+    this.bandeau.hidden = !assis || this.occupe();
     this.bandeau.classList.toggle('regard-libre', libre);
     this.bandeau.querySelector('.bp-ecran').textContent = this.mode === 'ecran' ? '👀 Regarder autour' : '🖵 Utiliser l’écran';
     this.bandeau.querySelector('.bp-regard').hidden = this.mode !== 'assis' || libre;
     this.bandeau.querySelector('.bp-centre').hidden = this.mode !== 'assis';
     this.bandeau.querySelector('.bp-aide').innerHTML = libre
-      ? '<kbd>Souris</kbd> regarder · <kbd>Clic</kbd> sur l’écran : l’utiliser · <kbd>Q</kbd>/<kbd>D</kbd> tourner la chaise · <kbd>R</kbd> face au bureau · <kbd>Échap</kbd> libérer la souris'
+      ? '<kbd>Souris</kbd> regarder · <kbd>Clic</kbd> sur l’écran ou la chaîne hi-fi : l’utiliser · <kbd>Q</kbd>/<kbd>D</kbd> tourner la chaise · <kbd>R</kbd> face au bureau · <kbd>Échap</kbd> libérer la souris'
       : this.mode === 'assis' ? '<kbd>Clic</kbd> dans la vue : regarder autour · <kbd>Échap</kbd> se lever'
       : '<kbd>Échap</kbd> revenir d’un cran';
     document.body.classList.toggle('regard-libre', libre && !this.trans);

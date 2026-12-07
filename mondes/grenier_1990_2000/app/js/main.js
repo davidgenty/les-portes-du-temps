@@ -409,6 +409,9 @@ async function installerPentium() {
       if (p && p.catch) p.catch(echec); else setTimeout(() => { if (!verrouille()) echec(); }, 300);
     } });
   poste.hauteurDebout = () => hauteurYeux();
+  // V001.2 : assis, viser la chaîne hi-fi et cliquer (ou E) l'utilise ; Échap ramène sur la chaise
+  poste.autreAction = () => !!hifi && hifi.agir({ pos: camera.position.clone(), yaw: camera.rotation.y, pitch: camera.rotation.x });
+  poste.occupe = () => !!hifi && hifi.actif;
 }
 
 // ------------------------------------------------------------------ chaîne hi-fi (P001.4)
@@ -434,6 +437,9 @@ function boucle() {
   tPrec = tMaint;
   if (hifi) hifi.animerChaine(dt);
   const pilote = (poste ? poste.mettreAJour(dt) : false) || (hifi ? hifi.mettreAJour(dt) : false);
+  // V001.2 : assis en regard libre, la chaîne hi-fi peut être visée comme debout
+  if (pilote && hifi && !hifi.actif && poste && poste.mode === 'assis' && !poste.trans && verrouille()) hifi.viser(poste.cible);
+  else if (pilote && hifi && hifi.cible && !hifi.actif && poste && poste.mode !== 'debout') hifi.viser(true);
   if (modele && verrouille() && !pilote) {
     const av = (appuye(AVANT) ? 1 : 0) - (appuye(ARRIERE) ? 1 : 0);
     const la = (appuye(DROITE) ? 1 : 0) - (appuye(GAUCHE) ? 1 : 0);

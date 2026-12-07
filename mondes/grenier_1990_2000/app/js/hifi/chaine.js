@@ -520,8 +520,10 @@ export class ChaineHifi {
       }
     }
   }
-  agir() { if (this.cible !== 'utiliser' || this.trans) return false; this.utiliser(); return true; }
-  utiliser() {
+  // V001.2 : retour = pose de la caméra assise quand on utilise la chaîne depuis la chaise de bureau
+  agir(retour = null) { if (this.cible !== 'utiliser' || this.trans) return false; this.utiliser(retour); return true; }
+  utiliser(retour = null) {
+    this.retour = retour;
     this.cible = null; document.getElementById('indication').hidden = true;
     this.audio.activer();
     this.mode = 'facade';   // avant la libération de la souris : la visite ne se met pas en pause
@@ -543,6 +545,10 @@ export class ChaineHifi {
   seRelever() {
     if (this.mode === 'debout') return;
     this.fermerPanneau();
+    if (this.retour) {   // V001.2 : venu de la chaise, on s'y rassoit, le regard là où il était
+      const r = this.retour; this.retour = null;
+      this._aller('debout', r); this.rendreVerrou(); return;
+    }
     const J = this.joueur, g = this.grille;
     const cand = [[0.48, 2.55], [0.48, 2.25], [0.48, 2.85], [0.32, 2.0], [0.32, 3.1], [0.62, 2.0], [0.62, 3.1]];
     const p = cand.find(([x, y]) => !g || g.cercleLibre(x, y, g.rayon)) || [J.x, J.y];
@@ -676,6 +682,8 @@ export class ChaineHifi {
     this.bandeau.hidden = !actif || !!this.trans;
     document.body.classList.toggle('mode-hifi', actif);
     this.bandeau.querySelector('.bh-vue').textContent = this.mode === 'platine' ? '⇣ Façade (Tab)' : '⇡ Platine vinyle (Tab)';
+    this.bandeau.querySelector('.bh-lever').textContent = this.retour ? '⇦ Revenir à la chaise' : '⇧ Se relever';   // V001.2
+    this.bandeau.querySelector('.bp-aide').innerHTML = `<span class="nw"><kbd>Échap</kbd> ${this.retour ? 'revenir à la chaise' : 'se relever'}</span>`;
     if (!actif) { this.bulle.hidden = true; this.canvas.style.cursor = ''; }
     this._majInfo(true);
   }
