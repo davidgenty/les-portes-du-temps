@@ -8,6 +8,7 @@
 <script src="../../../moteur_commun/pont_monde.js"></script>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/menu.css">
+<link rel="stylesheet" href="css/tactile.css">
 <script type="importmap">
 { "imports": {
     "three": "./vendor/three/build/three.module.js",
@@ -148,6 +149,8 @@ document.querySelector('details.reglages-lieu').addEventListener('toggle', e => 
   if (e.target.open) e.target.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 </script>
+<!-- V001.5 : commandes au doigt, seulement sur un appareil sans souris (téléphone, tablette) -->
+<script src="js/tactile.js" data-qualite="visite.qualite" data-boutons='[{"t":"♪","code":"KeyM","l":"Musique","detail":"lecture / pause"},{"t":"TV","code":"KeyT","l":"Télécommande","detail":"devant la télévision"}]'></script>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>

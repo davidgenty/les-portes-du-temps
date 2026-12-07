@@ -100,7 +100,8 @@ function surveillerPorte(w, v, passage, declencher) {
   const cam = v.camera, toile = v.renderer.domElement, dir = cam.position.clone();
   const t0 = w.performance.now(), delai = (d.rearmement?.delai ?? 1.0) * 1000;
   let vise = false, fini = false, tVerrou = 0, id = 0;
-  const texte = `${d.texte || 'Sortir'} · clic ou E`;
+  // V001.5 : au doigt (téléphone, tablette), on touche la vue
+  const texte = `${d.texte || 'Sortir'} · ${w.document.documentElement.classList.contains('tactile') ? 'toucher' : 'clic ou E'}`;
   const verrou = () => w.document.pointerLockElement === toile;
   const surVerrou = () => { if (verrou()) tVerrou = w.performance.now(); };
   const pas = () => {

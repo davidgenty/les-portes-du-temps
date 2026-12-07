@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/win95.css">
 <link rel="stylesheet" href="css/menu.css">
+<link rel="stylesheet" href="css/tactile.css">
 <script type="importmap">
 { "imports": {
     "three": "./vendor/three/build/three.module.js",
@@ -162,6 +163,8 @@ document.querySelector('details.reglages-lieu').addEventListener('toggle', e => 
   if (e.target.open) e.target.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 </script>
+<!-- V001.5 : commandes au doigt, seulement sur un appareil sans souris (téléphone, tablette) -->
+<script src="js/tactile.js" data-qualite="grenier.qualite" data-boutons='[{"t":"⇣","code":"KeyC","l":"S’accroupir / se relever","detail":"château, figurines, Rancor"},{"t":"⇡","code":"Space","maintenir":true,"l":"Pointe des pieds","detail":"maintenir le bouton, pour voir dehors par un Velux"}]'></script>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>

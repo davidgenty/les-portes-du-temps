@@ -12,7 +12,8 @@ On ouvre la porte de l'appartement… et on se retrouve en haut de l'escalier du
 ### ▶ Visiter
 
 Le lien de la visite est indiqué dans la colonne **About** de cette page (rubrique *Website*).
-Rien à installer : un ordinateur, Chrome ou Edge, un clavier et une souris.
+Rien à installer. Sur ordinateur : Chrome ou Edge, un clavier et une souris.
+Sur téléphone ou tablette : la page le reconnaît toute seule et propose des commandes au doigt (voir plus bas).
 
 Le premier chargement télécharge environ 100 Mo : il faut donc un peu de patience. Une carte graphique,
 même modeste, rend la visite bien plus fluide.
@@ -53,6 +54,21 @@ vidéo à la même position.
 | **C** · **Espace** | s'accroupir · se hisser sur la pointe des pieds |
 | **M** · **T** | musique · télécommande de la télévision (à Bruxelles) |
 | **Échap** | pause et menu du lieu |
+
+**Sur téléphone ou tablette**, rien à choisir : la page reconnaît un appareil sans souris et affiche des commandes
+au doigt (sur ordinateur, rien ne change).
+
+| | |
+|---|---|
+| **Joystick** en bas à gauche | marcher (poussé jusqu'au bout : plus vite) |
+| **Glisser le doigt** sur la vue | regarder autour de soi |
+| **Toucher** la vue | agir sur ce que vise le point central |
+| **Boutons ronds** à droite | s'accroupir et pointe des pieds (grenier) · musique et télévision (Bruxelles) |
+| **☰** en haut à droite | pause et menu du lieu |
+
+Mieux vaut tenir le téléphone à l'horizontale. Sur téléphone, la qualité « faible » est choisie d'office (elle
+se change dans le menu). La visite reste lourde pour un téléphone : un modèle récent est conseillé, et sur
+iPhone le plein écran n'est pas disponible.
 
 ![Le menu d'un lieu](apercu/menu.jpg)
 
@@ -100,6 +116,8 @@ Cette page présente la **version en ligne**. Quelques limites, à connaître av
   page : inutile d'insister, ce n'est pas votre connexion.
 * **Un seul morceau** sur la cassette et le vinyle de la chaîne hi-fi.
 * **La radio** capte environ 200 stations en direct ; le titre du morceau en cours ne s'affiche pas.
+* **Sur téléphone**, la version au doigt est toute récente : elle a été mise au point sur un téléphone simulé.
+  Si quelque chose coince sur votre appareil, n'hésitez pas à le signaler (onglet *Issues*).
 
 La version complète, qui tourne sur mon PC avec un petit serveur local, n'a pas ces limites.
 

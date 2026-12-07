@@ -96,3 +96,5 @@ button.discret:hover, .panneau button:hover, #barre button:hover { color: var(--
 #aide-texte td { padding: 3px 8px 3px 0; vertical-align: top; border-bottom: 1px solid #241f19; }
 #fin { position: fixed; inset: 0; z-index: 50; background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: var(--ivoire-doux); }
 @media (max-width: 760px) { .lieux { grid-template-columns: 1fr; } }
+/* V001.5 : téléphone tenu en hauteur, la barre tient dans la largeur */
+@media (max-width: 560px) { #barre { gap: 6px; padding: 6px 8px; max-width: 100vw; } #barre .barre-titre { display: none; } #barre button { padding: 4px 7px; font-size: 12px; } }

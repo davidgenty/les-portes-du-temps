@@ -278,6 +278,12 @@ function brancherInterface() {
     const c = U.courant;
     $('aide-lieu').textContent = c ? c.cfg.nom : 'Accueil';
     $('aide-texte').innerHTML = c?.ad.aide ? c.ad.aide() : '<p>Choisir un lieu de départ. Les deux lieux gardent leurs commandes habituelles.</p>';
+    // V001.5 : sur un appareil sans souris (téléphone, tablette), les commandes au doigt d'abord
+    const tactile = new URLSearchParams(location.search).get('tactile') === '1' || (new URLSearchParams(location.search).get('tactile') !== '0'
+      && matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches);
+    if (tactile) $('aide-texte').insertAdjacentHTML('afterbegin', '<p><b>Au doigt</b> : joystick en bas à gauche pour marcher (poussé au bout : plus vite) · '
+      + 'glisser le doigt sur la vue pour regarder · toucher la vue pour agir sur ce que vise le point central · ☰ pour le menu. '
+      + 'Les touches citées ci-dessous ont leur bouton à l’écran.</p>');
     $('aide').hidden = false;
   };
   $('btn-aide').addEventListener('click', aide); $('btn-aide-accueil').addEventListener('click', aide);
