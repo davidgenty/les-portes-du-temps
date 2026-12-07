@@ -65,7 +65,7 @@ class Piece {
 }
 
 export class ChaineHifi {
-  static MOTIF_ANIME = /^(Cassette_[12]_·_touche_\d|Sélecteur_(FM|AM|PHONO)|Bouton_de_réglage_·_pivot_Y|Volume_·_pivot_Y|Alimentation_·_axe_de_pression_Y|Curseur_sur_la_graduation|Curseur_égaliseur_\w+|Porte_de_cassette_[12]_·_charnière_basse_X|Capot_·_pivot_des_charnières_X|Bras_de_lecture_·_pivot_horizontal_Z|Plateau_·_axe_central_Z|Vinyle_·_axe_central_Z)$/;
+  static MOTIF_ANIME = /^(Cassette_[12]_·_touche_\d|Sélecteur_(FM|AM|PHONO)|Bouton_de_réglage_·_pivot_Y|Volume_·_pivot_Y|Alimentation_·_axe_de_pression_Y|Marquage_alimentation|Curseur_sur_la_graduation|Curseur_égaliseur_\w+|Porte_de_cassette_[12]_·_charnière_basse_X|Capot_·_pivot_des_charnières_X|Bras_de_lecture_·_pivot_horizontal_Z|Plateau_·_axe_central_Z|Vinyle_·_axe_central_Z)$/;
   // pièces mobiles : à garder hors de la fusion d'affichage (main.js)
   static noeudsAnimes(modele) { const l = []; modele.traverse(o => { if (ChaineHifi.MOTIF_ANIME.test(o.name)) l.push(o); }); return l; }
 
@@ -77,7 +77,12 @@ export class ChaineHifi {
     const deplace = 0.0028;   // enfoncement d'une touche (m), vers l'intérieur de la façade (+X)
     this.touches = [1, 2].map(k => [1, 2, 3, 4, 5, 6].map(i => new Piece(n(`Cassette_${k}_·_touche_${i}`)).regler(X, X)));
     this.selecteurs = Object.fromEntries(['FM', 'AM', 'PHONO'].map(s => [s, new Piece(n('Sélecteur_' + s)).regler(X, X)]));
-    this.alim = new Piece(n('Alimentation_·_axe_de_pression_Y')).regler(X, X);
+    // V001.4 : l'interrupteur et la petite molette de volume du bas de la façade sont retirés ; POWER passe à droite
+    // des touches FM / AM / PHONO (touche de même facture, avec voyant), le volume au grand curseur de V001.3
+    for (const nom of ['Alimentation_·_axe_de_pression_Y', 'Marquage_alimentation', 'Volume_·_pivot_Y']) {
+      const o = n(nom); if (o) { o.visible = false; o.traverse(c => { c.userData.retire = true; }); }
+    }
+    this.alim = this._creerToucheAlim(n('Sélecteur_PHONO')) || new Piece(n('Alimentation_·_axe_de_pression_Y')).regler(X, X);
     this.reglage = new Piece(n('Bouton_de_réglage_·_pivot_Y')).regler(X);
     this.molVolume = new Piece(n('Volume_·_pivot_Y')).regler(X);
     this.aiguille = new Piece(n('Curseur_sur_la_graduation')).regler(X, Z);
@@ -116,8 +121,8 @@ export class ChaineHifi {
     const NOMS_TOUCHES = [['lecture', 'stop', 'retour', 'avance', 'pause', 'ejecter'], ['lecture', 'stop', 'retour', 'avance', 'pause', 'enregistrer']];
     this.touches.forEach((l, d) => l.forEach((p, i) => act(p.o, { t: 'touche', d, i, nom: NOMS_TOUCHES[d][i] })));
     for (const s in this.selecteurs) act(this.selecteurs[s].o, { t: 'selecteur', s });
-    act(this.alim.o, { t: 'alim' }); act(n('Marquage_alimentation') || this.alim.o, { t: 'alim' });
-    act(this.reglage.o, { t: 'reglage' }); act(this.molVolume.o, { t: 'volume' });
+    act(this.alim.o, { t: 'alim' }); for (const o of this.decorAlim || []) act(o, { t: 'alim' });
+    act(this.reglage.o, { t: 'reglage' });
     this.eqPieces.forEach((p, i) => act(p.o, { t: 'eq', i }));
     if (this.curVolume) for (const o of [this.curVolume.o, ...this.decorVolume]) act(o, { t: 'volume', curseur: true });   // V001.3
     racine.traverse(o => { const m = o.name.match(/^Rail_égaliseur(\d*)$/); if (m) act(o, { t: 'eq', i: m[1] ? +m[1] : 0 }); });
@@ -190,6 +195,42 @@ export class ChaineHifi {
     const z0 = zCadran(b, LIMITES[b][0]), z1 = zCadran(b, LIMITES[b][1]);
     this.reglage.poser(-((zCadran(b, f) - z0) / (z1 - z0)) * TOURS_CADRAN * 2 * Math.PI);
   }
+  // V001.4 : touche POWER à droite de PHONO : copie de la touche PHONO, un peu plus étroite (le bord de la façade
+  // est à 3 cm), sérigraphie « POWER » à la hauteur de « FM AM PHONO », voyant rouge allumé quand la chaîne marche
+  _creerToucheAlim(phono) {
+    if (!phono) return null;
+    const parent = phono.parent, w0 = phono.getWorldPosition(new THREE.Vector3());
+    const z = -2.3852, decal = new THREE.Vector3(0, 0, z - w0.z);
+    const versParent = w => parent.worldToLocal(w.clone());
+    const c = phono.clone(true); c.name = 'Touche_POWER';
+    c.position.copy(phono.position).add(versParent(w0.clone().add(decal)).sub(versParent(w0)));
+    // largeur (le long de z dans le monde) : 0,70 de la touche PHONO
+    const zl = Z.clone().applyQuaternion(phono.getWorldQuaternion(new THREE.Quaternion()).invert());
+    const ax = ['x', 'y', 'z'].reduce((m, k) => Math.abs(zl[k]) > Math.abs(zl[m]) ? k : m, 'x');
+    c.scale[ax] *= 0.70;
+    parent.add(c); c.updateMatrixWorld(true);
+    const decor = [];
+    const plaque = (geo, y, dz, mat, nom, x = 0.8076) => {
+      const m = new THREE.Mesh(geo, mat); m.name = nom;
+      m.position.copy(versParent(new THREE.Vector3(x, y, z + dz)));
+      m.quaternion.copy(parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(new THREE.Quaternion().setFromAxisAngle(Y, -Math.PI / 2)));
+      parent.add(m); m.updateMatrixWorld(true); decor.push(m); return m;
+    };
+    const cv = document.createElement('canvas'); cv.width = 256; cv.height = 80;
+    const g = cv.getContext('2d'); g.fillStyle = '#262626'; g.font = '56px "Century Gothic", Futura, "Trebuchet MS", Arial, sans-serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('POWER', 128, 44);
+    const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+    plaque(new THREE.PlaneGeometry(0.026, 0.0081), 0.7455, 0, new THREE.MeshBasicMaterial({ map: tex, transparent: true }), 'Sérigraphie_POWER');
+    // voyant : petit disque sur la face de la touche (il recule avec elle quand elle est enfoncée)
+    const b = new THREE.Box3().setFromObject(c), xFace = b.min.x - 0.0002;
+    const led = new THREE.Mesh(new THREE.CircleGeometry(0.0017, 20), new THREE.MeshBasicMaterial({ color: 0x3a0a08, toneMapped: false }));
+    led.name = 'Voyant_POWER';
+    led.position.copy(c.worldToLocal(new THREE.Vector3(xFace, 0.731, z)));
+    led.quaternion.copy(c.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(new THREE.Quaternion().setFromAxisAngle(Y, -Math.PI / 2)));
+    c.add(led); this.ledAlim = led;
+    this.decorAlim = decor;
+    return new Piece(c).regler(X, X);
+  }
   // V001.3 : grand curseur de volume, même allure que ceux de l'égaliseur (course ±1,05 cm autour de 0,7325 m)
   _creerCurseurVolume(modele10k) {
     if (!modele10k) return null;
@@ -222,6 +263,7 @@ export class ChaineHifi {
     return new Piece(c).regler(X, Y);
   }
   _poserVolume() { this.molVolume.poser(-(this.etat.volume - 0.5) * 1.6 * Math.PI);
+    if (this.ledAlim) this.ledAlim.material.color.set(this.etat.marche ? 0xff2a14 : 0x3a0a08);   // V001.4
     if (this.curVolume) this.curVolume.poser(0, (this.etat.volume * 2 - 1) * 0.0105 - (this.curVolume.pMonde.y - 0.7325)); this.audio.reglerVolume(this.etat.marche ? this.etat.volume : 0); }
   _poserTouches(d) { this.touches[d].forEach((p, i) => p.poser(0, this.decks[d].enfoncees.has(i) ? this.deplaceTouche : 0)); }
   _montrerCassette(d, oui) { for (const { o } of this.cassettePieces[d]) { o.visible = oui; o.userData.retire = !oui; } }
@@ -383,7 +425,7 @@ export class ChaineHifi {
     e.selecteur = s; if (s !== 'PHONO') e.bandeRadio = s;
     for (const dk of this.decks) if (dk.etat !== 'arret') this._stopDeck(dk, true);   // « auto-tape » : la cassette s'arrête
     this._poserSelecteurs(); this._poserAiguille(); this._sauver();
-    if (!e.marche) this.noter('La chaîne est éteinte : appuyez sur POWER (en bas à droite).');
+    if (!e.marche) this.noter('La chaîne est éteinte : appuyez sur POWER (à droite de FM / AM / PHONO).');
   }
   reglerVolume(v) { this.etat.volume = Math.max(0, Math.min(1, v)); this._poserVolume(); this._sauverPlusTard(); }
   reglerEq(i, db) { this.etat.eq[i] = Math.max(-12, Math.min(12, Math.round(db))); this._poserEq(i); this._sauverPlusTard(); }
@@ -406,7 +448,7 @@ export class ChaineHifi {
     if (nom === 'enregistrer') { this.noter('Touche d’enregistrement : rien n’est enregistré dans la visite (aucun micro, aucune capture).'); return; }
     if (nom === 'ejecter') { this.ouvrirPorte(d); return; }
     if (nom === 'stop') { if (dk.etat === 'arret' && d === 1) this.ouvrirPorte(d); else this._stopDeck(dk, false); return; }
-    if (!this.etat.marche) { this.noter('La chaîne est éteinte : appuyez sur POWER (en bas à droite).'); return; }
+    if (!this.etat.marche) { this.noter('La chaîne est éteinte : appuyez sur POWER (à droite de FM / AM / PHONO).'); return; }
     if (dk.album === null || dk.porteCible) { this.noter(dk.album === null ? `Pas de cassette dans la platine ${d ? 'B' : 'A'} : cliquez sur sa porte pour en mettre une.` : 'Refermez d’abord la porte.'); return; }
     if (nom === 'pause') {
       if (dk.etat === 'lecture') { dk.etat = 'pause'; dk.enfoncees.add(4); this.audio.lecteurs.cassette?.a.pause(); }
@@ -493,7 +535,7 @@ export class ChaineHifi {
   async poserBras(piste = 0) {
     const dq = this.disque, e = this.etat;
     if (!this.audio.activer()) return;
-    if (!e.marche) { this.noter('La chaîne est éteinte : appuyez sur POWER (en bas à droite).'); return; }
+    if (!e.marche) { this.noter('La chaîne est éteinte : appuyez sur POWER (à droite de FM / AM / PHONO).'); return; }
     if (dq.album === null) { this.noter('Pas de disque sur la platine : cliquez sur le plateau pour en poser un.'); return; }
     if (dq.etat !== 'repos') { if (dq.etat === 'lecture') this.relever(); return; }
     if (e.selecteur !== 'PHONO') { e.selecteur = 'PHONO'; this._poserSelecteurs(); this._sauver(); }
@@ -624,8 +666,7 @@ export class ChaineHifi {
       case 'selecteur': return a.s === 'PHONO' ? 'PHONO : écouter la platine vinyle' : `${a.s} : radio ${a.s === 'FM' ? '(modulation de fréquence)' : '(ondes moyennes)'}`;
       case 'alim': return e.marche ? 'POWER : éteindre la chaîne' : 'POWER : allumer la chaîne';
       case 'reglage': return 'Accord : molette de la souris ou glisser · clic : station suivante (Maj : précédente)';
-      case 'volume': return a.curseur ? `Volume ${Math.round(e.volume * 100)} % : glisser vers le haut ou le bas · clic sur la glissière · molette`
-        : `Volume ${Math.round(e.volume * 100)} % : molette de la souris ou glisser`;
+      case 'volume': return `Volume ${Math.round(e.volume * 100)} % : glisser vers le haut ou le bas · clic sur la glissière · molette`;
       case 'eq': return `Égaliseur ${['60 Hz', '150 Hz', '400 Hz', '1 kHz', '3 kHz', '10 kHz'][a.i]} : ${e.eq[a.i] > 0 ? '+' : ''}${e.eq[a.i]} dB · glisser ou molette`;
       case 'porte': return this.decks[a.d].porteCible ? `Refermer la porte ${a.d ? 'B' : 'A'}` : `Ouvrir la porte ${a.d ? 'B' : 'A'} (changer de cassette)`;
       case 'capot': return this.disque.capotCible ? 'Refermer le capot' : 'Ouvrir le capot de la platine';
@@ -728,7 +769,7 @@ export class ChaineHifi {
     if (this.bandeau.hidden && !force) return;
     const e = this.etat, src = this._sourceEntendue(); let t;
     const btn = this.bandeau.querySelector('.bh-marche'); btn.textContent = e.marche ? '⏻ Éteindre' : '⏻ Allumer';
-    if (!e.marche) t = 'Chaîne éteinte · bouton POWER en bas à droite de la façade';
+    if (!e.marche) t = 'Chaîne éteinte · touche POWER à droite de FM / AM / PHONO';
     else if (src === 'cassette') {
       const dk = this.decks.find(d => d.etat === 'lecture' || d.etat === 'pause'), al = this.albums[dk.album];
       const i = this.pisteCassette ?? 0;
