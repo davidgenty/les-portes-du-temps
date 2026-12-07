@@ -23,7 +23,7 @@ même modeste, rend la visite bien plus fluide.
 
 **Le grenier — 1990–2000.** Les boiseries, les jouets, le fort, le Rancor, les photographies de mon père au mur.
 Le Pentium 166 s'allume : BIOS, démarrage de Windows 95 reconstitué, bureau, Bloc-notes. La chaîne hi-fi
-fonctionne : cassettes, platine vinyle, égaliseur.
+fonctionne : radio FM et AM (de vraies stations, en direct), cassette, platine vinyle, égaliseur.
 
 ![Le grenier](apercu/grenier_mur.jpg)
 
@@ -98,14 +98,10 @@ Cette page présente la **version en ligne**. Quelques limites, à connaître av
 * **Internet dans le Pentium est très limité.** Internet Explorer s'ouvre, et quelques sites comme Wikipédia
   s'affichent, mais la plupart des sites (YouTube, par exemple) refusent d'apparaître à l'intérieur d'une autre
   page : inutile d'insister, ce n'est pas votre connexion.
-* **Pas de radio** sur la chaîne hi-fi.
-* **Un seul morceau** sur la chaîne hi-fi.
+* **Un seul morceau** sur la cassette et le vinyle de la chaîne hi-fi.
+* **La radio** capte environ 200 stations en direct ; le titre du morceau en cours ne s'affiche pas.
 
-Tout cela fonctionne dans la version complète, qui tourne sur mon PC avec un petit serveur local.
-
-Pour une publication publique, quelques éléments ont aussi été remplacés : les deux affiches de films du grenier
-sont devenues des affiches originales, sans marque, et l'image et les sons de démarrage de Windows 95 ne sont pas
-inclus.
+La version complète, qui tourne sur mon PC avec un petit serveur local, n'a pas ces limites.
 
 ## Technique
 
@@ -118,8 +114,11 @@ Blender et exportées en glTF. Aucun cadriciel, aucune installation : des fichie
 * Photographies murales du grenier : mon père.
 * Réalisation en collaboration avec **Claude** (Anthropic).
 * three.js © 2010–2026 Three.js Authors, licence MIT (fichier `LICENSE` inclus dans chaque dossier `vendor/three/`).
-* Windows 95 et Internet Explorer sont des marques de Microsoft ; Award BIOS, d'Award Software. Leur
-  reconstitution est un hommage. Aucun fichier d'origine de ces logiciels n'est inclus.
+* Windows 95 et Internet Explorer sont des marques de Microsoft, à qui appartiennent l'écran et le son de
+  démarrage de Windows 95 ; Award BIOS est une marque d'Award Software. Leur reconstitution est un hommage.
+* Les affiches d'*Indiana Jones* et de *Retour vers le futur* appartiennent à leurs ayants droit.
+* Les radios sont les flux publics officiels des stations, écoutés en direct.
+* Ces éléments figurent ici en souvenir, sans aucun but commercial.
 
-Les lieux, les images et la musique de ce projet sont personnels : **tous droits réservés**. Ils sont partagés
+Mes lieux, mes images et ma musique sont personnels : **tous droits réservés**. Ils sont partagés
 ici pour être visités, pas pour être réutilisés.

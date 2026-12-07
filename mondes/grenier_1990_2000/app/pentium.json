@@ -35,9 +35,9 @@
   },
   "sons": {
     "volume": 0.6,
-    "_note_fichiers": "Version publique : sons de Windows non inclus (droits de Microsoft). Emplacements facultatifs : déposer ici les sons d'époque dont vous avez le droit d'usage. S'ils manquent, la séquence continue sans eux.",
-    "demarrage_windows": "",
-    "arret_windows": "",
+    "_note_fichiers": "Emplacements facultatifs : déposer ici les sons d'époque dont vous avez le droit d'usage. S'ils manquent, la séquence continue sans eux.",
+    "demarrage_windows": "assets/pentium/sons/demarrage_windows95.wav",
+    "arret_windows": "assets/pentium/sons/arret_windows95.wav",
     "_note_haut_parleurs": "Les sons de Windows sortent des deux enceintes multimédias posées de part et d'autre du moniteur (coordonnées Blender x, y, z).",
     "haut_parleurs": { "gauche": [-0.664, 2.236, 0.847], "droite": [-0.665, 2.842, 0.847] }
   },

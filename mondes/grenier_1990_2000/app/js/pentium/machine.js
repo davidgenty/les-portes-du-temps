@@ -18,7 +18,7 @@ export class Machine {
     const c = ecran.contenu;
     this.bios = new Bios(c, config, sons);
     this.splash = document.createElement('div'); this.splash.className = 'w95-splash'; this.splash.hidden = true;
-    this.splash.innerHTML = `<img src="${base}assets/pentium/demarrage_ciel.svg" alt="" draggable="false"><div class="w95-splash-barre"></div><div class="w95-splash-texte"></div>`;
+    this.splash.innerHTML = `<img src="${base}assets/pentium/windows95_demarrage.webp" alt="" draggable="false"><div class="w95-splash-barre"></div><div class="w95-splash-texte"></div>`;
     this.fin = document.createElement('div'); this.fin.className = 'w95-fin'; this.fin.hidden = true;
     this.fin.innerHTML = '<p>Vous pouvez maintenant éteindre votre ordinateur.</p>';
     c.append(this.splash, this.fin);

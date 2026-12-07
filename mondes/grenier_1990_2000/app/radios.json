@@ -1,4 +1,1621 @@
 {
- "_note": "Version en ligne : la radio demande le serveur local de la version complète ; aucune station ici.",
- "stations": []
+ "_note": "Version en ligne : flux officiels publics lus directement (sans relais) ; seules les stations qui l'autorisent sont gardées (202 sur 210, vérifiées le 7 décembre 2026).",
+ "stations": [
+  {
+   "id": 1,
+   "nom": "France Inter",
+   "groupe": "Radio France",
+   "bande": "FM",
+   "frequence": 87.8,
+   "url": "https://icecast.radiofrance.fr/franceinter-midfi.mp3"
+  },
+  {
+   "id": 2,
+   "nom": "Générations",
+   "groupe": "Indépendante",
+   "bande": "FM",
+   "frequence": 88.2,
+   "url": "https://generationfm.ice.infomaniak.ch/generationfm-high.mp3"
+  },
+  {
+   "id": 3,
+   "nom": "TSF Jazz",
+   "groupe": "Indépendante",
+   "bande": "FM",
+   "frequence": 89.9,
+   "url": "https://tsfjazz.ice.infomaniak.ch/tsfjazz-high.mp3"
+  },
+  {
+   "id": 4,
+   "nom": "Nostalgie",
+   "groupe": "NRJ Group",
+   "bande": "FM",
+   "frequence": 90.4,
+   "url": "https://streaming.nrjaudio.fm/oug7girb92oc"
+  },
+  {
+   "id": 5,
+   "nom": "Chérie FM",
+   "groupe": "NRJ Group",
+   "bande": "FM",
+   "frequence": 91.3,
+   "url": "https://streaming.nrjaudio.fm/ou2n2epw5hs7"
+  },
+  {
+   "id": 6,
+   "nom": "France Musique",
+   "groupe": "Radio France",
+   "bande": "FM",
+   "frequence": 91.7,
+   "url": "https://icecast.radiofrance.fr/francemusique-midfi.mp3"
+  },
+  {
+   "id": 7,
+   "nom": "Mouv'",
+   "groupe": "Radio France",
+   "bande": "FM",
+   "frequence": 92.1,
+   "url": "https://icecast.radiofrance.fr/mouv-midfi.mp3"
+  },
+  {
+   "id": 8,
+   "nom": "France Culture",
+   "groupe": "Radio France",
+   "bande": "FM",
+   "frequence": 93.5,
+   "url": "https://icecast.radiofrance.fr/franceculture-midfi.mp3"
+  },
+  {
+   "id": 10,
+   "nom": "Radio Orient",
+   "groupe": "Indépendante",
+   "bande": "FM",
+   "frequence": 94.3,
+   "url": "https://stream.rcs.revma.com/7hnrkawf4p8uv.mp3"
+  },
+  {
+   "id": 11,
+   "nom": "Radio Courtoisie",
+   "groupe": "Indépendante",
+   "bande": "FM",
+   "frequence": 95.6,
+   "url": "https://ice.creacast.com/radio-courtoisie"
+  },
+  {
+   "id": 12,
+   "nom": "Skyrock",
+   "groupe": "Skyrock",
+   "bande": "FM",
+   "frequence": 96.0,
+   "url": "https://icecast.skyrock.net/s/natio_mp3_128k"
+  },
+  {
+   "id": 13,
+   "nom": "BFM Business",
+   "groupe": "RMC BFM",
+   "bande": "FM",
+   "frequence": 96.4,
+   "url": "https://audio.bfmtv.com/bfmbusiness_128.mp3"
+  },
+  {
+   "id": 14,
+   "nom": "Voltage",
+   "groupe": "Indépendante",
+   "bande": "FM",
+   "frequence": 96.9,
+   "url": "https://start-voltage.ice.infomaniak.ch/start-voltage-high.mp3"
+  },
+  {
+   "id": 15,
+   "nom": "Rire & Chansons",
+   "groupe": "NRJ Group",
+   "bande": "FM",
+   "frequence": 97.4,
+   "url": "https://streaming.nrjaudio.fm/ousguym4z85f"
+  },
+  {
+   "id": 16,
+   "nom": "Jazz Radio",
+   "groupe": "Indépendante",
+   "bande": "FM",
+   "frequence": 97.7,
+   "url": "https://jazzradio.ice.infomaniak.ch/jazzradio-high.mp3"
+  },
+  {
+   "id": 17,
+   "nom": "Radio FG",
+   "groupe": "Indépendante",
+   "bande": "FM",
+   "frequence": 98.2,
+   "url": "https://radiofg.impek.com/fg"
+  },
+  {
+   "id": 18,
+   "nom": "Radio Alfa",
+   "groupe": "Indépendante",
+   "bande": "FM",
+   "frequence": 98.6,
+   "url": "https://stream.rcs.revma.com/amrbkhqtkm0uv"
+  },
+  {
+   "id": 19,
+   "nom": "Latina",
+   "groupe": "Indépendante",
+   "bande": "FM",
+   "frequence": 99.0,
+   "url": "https://start-latina.ice.infomaniak.ch/start-latina-high.mp3"
+  },
+  {
+   "id": 20,
+   "nom": "Sud Radio",
+   "groupe": "Indépendante",
+   "bande": "FM",
+   "frequence": 99.9,
+   "url": "https://start-sud.ice.infomaniak.ch/start-sud-high.mp3"
+  },
+  {
+   "id": 21,
+   "nom": "NRJ",
+   "groupe": "NRJ Group",
+   "bande": "FM",
+   "frequence": 100.3,
+   "url": "https://scdn.nrjaudio.fm/adwz2/fr/30001/mp3_128.mp3"
+  },
+  {
+   "id": 22,
+   "nom": "Radio Notre Dame",
+   "groupe": "Indépendante",
+   "bande": "FM",
+   "frequence": 100.7,
+   "url": "https://windu.radionotredame.net/RadioNotreDame-Fm.mp3"
+  },
+  {
+   "id": 23,
+   "nom": "Radio Classique",
+   "groupe": "Les Échos",
+   "bande": "FM",
+   "frequence": 101.1,
+   "url": "https://radioclassique.ice.infomaniak.ch/radioclassique-high.mp3"
+  },
+  {
+   "id": 24,
+   "nom": "Radio Nova",
+   "groupe": "Nova",
+   "bande": "FM",
+   "frequence": 101.5,
+   "url": "https://novazz.ice.infomaniak.ch/novazz-128.mp3"
+  },
+  {
+   "id": 25,
+   "nom": "Fun Radio",
+   "groupe": "RTL",
+   "bande": "FM",
+   "frequence": 101.9,
+   "url": "https://icecast.funradio.fr/fun-1-44-128"
+  },
+  {
+   "id": 26,
+   "nom": "OÜI FM",
+   "groupe": "Indépendante",
+   "bande": "FM",
+   "frequence": 102.3,
+   "url": "https://ouifm.ice.infomaniak.ch/ouifm-high.mp3"
+  },
+  {
+   "id": 27,
+   "nom": "RMC",
+   "groupe": "RMC BFM",
+   "bande": "FM",
+   "frequence": 103.1,
+   "url": "https://audio.bfmtv.com/rmcradio_128.mp3"
+  },
+  {
+   "id": 28,
+   "nom": "Europe 2",
+   "groupe": "Lagardère",
+   "bande": "FM",
+   "frequence": 103.5,
+   "url": "https://europe2.lmn.fm/europe2.mp3"
+  },
+  {
+   "id": 29,
+   "nom": "RFM",
+   "groupe": "Lagardère",
+   "bande": "FM",
+   "frequence": 103.9,
+   "url": "https://stream.rfm.fr/rfm.mp3"
+  },
+  {
+   "id": 30,
+   "nom": "RTL",
+   "groupe": "RTL",
+   "bande": "FM",
+   "frequence": 104.3,
+   "url": "https://icecast.rtl.fr/rtl-1-44-128"
+  },
+  {
+   "id": 31,
+   "nom": "Europe 1",
+   "groupe": "Lagardère",
+   "bande": "FM",
+   "frequence": 104.7,
+   "url": "https://stream.europe1.fr/europe1.mp3"
+  },
+  {
+   "id": 32,
+   "nom": "FIP",
+   "groupe": "Radio France",
+   "bande": "FM",
+   "frequence": 105.1,
+   "url": "https://icecast.radiofrance.fr/fip-midfi.mp3"
+  },
+  {
+   "id": 33,
+   "nom": "franceinfo",
+   "groupe": "Radio France",
+   "bande": "FM",
+   "frequence": 105.5,
+   "url": "https://icecast.radiofrance.fr/franceinfo-midfi.mp3"
+  },
+  {
+   "id": 34,
+   "nom": "RTL2",
+   "groupe": "RTL",
+   "bande": "FM",
+   "frequence": 105.9,
+   "url": "https://icecast.rtl2.fr/rtl2-1-44-128"
+  },
+  {
+   "id": 35,
+   "nom": "Beur FM",
+   "groupe": "Indépendante",
+   "bande": "FM",
+   "frequence": 106.7,
+   "url": "https://beurfm.ice.infomaniak.ch/beurfm-high.mp3"
+  },
+  {
+   "id": 36,
+   "nom": "ici Paris",
+   "groupe": "Radio France",
+   "bande": "FM",
+   "frequence": 107.1,
+   "url": "https://icecast.radiofrance.fr/fb1071-midfi.mp3"
+  },
+  {
+   "id": 37,
+   "nom": "Africa Radio",
+   "groupe": "Indépendante",
+   "bande": "FM",
+   "frequence": 107.5,
+   "url": "https://african1paris.ice.infomaniak.ch/african1paris-128.mp3"
+  },
+  {
+   "id": 38,
+   "nom": "FIP Groove",
+   "groupe": "Radio France",
+   "bande": "AM",
+   "frequence": 540,
+   "url": "https://icecast.radiofrance.fr/fipgroove-midfi.mp3"
+  },
+  {
+   "id": 39,
+   "nom": "FIP Hip-Hop",
+   "groupe": "Radio France",
+   "bande": "AM",
+   "frequence": 546,
+   "url": "https://icecast.radiofrance.fr/fiphiphop-midfi.mp3"
+  },
+  {
+   "id": 40,
+   "nom": "FIP Jazz",
+   "groupe": "Radio France",
+   "bande": "AM",
+   "frequence": 552,
+   "url": "https://icecast.radiofrance.fr/fipjazz-midfi.mp3"
+  },
+  {
+   "id": 41,
+   "nom": "FIP Metal",
+   "groupe": "Radio France",
+   "bande": "AM",
+   "frequence": 558,
+   "url": "https://icecast.radiofrance.fr/fipmetal-midfi.mp3"
+  },
+  {
+   "id": 42,
+   "nom": "FIP Monde",
+   "groupe": "Radio France",
+   "bande": "AM",
+   "frequence": 565,
+   "url": "https://icecast.radiofrance.fr/fipworld-midfi.mp3"
+  },
+  {
+   "id": 43,
+   "nom": "FIP Nouveautés",
+   "groupe": "Radio France",
+   "bande": "AM",
+   "frequence": 571,
+   "url": "https://icecast.radiofrance.fr/fipnouveautes-midfi.mp3"
+  },
+  {
+   "id": 44,
+   "nom": "FIP Pop",
+   "groupe": "Radio France",
+   "bande": "AM",
+   "frequence": 577,
+   "url": "https://icecast.radiofrance.fr/fippop-midfi.mp3"
+  },
+  {
+   "id": 45,
+   "nom": "FIP Reggae",
+   "groupe": "Radio France",
+   "bande": "AM",
+   "frequence": 583,
+   "url": "https://icecast.radiofrance.fr/fipreggae-midfi.mp3"
+  },
+  {
+   "id": 46,
+   "nom": "FIP Rock",
+   "groupe": "Radio France",
+   "bande": "AM",
+   "frequence": 589,
+   "url": "https://icecast.radiofrance.fr/fiprock-midfi.mp3"
+  },
+  {
+   "id": 47,
+   "nom": "FIP Sacré français !",
+   "groupe": "Radio France",
+   "bande": "AM",
+   "frequence": 595,
+   "url": "https://icecast.radiofrance.fr/fipsacrefrancais-midfi.mp3"
+  },
+  {
+   "id": 48,
+   "nom": "FIP Électro",
+   "groupe": "Radio France",
+   "bande": "AM",
+   "frequence": 602,
+   "url": "https://icecast.radiofrance.fr/fipelectro-midfi.mp3"
+  },
+  {
+   "id": 49,
+   "nom": "France Musique Baroque",
+   "groupe": "Radio France",
+   "bande": "AM",
+   "frequence": 608,
+   "url": "https://icecast.radiofrance.fr/francemusiquebaroque-midfi.mp3"
+  },
+  {
+   "id": 50,
+   "nom": "France Musique Classique Easy",
+   "groupe": "Radio France",
+   "bande": "AM",
+   "frequence": 614,
+   "url": "https://icecast.radiofrance.fr/francemusiqueeasyclassique-midfi.mp3"
+  },
+  {
+   "id": 51,
+   "nom": "France Musique Classique Plus",
+   "groupe": "Radio France",
+   "bande": "AM",
+   "frequence": 620,
+   "url": "https://icecast.radiofrance.fr/francemusiqueclassiqueplus-midfi.mp3"
+  },
+  {
+   "id": 52,
+   "nom": "France Musique Concerts",
+   "groupe": "Radio France",
+   "bande": "AM",
+   "frequence": 626,
+   "url": "https://icecast.radiofrance.fr/francemusiqueconcertsradiofrance-midfi.mp3"
+  },
+  {
+   "id": 53,
+   "nom": "France Musique Films",
+   "groupe": "Radio France",
+   "bande": "AM",
+   "frequence": 632,
+   "url": "https://icecast.radiofrance.fr/francemusiquelabo-midfi.mp3"
+  },
+  {
+   "id": 54,
+   "nom": "France Musique La Jazz",
+   "groupe": "Radio France",
+   "bande": "AM",
+   "frequence": 639,
+   "url": "https://icecast.radiofrance.fr/francemusiquelajazz-midfi.mp3"
+  },
+  {
+   "id": 55,
+   "nom": "France Musique Opéra",
+   "groupe": "Radio France",
+   "bande": "AM",
+   "frequence": 645,
+   "url": "https://icecast.radiofrance.fr/francemusiqueopera-midfi.mp3"
+  },
+  {
+   "id": 56,
+   "nom": "ici Alsace",
+   "groupe": "Radio France (ici)",
+   "bande": "AM",
+   "frequence": 651,
+   "url": "https://icecast.radiofrance.fr/fbalsace-midfi.mp3"
+  },
+  {
+   "id": 57,
+   "nom": "ici Armorique",
+   "groupe": "Radio France (ici)",
+   "bande": "AM",
+   "frequence": 657,
+   "url": "https://icecast.radiofrance.fr/fbarmorique-midfi.mp3"
+  },
+  {
+   "id": 58,
+   "nom": "ici Auxerre",
+   "groupe": "Radio France (ici)",
+   "bande": "AM",
+   "frequence": 663,
+   "url": "https://icecast.radiofrance.fr/fbauxerre-midfi.mp3"
+  },
+  {
+   "id": 59,
+   "nom": "ici Azur",
+   "groupe": "Radio France (ici)",
+   "bande": "AM",
+   "frequence": 669,
+   "url": "https://icecast.radiofrance.fr/fbazur-midfi.mp3"
+  },
+  {
+   "id": 60,
+   "nom": "ici Belfort-Montbéliard",
+   "groupe": "Radio France (ici)",
+   "bande": "AM",
+   "frequence": 676,
+   "url": "https://icecast.radiofrance.fr/fbbelfort-midfi.mp3"
+  },
+  {
+   "id": 61,
+   "nom": "ici Berry",
+   "groupe": "Radio France (ici)",
+   "bande": "AM",
+   "frequence": 682,
+   "url": "https://icecast.radiofrance.fr/fbberry-midfi.mp3"
+  },
+  {
+   "id": 62,
+   "nom": "ici Besançon",
+   "groupe": "Radio France (ici)",
+   "bande": "AM",
+   "frequence": 688,
+   "url": "https://icecast.radiofrance.fr/fbbesancon-midfi.mp3"
+  },
+  {
+   "id": 63,
+   "nom": "ici Bourgogne",
+   "groupe": "Radio France (ici)",
+   "bande": "AM",
+   "frequence": 694,
+   "url": "https://icecast.radiofrance.fr/fbbourgogne-midfi.mp3"
+  },
+  {
+   "id": 64,
+   "nom": "ici Breizh Izel",
+   "groupe": "Radio France (ici)",
+   "bande": "AM",
+   "frequence": 700,
+   "url": "https://icecast.radiofrance.fr/fbbreizizel-midfi.mp3"
+  },
+  {
+   "id": 65,
+   "nom": "ici Champagne-Ardenne",
+   "groupe": "Radio France (ici)",
+   "bande": "AM",
+   "frequence": 706,
+   "url": "https://icecast.radiofrance.fr/fbchampagne-midfi.mp3"
+  },
+  {
+   "id": 66,
+   "nom": "ici Cotentin",
+   "groupe": "Radio France (ici)",
+   "bande": "AM",
+   "frequence": 713,
+   "url": "https://icecast.radiofrance.fr/fbcotentin-midfi.mp3"
+  },
+  {
+   "id": 67,
+   "nom": "ici Creuse",
+   "groupe": "Radio France (ici)",
+   "bande": "AM",
+   "frequence": 719,
+   "url": "https://icecast.radiofrance.fr/fbcreuse-midfi.mp3"
+  },
+  {
+   "id": 68,
+   "nom": "ici Drôme Ardèche",
+   "groupe": "Radio France (ici)",
+   "bande": "AM",
+   "frequence": 725,
+   "url": "https://icecast.radiofrance.fr/fbdromeardeche-midfi.mp3"
+  },
+  {
+   "id": 69,
+   "nom": "ici Elsass",
+   "groupe": "Radio France (ici)",
+   "bande": "AM",
+   "frequence": 731,
+   "url": "https://icecast.radiofrance.fr/fbelsass-midfi.mp3"
+  },
+  {
+   "id": 70,
+   "nom": "ici Gard Lozère",
+   "groupe": "Radio France (ici)",
+   "bande": "AM",
+   "frequence": 737,
+   "url": "https://icecast.radiofrance.fr/fbgardlozere-midfi.mp3"
+  },
+  {
+   "id": 71,
+   "nom": "ici Gascogne",
+   "groupe": "Radio France (ici)",
+   "bande": "AM",
+   "frequence": 743,
+   "url": "https://icecast.radiofrance.fr/fbgascogne-midfi.mp3"
+  },
+  {
+   "id": 72,
+   "nom": "ici Gironde",
+   "groupe": "Radio France (ici)",
+   "bande": "AM",
+   "frequence": 750,
+   "url": "https://icecast.radiofrance.fr/fbgironde-midfi.mp3"
+  },
+  {
+   "id": 73,
+   "nom": "ici Hérault",
+   "groupe": "Radio France (ici)",
+   "bande": "AM",
+   "frequence": 756,
+   "url": "https://icecast.radiofrance.fr/fbherault-midfi.mp3"
+  },
+  {
+   "id": 74,
+   "nom": "ici Isère",
+   "groupe": "Radio France (ici)",
+   "bande": "AM",
+   "frequence": 762,
+   "url": "https://icecast.radiofrance.fr/fbisere-midfi.mp3"
+  },
+  {
+   "id": 75,
+   "nom": "ici La Rochelle",
+   "groupe": "Radio France (ici)",
+   "bande": "AM",
+   "frequence": 768,
+   "url": "https://icecast.radiofrance.fr/fblarochelle-midfi.mp3"
+  },
+  {
+   "id": 76,
+   "nom": "ici Limousin",
+   "groupe": "Radio France (ici)",
+   "bande": "AM",
+   "frequence": 774,
+   "url": "https://icecast.radiofrance.fr/fblimousin-midfi.mp3"
+  },
+  {
+   "id": 77,
+   "nom": "ici Loire Océan",
+   "groupe": "Radio France (ici)",
+   "bande": "AM",
+   "frequence": 780,
+   "url": "https://icecast.radiofrance.fr/fbloireocean-midfi.mp3"
+  },
+  {
+   "id": 78,
+   "nom": "ici Lorraine Nord",
+   "groupe": "Radio France (ici)",
+   "bande": "AM",
+   "frequence": 787,
+   "url": "https://icecast.radiofrance.fr/fblorrainenord-midfi.mp3"
+  },
+  {
+   "id": 79,
+   "nom": "ici Maine",
+   "groupe": "Radio France (ici)",
+   "bande": "AM",
+   "frequence": 793,
+   "url": "https://icecast.radiofrance.fr/fbmaine-midfi.mp3"
+  },
+  {
+   "id": 80,
+   "nom": "ici Mayenne",
+   "groupe": "Radio France (ici)",
+   "bande": "AM",
+   "frequence": 799,
+   "url": "https://icecast.radiofrance.fr/fbmayenne-midfi.mp3"
+  },
+  {
+   "id": 81,
+   "nom": "ici Nord",
+   "groupe": "Radio France (ici)",
+   "bande": "AM",
+   "frequence": 805,
+   "url": "https://icecast.radiofrance.fr/fbnord-midfi.mp3"
+  },
+  {
+   "id": 82,
+   "nom": "ici Normandie (Caen)",
+   "groupe": "Radio France (ici)",
+   "bande": "AM",
+   "frequence": 811,
+   "url": "https://icecast.radiofrance.fr/fbbassenormandie-midfi.mp3"
+  },
+  {
+   "id": 83,
+   "nom": "ici Normandie (Rouen)",
+   "groupe": "Radio France (ici)",
+   "bande": "AM",
+   "frequence": 817,
+   "url": "https://icecast.radiofrance.fr/fbhautenormandie-midfi.mp3"
+  },
+  {
+   "id": 84,
+   "nom": "ici Occitanie",
+   "groupe": "Radio France (ici)",
+   "bande": "AM",
+   "frequence": 823,
+   "url": "https://icecast.radiofrance.fr/fbtoulouse-midfi.mp3"
+  },
+  {
+   "id": 85,
+   "nom": "ici Orléans",
+   "groupe": "Radio France (ici)",
+   "bande": "AM",
+   "frequence": 830,
+   "url": "https://icecast.radiofrance.fr/fborleans-midfi.mp3"
+  },
+  {
+   "id": 86,
+   "nom": "ici Pays Basque",
+   "groupe": "Radio France (ici)",
+   "bande": "AM",
+   "frequence": 836,
+   "url": "https://icecast.radiofrance.fr/fbpaysbasque-midfi.mp3"
+  },
+  {
+   "id": 87,
+   "nom": "ici Pays d'Auvergne",
+   "groupe": "Radio France (ici)",
+   "bande": "AM",
+   "frequence": 842,
+   "url": "https://icecast.radiofrance.fr/fbpaysdauvergne-midfi.mp3"
+  },
+  {
+   "id": 88,
+   "nom": "ici Pays de Savoie",
+   "groupe": "Radio France (ici)",
+   "bande": "AM",
+   "frequence": 848,
+   "url": "https://icecast.radiofrance.fr/fbpaysdesavoie-midfi.mp3"
+  },
+  {
+   "id": 89,
+   "nom": "ici Picardie",
+   "groupe": "Radio France (ici)",
+   "bande": "AM",
+   "frequence": 854,
+   "url": "https://icecast.radiofrance.fr/fbpicardie-midfi.mp3"
+  },
+  {
+   "id": 90,
+   "nom": "ici Poitou",
+   "groupe": "Radio France (ici)",
+   "bande": "AM",
+   "frequence": 860,
+   "url": "https://icecast.radiofrance.fr/fbpoitou-midfi.mp3"
+  },
+  {
+   "id": 91,
+   "nom": "ici Provence",
+   "groupe": "Radio France (ici)",
+   "bande": "AM",
+   "frequence": 867,
+   "url": "https://icecast.radiofrance.fr/fbprovence-midfi.mp3"
+  },
+  {
+   "id": 92,
+   "nom": "ici Périgord",
+   "groupe": "Radio France (ici)",
+   "bande": "AM",
+   "frequence": 873,
+   "url": "https://icecast.radiofrance.fr/fbperigord-midfi.mp3"
+  },
+  {
+   "id": 93,
+   "nom": "ici Roussillon",
+   "groupe": "Radio France (ici)",
+   "bande": "AM",
+   "frequence": 879,
+   "url": "https://icecast.radiofrance.fr/fbroussillon-midfi.mp3"
+  },
+  {
+   "id": 94,
+   "nom": "ici Sud Lorraine",
+   "groupe": "Radio France (ici)",
+   "bande": "AM",
+   "frequence": 885,
+   "url": "https://icecast.radiofrance.fr/fbsudlorraine-midfi.mp3"
+  },
+  {
+   "id": 95,
+   "nom": "ici Touraine",
+   "groupe": "Radio France (ici)",
+   "bande": "AM",
+   "frequence": 891,
+   "url": "https://icecast.radiofrance.fr/fbtouraine-midfi.mp3"
+  },
+  {
+   "id": 96,
+   "nom": "ici Vaucluse",
+   "groupe": "Radio France (ici)",
+   "bande": "AM",
+   "frequence": 897,
+   "url": "https://icecast.radiofrance.fr/fbvaucluse-midfi.mp3"
+  },
+  {
+   "id": 97,
+   "nom": "RFI Afrique",
+   "groupe": "France Médias Monde",
+   "bande": "AM",
+   "frequence": 904,
+   "url": "https://rfiafrique64k.ice.infomaniak.ch/rfiafrique-64.mp3"
+  },
+  {
+   "id": 98,
+   "nom": "RFI Monde",
+   "groupe": "France Médias Monde",
+   "bande": "AM",
+   "frequence": 910,
+   "url": "https://rfimonde64k.ice.infomaniak.ch/rfimonde-64.mp3"
+  },
+  {
+   "id": 99,
+   "nom": "Alouette",
+   "groupe": "Indépendante",
+   "bande": "AM",
+   "frequence": 916,
+   "url": "https://alouette.ice.infomaniak.ch/alouette-high.mp3"
+  },
+  {
+   "id": 101,
+   "nom": "Chante France",
+   "groupe": "Indépendante",
+   "bande": "AM",
+   "frequence": 928,
+   "url": "https://chantefrance.ice.infomaniak.ch/chantefrance-128.mp3"
+  },
+  {
+   "id": 102,
+   "nom": "Galaxie FM",
+   "groupe": "Indépendante",
+   "bande": "AM",
+   "frequence": 934,
+   "url": "https://listen.radioking.com/radio/15684/stream/29075"
+  },
+  {
+   "id": 103,
+   "nom": "Hit West",
+   "groupe": "Indépendante",
+   "bande": "AM",
+   "frequence": 941,
+   "url": "https://stream.rcs.revma.com/rdma79x0am3vv"
+  },
+  {
+   "id": 104,
+   "nom": "M Radio",
+   "groupe": "Indépendante",
+   "bande": "AM",
+   "frequence": 947,
+   "url": "https://mfm.ice.infomaniak.ch/mfm-128.mp3"
+  },
+  {
+   "id": 105,
+   "nom": "Radio Espace",
+   "groupe": "Indépendante",
+   "bande": "AM",
+   "frequence": 953,
+   "url": "https://radioespace.ice.infomaniak.ch/radioespace-high.mp3"
+  },
+  {
+   "id": 106,
+   "nom": "Radio Meuh",
+   "groupe": "Indépendante",
+   "bande": "AM",
+   "frequence": 959,
+   "url": "https://radiomeuh.ice.infomaniak.ch/radiomeuh-128.mp3"
+  },
+  {
+   "id": 107,
+   "nom": "Radio Monaco",
+   "groupe": "Indépendante",
+   "bande": "AM",
+   "frequence": 965,
+   "url": "https://radiomonaco.ice.infomaniak.ch/radiomonaco-128.mp3"
+  },
+  {
+   "id": 108,
+   "nom": "Radio Scoop",
+   "groupe": "Indépendante",
+   "bande": "AM",
+   "frequence": 971,
+   "url": "https://radioscoopclermont-ferrand.ice.infomaniak.ch/radioscoop-clermont-128.mp3"
+  },
+  {
+   "id": 109,
+   "nom": "Radio Star",
+   "groupe": "Indépendante",
+   "bande": "AM",
+   "frequence": 978,
+   "url": "https://radiostar.ice.infomaniak.ch/radiostar-128.mp3"
+  },
+  {
+   "id": 110,
+   "nom": "Sweet FM",
+   "groupe": "Indépendante",
+   "bande": "AM",
+   "frequence": 984,
+   "url": "https://stream.rcs.revma.com/xa83pt9rtk3vv"
+  },
+  {
+   "id": 111,
+   "nom": "Swigg",
+   "groupe": "Indépendante",
+   "bande": "AM",
+   "frequence": 990,
+   "url": "https://start-adofm.ice.infomaniak.ch/start-adofm-high.mp3"
+  },
+  {
+   "id": 112,
+   "nom": "Tendance Ouest",
+   "groupe": "Indépendante",
+   "bande": "AM",
+   "frequence": 996,
+   "url": "https://tendanceouest-calvados.ice.infomaniak.ch/caen.mp3"
+  },
+  {
+   "id": 113,
+   "nom": "Virage Radio",
+   "groupe": "Indépendante",
+   "bande": "AM",
+   "frequence": 1002,
+   "url": "https://virageradio.ice.infomaniak.ch/virageradio-high.mp3"
+  },
+  {
+   "id": 114,
+   "nom": "Wit FM",
+   "groupe": "Indépendante",
+   "bande": "AM",
+   "frequence": 1008,
+   "url": "https://start-witfm.ice.infomaniak.ch/start-witfm-high.mp3"
+  },
+  {
+   "id": 115,
+   "nom": "Évasion",
+   "groupe": "Indépendante",
+   "bande": "AM",
+   "frequence": 1015,
+   "url": "https://evasion78n.ice.infomaniak.ch/evasion78n-128.mp3"
+  },
+  {
+   "id": 116,
+   "nom": "100% Radio 80",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1021,
+   "url": "https://100radio-80.ice.infomaniak.ch/100radio-80-128.mp3"
+  },
+  {
+   "id": 117,
+   "nom": "100% Radio Hit",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1027,
+   "url": "https://100radio-hit.ice.infomaniak.ch/100radio-hit-128.mp3"
+  },
+  {
+   "id": 118,
+   "nom": "123 All Classic Rock",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1033,
+   "url": "https://str4uice.streamakaci.com/4uclassicrock.mp3"
+  },
+  {
+   "id": 119,
+   "nom": "ABC Lounge",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1039,
+   "url": "https://listen.openstream.co/4457/audio"
+  },
+  {
+   "id": 120,
+   "nom": "Algorythme Drum & Bass",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1045,
+   "url": "https://radio9.pro-fhi.net/flux-endvtlna/stream"
+  },
+  {
+   "id": 121,
+   "nom": "Allzic Radio 2000s",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1052,
+   "url": "https://allzic49.ice.infomaniak.ch/allzic49.mp3"
+  },
+  {
+   "id": 122,
+   "nom": "Allzic Radio 80s",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1058,
+   "url": "https://allzic08.ice.infomaniak.ch/allzic08.mp3"
+  },
+  {
+   "id": 123,
+   "nom": "Alternative Radio",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1064,
+   "url": "https://www.radioking.com/play/alternative-radio-1"
+  },
+  {
+   "id": 124,
+   "nom": "CINEMIX",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1070,
+   "url": "https://kathy.torontocast.com:1825/stream"
+  },
+  {
+   "id": 125,
+   "nom": "CLASSIC HITS RADIO",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1076,
+   "url": "https://www.play4.fr/play4-club.mp3"
+  },
+  {
+   "id": 126,
+   "nom": "Chante France 60's",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1082,
+   "url": "https://stream.chantefrance.com/cf-60"
+  },
+  {
+   "id": 127,
+   "nom": "Chante France 70's",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1088,
+   "url": "https://chantefrance70s.ice.infomaniak.ch/chantefrance70s-128.mp3"
+  },
+  {
+   "id": 128,
+   "nom": "Chante France 80's",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1095,
+   "url": "https://stream1.chantefrance.com/cf-80"
+  },
+  {
+   "id": 129,
+   "nom": "Chante France Nouveautés",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1101,
+   "url": "https://stream.chantefrance.com/cf-nouveautes.aac"
+  },
+  {
+   "id": 130,
+   "nom": "Chérie FM 2000",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1107,
+   "url": "https://streaming.nrjaudio.fm/ouf2ebtx4thg"
+  },
+  {
+   "id": 131,
+   "nom": "Chérie FM Français 2000",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1113,
+   "url": "https://streaming.nrjaudio.fm/ouq58vyoeo8p"
+  },
+  {
+   "id": 132,
+   "nom": "Crooner Radio",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1119,
+   "url": "https://direct.croonerradio.fr/croonerradio-midfi.mp3"
+  },
+  {
+   "id": 135,
+   "nom": "Espace Dance 90",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1138,
+   "url": "https://espace-disco.ice.infomaniak.ch/espace-disco-high.mp3"
+  },
+  {
+   "id": 136,
+   "nom": "EuroDance 90 radio",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1144,
+   "url": "https://stream-eurodance90.fr/radio/8000/128.mp3?1627933323"
+  },
+  {
+   "id": 137,
+   "nom": "FG Classics",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1150,
+   "url": "https://stream.rcs.revma.com/wknqhm4yuchvv?CAID=202605180046506038991434"
+  },
+  {
+   "id": 138,
+   "nom": "FM 80 FUNKY MUSIC",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1156,
+   "url": "https://play.radioking.io/fm80funkymusic/523739"
+  },
+  {
+   "id": 139,
+   "nom": "France Maghreb 2 Province",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1162,
+   "url": "https://francemaghreb2.ice.infomaniak.ch/francemaghreb2-high.mp3"
+  },
+  {
+   "id": 140,
+   "nom": "France Musique Piano Zen",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1169,
+   "url": "https://icecast.radiofrance.fr/francemusiquepianozen-hifi.aac"
+  },
+  {
+   "id": 142,
+   "nom": "Frequence Luz",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1181,
+   "url": "https://stream-ssl.radios-arra.fr:8443/frequenceluz"
+  },
+  {
+   "id": 143,
+   "nom": "Generations Funk",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1187,
+   "url": "https://gene-wr05.ice.infomaniak.ch/gene-wr05.mp3"
+  },
+  {
+   "id": 144,
+   "nom": "Generations R&B",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1193,
+   "url": "https://generationfm-slowjam.ice.infomaniak.ch/generationfm-slowjam-high.mp3"
+  },
+  {
+   "id": 145,
+   "nom": "Generations Rap FR Gold",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1199,
+   "url": "https://gene-wr06.ice.infomaniak.ch/gene-wr06.mp3"
+  },
+  {
+   "id": 146,
+   "nom": "Generations Rap U.S",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1206,
+   "url": "https://generationfm-underground.ice.infomaniak.ch/generationfm-underground-high.mp3"
+  },
+  {
+   "id": 147,
+   "nom": "Generations Reggae",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1212,
+   "url": "https://generations-caraibes.ice.infomaniak.ch/generations-caraibes-high.mp3"
+  },
+  {
+   "id": 148,
+   "nom": "Génération JUL",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1218,
+   "url": "https://generations-jul.ice.infomaniak.ch/generations-jul.mp3"
+  },
+  {
+   "id": 149,
+   "nom": "Hotmix 90",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1224,
+   "url": "https://streaming.hotmixradio.com/hotmix-90-en-mp3?provider=radiobrowser"
+  },
+  {
+   "id": 150,
+   "nom": "Hotmix Lounge",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1230,
+   "url": "https://streaming.hotmixradio.com/hotmix-lounge-en-mp3?provider=radiobrowser"
+  },
+  {
+   "id": 151,
+   "nom": "ICI 100% Chansons françaises",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1236,
+   "url": "https://icecast.radiofrance.fr/fbchansonfrancaise-hifi.aac"
+  },
+  {
+   "id": 152,
+   "nom": "Jazz Radio Blues",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1243,
+   "url": "https://jazzblues.ice.infomaniak.ch/jazzblues-high.mp3"
+  },
+  {
+   "id": 153,
+   "nom": "Jazz Radio Electro Swing",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1249,
+   "url": "https://jazz-wr04.ice.infomaniak.ch/jazz-wr04-128.mp3"
+  },
+  {
+   "id": 154,
+   "nom": "Jazz Radio Latin Jazz",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1255,
+   "url": "https://jazz-wr09.ice.infomaniak.ch/jazz-wr09-128.mp3"
+  },
+  {
+   "id": 155,
+   "nom": "Jazz Radio Lounge",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1261,
+   "url": "https://jazzlounge.ice.infomaniak.ch/jazzlounge-high.mp3"
+  },
+  {
+   "id": 156,
+   "nom": "Jazz Radio Only Women",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1267,
+   "url": "https://jazz-wr16.ice.infomaniak.ch/jazz-wr16-128.mp3"
+  },
+  {
+   "id": 157,
+   "nom": "Jazz Radio Piano Jazz",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1273,
+   "url": "https://jzr-piano.ice.infomaniak.ch/jzr-piano.mp3"
+  },
+  {
+   "id": 158,
+   "nom": "Jazz Radio Soul",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1280,
+   "url": "https://jazz-wr10.ice.infomaniak.ch/jazz-wr10-128.mp3"
+  },
+  {
+   "id": 159,
+   "nom": "Jazzradio.fr Jazz & Classique",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1286,
+   "url": "https://jazz-wr17.ice.infomaniak.ch/jazz-wr17-128.mp3"
+  },
+  {
+   "id": 160,
+   "nom": "KISS Pop Rock",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1292,
+   "url": "https://radiola.me/listen/kiss_pop_rock/radio.mp3"
+  },
+  {
+   "id": 161,
+   "nom": "King Dub Radio",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1298,
+   "url": "https://london-dedicated.myautodj.com:8862/stream"
+  },
+  {
+   "id": 162,
+   "nom": "Kiss FM (de Saint-Tropez à Monaco)",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1304,
+   "url": "https://kissfm.ice.infomaniak.ch/kissfm-128.mp3"
+  },
+  {
+   "id": 165,
+   "nom": "Latina Reggaeton",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1323,
+   "url": "https://latinareggaeton.ice.infomaniak.ch/latinareggaeton.mp3"
+  },
+  {
+   "id": 166,
+   "nom": "Latina Salsa",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1329,
+   "url": "https://latinasalsa.ice.infomaniak.ch/latinasalsa.mp3"
+  },
+  {
+   "id": 167,
+   "nom": "MRADIO FRANCE",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1335,
+   "url": "https://mfm.ice.infomaniak.ch/mfm-64.aac"
+  },
+  {
+   "id": 168,
+   "nom": "Melody Vintage Radio",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1341,
+   "url": "https://stream.rcs.revma.com/5a05fstup42vv"
+  },
+  {
+   "id": 169,
+   "nom": "NRJ Clermont",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1347,
+   "url": "https://streaming.nrjaudio.fm/oumrck8fnozc"
+  },
+  {
+   "id": 170,
+   "nom": "NRJ Dance",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1353,
+   "url": "https://streaming.nrjaudio.fm/ouou7nfibkyn?origine=fluxurlradio&aw_0_1st.station=NRJ-Dance"
+  },
+  {
+   "id": 171,
+   "nom": "NRJ LINKIN PARK",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1360,
+   "url": "https://streaming.nrjaudio.fm/ouvfbfoarp52"
+  },
+  {
+   "id": 172,
+   "nom": "NRJ Paris",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1366,
+   "url": "https://streaming.nrjaudio.fm/ou5k6tirv93h"
+  },
+  {
+   "id": 173,
+   "nom": "NRJ Rai",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1372,
+   "url": "https://streaming.nrjaudio.fm/ou8vwfgk7oiu"
+  },
+  {
+   "id": 174,
+   "nom": "Nostalgie 80 90",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1378,
+   "url": "https://streaming.nrjaudio.fm/ou62iyxp336f?origine=fluxradios&aw_0_1st.station=Nostalgie-80-90"
+  },
+  {
+   "id": 175,
+   "nom": "Nostalgie 80 Les Tubes N°1",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1384,
+   "url": "https://streaming.nrjaudio.fm/ouo6im7nfibk"
+  },
+  {
+   "id": 176,
+   "nom": "Nostalgie Best Of 70 80 90",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1390,
+   "url": "https://streaming.nrjaudio.fm/oumrpo8fnozc"
+  },
+  {
+   "id": 177,
+   "nom": "Nostalgie Dance 90",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1397,
+   "url": "https://stream.rcs.revma.com/54xm7543ehuvv"
+  },
+  {
+   "id": 178,
+   "nom": "Nostalgie Disco Fever",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1403,
+   "url": "https://streaming.nrjaudio.fm/ou4swshtd2ko"
+  },
+  {
+   "id": 179,
+   "nom": "Nostalgie Les Plus Grands Slows",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1409,
+   "url": "https://streaming.nrjaudio.fm/ouq5ucyoeo8p"
+  },
+  {
+   "id": 180,
+   "nom": "Nostalgie Légendes",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1415,
+   "url": "https://streaming.nrjaudio.fm/ou8ouhgk7oiu"
+  },
+  {
+   "id": 181,
+   "nom": "Nrj Hits",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1421,
+   "url": "https://streaming.nrjaudio.fm/ou7xugf3s5gi?origine=playernrj&aw_0_req.userConsentV2=&aw_0_1st.station=NRJ-Hits"
+  },
+  {
+   "id": 182,
+   "nom": "OUI FM ALTERNATIF",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1427,
+   "url": "https://ouifm2.ice.infomaniak.ch/ouifm2.mp3"
+  },
+  {
+   "id": 183,
+   "nom": "OUI FM REGGAE",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1434,
+   "url": "https://ouifmganja.ice.infomaniak.ch/ouifmganja-128.mp3"
+  },
+  {
+   "id": 184,
+   "nom": "OUI FM ROCK 70's",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1440,
+   "url": "https://ouifmrock70s.ice.infomaniak.ch/ouifmseventies.mp3"
+  },
+  {
+   "id": 185,
+   "nom": "OUI FM ROCK 90's",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1446,
+   "url": "https://ouifmrock90s.ice.infomaniak.ch/ouifmnineties.mp3"
+  },
+  {
+   "id": 186,
+   "nom": "PulsRadio Trance",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1452,
+   "url": "https://sc4.gergosnet.com/pulstranceHD.mp3"
+  },
+  {
+   "id": 188,
+   "nom": "RCF",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1464,
+   "url": "https://rcf.streamakaci.com/rcfdigital.mp3?platform=site"
+  },
+  {
+   "id": 189,
+   "nom": "RCI Martinique",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1471,
+   "url": "https://stream.rcs.revma.com/t0abpqyspwzuv"
+  },
+  {
+   "id": 190,
+   "nom": "RFM 100% Français",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1477,
+   "url": "https://wr.lmn.fm/rfm-wr11.aac"
+  },
+  {
+   "id": 191,
+   "nom": "RFM POP-ROCK",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1483,
+   "url": "https://stream.rfm.fr/rfm-wr10.aac"
+  },
+  {
+   "id": 192,
+   "nom": "Radio 50/50",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1489,
+   "url": "https://stream.radio5050.com/"
+  },
+  {
+   "id": 193,
+   "nom": "Radio Caroline - La Radio de Bretagne",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1495,
+   "url": "https://radiocaroline.ice.infomaniak.ch/radiocaroline-128.mp3"
+  },
+  {
+   "id": 194,
+   "nom": "Radio Contact",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1501,
+   "url": "https://n22a-eu.rcs.revma.com/6gygqc1gy7uvv"
+  },
+  {
+   "id": 195,
+   "nom": "Radio Espérance Parole de Dieu",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1508,
+   "url": "https://esperance.streamakaci.com/parole-de-dieu.mp3"
+  },
+  {
+   "id": 196,
+   "nom": "Radio FG Techno",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1514,
+   "url": "https://stream.rcs.revma.com/1z19ak79n98uv"
+  },
+  {
+   "id": 197,
+   "nom": "Radio FG Underground",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1520,
+   "url": "https://radiofg.impek.com/ufg.mp3"
+  },
+  {
+   "id": 198,
+   "nom": "Radio FG at work",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1526,
+   "url": "https://stream.rcs.revma.com/2v1zz979n98uv"
+  },
+  {
+   "id": 199,
+   "nom": "Radio Heavy Metal",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1532,
+   "url": "https://manager7.streamradio.fr:1435/stream"
+  },
+  {
+   "id": 200,
+   "nom": "Radio La Belle Aventure",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1538,
+   "url": "https://flux.radiolabelleaventure.com/listen/radio_la_belle_aventure/radio.mp3"
+  },
+  {
+   "id": 201,
+   "nom": "Reggae.fr",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1545,
+   "url": "https://listen.radioking.com/radio/50473/stream/87415"
+  },
+  {
+   "id": 202,
+   "nom": "Rire & Chansons Nouvelle Génération",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1551,
+   "url": "https://streaming.nrjaudio.fm/out2kr6ubafg"
+  },
+  {
+   "id": 203,
+   "nom": "Rire et Chansons Canulars",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1557,
+   "url": "https://streaming.nrjaudio.fm/ouwgjmsk6j4d?aw_0_1st.station=Rire-Chansons-CANULARS&origine=mytuner"
+  },
+  {
+   "id": 204,
+   "nom": "Rire et Chansons Sketches",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1563,
+   "url": "https://streaming.nrjaudio.fm/ou8oqegk7oiu?aw_0_1st.station=Rire-Chansons-SKETCHES&origine=mytuner"
+  },
+  {
+   "id": 205,
+   "nom": "Skyrock 100% FRANÇAIS",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1569,
+   "url": "https://icecast.skyrock.net/s/francais_aac_64k?tvr_name=radiofr&tvr_section1=64aac"
+  },
+  {
+   "id": 206,
+   "nom": "Skyrock Hits",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1575,
+   "url": "https://icecast.skyrock.net/s/hit_skyrock_aac_64k?tvr_name=radiofr&tvr_section1=64aac"
+  },
+  {
+   "id": 207,
+   "nom": "Skyrock Klassics",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1582,
+   "url": "https://icecast.skyrock.net/s/klassiks_aac_64k?tvr_name=radiofr&tvr_section1=64aac"
+  },
+  {
+   "id": 208,
+   "nom": "Toulouse FM",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1588,
+   "url": "https://n32a-eu.rcs.revma.com/1x41712gy7uvv"
+  },
+  {
+   "id": 209,
+   "nom": "Tropiques FM",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1594,
+   "url": "https://listen.radioking.com/radio/8916/stream/19088"
+  },
+  {
+   "id": 210,
+   "nom": "WAVE RADIO 89.8 Hossegor",
+   "groupe": "Thématique",
+   "bande": "AM",
+   "frequence": 1600,
+   "url": "https://s34.myradiostream.com/12340/listen.mp3"
+  }
+ ]
 }

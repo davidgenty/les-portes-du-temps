@@ -394,7 +394,7 @@
   "V001.4 · Héraldique et tuniques bleues": [
    "vernis 0.16 -> non exporté (finition satinée par la rugosité)"
   ],
-  "V001.4 · Désert au couchant · affiche sur papier satiné": [
+  "V001.4 · Indiana Jones · affiche sur papier satiné": [
    "vernis 0.06 -> non exporté (finition satinée par la rugosité)"
   ],
   "V001.4 · Interrupteurs rouge brun": [
@@ -408,7 +408,7 @@
    "relief procédural (Bump 0.44) non exporté",
    "vernis 0.11 -> non exporté (finition satinée par la rugosité)"
   ],
-  "V001.4 · Nuit sur la grille · affiche sur papier satiné": [
+  "V001.4 · Retour vers le futur · affiche sur papier satiné": [
    "vernis 0.06 -> non exporté (finition satinée par la rugosité)"
   ],
   "V001.4 · Roche brune moulée": [
@@ -840,7 +840,7 @@
     "Fond optique de grille",
     "Fond optique de grille.001",
     "GROTTE_RANCOR",
-    "Désert au couchant · illustration intégrale",
+    "Indiana Jones · illustration intégrale",
     "Joint horizontal du bloc",
     "Joint horizontal du bloc.001",
     "Logement de platine blanc",
@@ -862,7 +862,7 @@
     "Plateau rainuré de la platine",
     "Porte à trois panneaux",
     "Rampants lambrissés et pannes",
-    "Nuit sur la grille · illustration intégrale",
+    "Retour vers le futur · illustration intégrale",
     "Support mural · Papillon",
     "Support mural · Portrait du chien",
     "SUPPORT_HIFI",

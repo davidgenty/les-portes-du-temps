@@ -280,12 +280,12 @@ export class ChaineHifi {
     if (this.radio.id !== this.radio.voulu && now - this.radio.depuis > (this.radio.voulu ? 350 : 1200)) {
       this.radio.id = this.radio.voulu; this.radio.titre = ''; this.radio.erreur = ''; this.radio.tTitre = now + 4000;
       if (this.radio.id) {
-        L.a.src = '/api/radio?id=' + this.radio.id;
+        L.a.src = this.radios.find(r => r.id === this.radio.id)?.url || '';   // version en ligne : flux officiel direct
         L.a.onerror = () => { this.radio.erreur = 'station injoignable pour l’instant'; };
         L.a.play().catch(() => {});
       } else { L.a.pause(); L.a.removeAttribute('src'); L.a.load(); }
     }
-    if (this.radio.id && now > this.radio.tTitre) {
+    if (false && this.radio.id && now > this.radio.tTitre) {   // version en ligne : pas de titre en cours (serveur local)
       this.radio.tTitre = now + 15000; const id = this.radio.id;
       fetch('/api/radio_titre?id=' + id, { cache: 'no-store' }).then(r => r.json()).then(j => { if (this.radio.id === id) this.radio.titre = j.titre || ''; }).catch(() => {});
     }
