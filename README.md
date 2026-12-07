@@ -67,8 +67,11 @@ au doigt (sur ordinateur, rien ne change).
 | **☰** en haut à droite | pause et menu du lieu |
 
 Mieux vaut tenir le téléphone à l'horizontale. Sur téléphone, la qualité « faible » est choisie d'office (elle
-se change dans le menu). La visite reste lourde pour un téléphone : un modèle récent est conseillé, et sur
-iPhone le plein écran n'est pas disponible.
+se change dans le menu). Le téléphone reçoit aussi une version allégée de la rue de Bruxelles (images
+préparées à l'avance, moins de voitures lointaines, pas de reflets calculés) et un éclairage du grenier plus
+léger. Le premier chargement peut prendre une à deux minutes : l'écran d'attente affiche l'étape en cours et les
+secondes écoulées, et signale un éventuel problème (manque de mémoire, par exemple). Un modèle récent reste
+conseillé, et sur iPhone le plein écran n'est pas disponible.
 
 ![Le menu d'un lieu](apercu/menu.jpg)
 

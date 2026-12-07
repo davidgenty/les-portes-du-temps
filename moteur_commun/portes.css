@@ -98,3 +98,6 @@ button.discret:hover, .panneau button:hover, #barre button:hover { color: var(--
 @media (max-width: 760px) { .lieux { grid-template-columns: 1fr; } }
 /* V001.5 : téléphone tenu en hauteur, la barre tient dans la largeur */
 @media (max-width: 560px) { #barre { gap: 6px; padding: 6px 8px; max-width: 100vw; } #barre .barre-titre { display: none; } #barre button { padding: 4px 7px; font-size: 12px; } }
+/* V001.6 : au doigt, l'avancement du chargement se lit facilement (écran de téléphone, en plein jour) */
+html.tactile .voile-etat { color: #b9ad98; font-size: 14px; max-width: 86vw; margin-left: auto; margin-right: auto; line-height: 1.45; }
+html.tactile .voile-barre { width: 220px; height: 2px; }

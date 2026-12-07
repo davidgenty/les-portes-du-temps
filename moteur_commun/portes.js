@@ -42,6 +42,10 @@ function basculerPleinEcran() {
 // Copie dans la page de l'univers de ce qu'un monde a produit : l'univers ne doit garder AUCUN objet créé dans la
 // page d'un monde (un seul suffirait à garder en mémoire toute la page quittée, sa scène 3D comprise).
 const copieHote = x => (x == null ? x : JSON.parse(JSON.stringify(x)));
+// V001.5/V001.6 : appareil sans souris (téléphone, tablette) ; ?tactile=1 ou 0 pour forcer
+const TACTILE = new URLSearchParams(location.search).get('tactile') === '1' || (new URLSearchParams(location.search).get('tactile') !== '0'
+  && matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches);
+document.documentElement.classList.toggle('tactile', TACTILE);
 const memoireJS = () => (performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1e6) : null);
 
 // États conservés pendant la session (onglet) : version, validation, valeurs par défaut.
@@ -118,9 +122,20 @@ async function entrer(id, { mode, point = null, passage = null } = {}) {
 
 // attend que le monde ait chargé sa scène, ses collisions et ses matériaux (window.__visite.pret) ;
 // recopie l'avancement réel du chargement sur le voile ; délai de surveillance : jamais d'écran noir sans fin
+// V001.6 : au doigt, l'attente se voit (texte plus lisible, secondes écoulées, conseil de patience après 25 s, délai
+// porté à 4 minutes) et une panne du lieu (erreur de script, mémoire graphique perdue) s'affiche au lieu d'un écran figé.
+// Sur ordinateur, rien ne change.
+function ecouterPannes(w, noter) {
+  try {
+    w.addEventListener('error', e => noter(e.message || 'erreur de script'));
+    w.addEventListener('unhandledrejection', e => noter(String(e.reason?.message || e.reason || 'erreur')));
+    w.addEventListener('webglcontextlost', () => noter(null, true), true);
+  } catch (e) {}
+}
 function attendrePret(iframe, cfg) {
   return new Promise((ok, ko) => {
     const t0 = performance.now();
+    let ecoute = null, panne = null, graphismePerdu = false;
     const minuterie = setInterval(() => {
       let w = null; try { w = iframe.contentWindow; } catch (e) {}
       const d = w && w.document;
@@ -133,6 +148,20 @@ function attendrePret(iframe, cfg) {
       }
       if (barre && barre.style.width) $('voile-progression').style.width = barre.style.width;
       const ecoule = (performance.now() - t0) / 1000;
+      if (TACTILE) {
+        if (d && d.URL !== 'about:blank' && ecoute !== d) { ecoute = d; ecouterPannes(w, (m, perdu) => { if (perdu) graphismePerdu = true; else panne ||= m; }); }
+        if (graphismePerdu) {
+          clearInterval(minuterie);
+          ko(new Error(`Le téléphone a manqué de mémoire graphique en préparant « ${cfg.nom} ». Fermer les autres onglets et applications, puis réessayer.`)); return;
+        }
+        const s = Math.round(ecoule), texte = etat ? etat.textContent : 'Préparation…';
+        $('voile-etat').textContent = panne ? `${texte} · ${s} s — problème rencontré : ${panne}`
+          : ecoule > 25 ? `${texte} · ${s} s — un téléphone peut mettre une à deux minutes, merci de patienter`
+          : `${texte} · ${s} s`;
+        if (ecoule > 240) { clearInterval(minuterie); ko(new Error(`${cfg.nom} ne s'est pas chargé en 4 minutes`
+          + (panne ? ` (problème : ${panne}).` : '. Le téléphone manque peut-être de mémoire : fermer les autres onglets et réessayer.'))); }
+        return;
+      }
       $('voile-etat').textContent = ecoule > 25 ? 'Chargement plus long que d’habitude (disque occupé ?)…' : (etat ? etat.textContent : '');
       if (ecoule > 150) { clearInterval(minuterie); ko(new Error(`${cfg.nom} ne s'est pas chargé en 150 secondes.`)); }
     }, 120);
@@ -279,9 +308,7 @@ function brancherInterface() {
     $('aide-lieu').textContent = c ? c.cfg.nom : 'Accueil';
     $('aide-texte').innerHTML = c?.ad.aide ? c.ad.aide() : '<p>Choisir un lieu de départ. Les deux lieux gardent leurs commandes habituelles.</p>';
     // V001.5 : sur un appareil sans souris (téléphone, tablette), les commandes au doigt d'abord
-    const tactile = new URLSearchParams(location.search).get('tactile') === '1' || (new URLSearchParams(location.search).get('tactile') !== '0'
-      && matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches);
-    if (tactile) $('aide-texte').insertAdjacentHTML('afterbegin', '<p><b>Au doigt</b> : joystick en bas à gauche pour marcher (poussé au bout : plus vite) · '
+    if (TACTILE) $('aide-texte').insertAdjacentHTML('afterbegin', '<p><b>Au doigt</b> : joystick en bas à gauche pour marcher (poussé au bout : plus vite) · '
       + 'glisser le doigt sur la vue pour regarder · toucher la vue pour agir sur ce que vise le point central · ☰ pour le menu. '
       + 'Les touches citées ci-dessous ont leur bouton à l’écran.</p>');
     $('aide').hidden = false;

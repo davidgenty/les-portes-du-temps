@@ -3,6 +3,7 @@
 // aucun fichier du projet, aucune photo n'est modifié. Inspiré de Vue_basilique_terrasse3 et
 // Terrasse_vide_1 : asphalte gris clair usé, traces de pneus, voitures garées des deux côtés.
 import * as THREE from 'three';
+import { precalculee, noter } from './rue_precalculee.js';   // V001.6
 import { mergeGeometries, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 
 function alea(graine) {                // mulberry32, reproductible
@@ -67,6 +68,7 @@ function grain(ctx, w, h, force, rnd) {
 // 2048 × 512 px = 32 m le long de la rue × 8,2 m (largeur de la chaussée, stationnement compris).
 export const ASPHALTE_LONGUEUR = 32;
 export function textureAsphalte() {
+  { const p = precalculee('asphalte'); if (p) return enTexture(p, 16); }   // V001.6 : image précalculée (téléphone)
   const W = 2048, H = 512, LARG = 8.2, pxU = W / ASPHALTE_LONGUEUR, pxV = H / LARG;
   const rnd = alea(4211);
   const c = document.createElement('canvas'); c.width = W; c.height = H;
@@ -154,12 +156,13 @@ export function textureAsphalte() {
     }
     x.putImageData(im2, 0, 0); }
   grain(x, W, H, 14, rnd);
-  return enTexture(c, 16);
+  return enTexture(noter('asphalte', c), 16);
 }
 
 // ------------------------------------------------------------------ trottoir (dalles de 30 cm)
 // 1024 × 1024 px = 3 m × 3 m.
 export function textureTrottoir() {
+  { const p = precalculee('trottoir'); if (p) return enTexture(p, 8); }   // V001.6 : image précalculée (téléphone)
   const W = 1024, rnd = alea(77), n = 10, t = W / n;
   const c = document.createElement('canvas'); c.width = c.height = W;
   const x = c.getContext('2d');
@@ -184,12 +187,13 @@ export function textureTrottoir() {
     x.strokeStyle = 'rgba(70,68,64,0.6)'; x.lineWidth = 1.5; x.beginPath();
     x.moveTo(tx * t + rnd() * t, ty * t); x.lineTo(tx * t + rnd() * t, ty * t + t * 0.5); x.lineTo(tx * t + rnd() * t, ty * t + t); x.stroke();
   }
-  return enTexture(c, 8);
+  return enTexture(noter('trottoir', c), 8);
 }
 
 // ------------------------------------------------------------------ bordure en pierre bleue / granit
 // 512 × 128 px = 2 m de long × 0,5 m (dessus et face vue).
 export function textureBordure() {
+  { const p = precalculee('bordure'); if (p) return enTexture(p, 8); }   // V001.6 : image précalculée (téléphone)
   const W = 512, H = 128, rnd = alea(91);
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   const x = c.getContext('2d');
@@ -201,12 +205,13 @@ export function textureBordure() {
   }
   x.putImageData(im, 0, 0);
   x.fillStyle = 'rgba(50,50,52,0.7)'; for (const u of [0, 256]) x.fillRect(u, 0, 3, H);   // joints tous les 1 m
-  return enTexture(c, 8);
+  return enTexture(noter('bordure', c), 8);
 }
 
 // ------------------------------------------------------------------ gazon
 // 1024 × 1024 px = 4 m × 4 m : fond nuancé + ~110 000 brins dessinés, trèfle, pâquerettes.
 export function textureGazon() {
+  { const p = precalculee('gazon'); if (p) return enTexture(p, 8); }   // V001.6 : image précalculée (téléphone)
   const W = 1024, rnd = alea(2024);
   const c = document.createElement('canvas'); c.width = c.height = W;
   const x = c.getContext('2d');
@@ -235,12 +240,13 @@ export function textureGazon() {
     if (!jaune) { x.fillStyle = '#e8c640'; x.beginPath(); x.arc(cx, cy, 0.8, 0, 7); x.fill(); }
   }
   grain(x, W, W, 10, rnd);
-  return enTexture(c, 8);
+  return enTexture(noter('gazon', c), 8);
 }
 
 // ------------------------------------------------------------------ chemin stabilisé (gravier)
 // 1024 × 1024 px = 3 m × 3 m.
 export function textureGravier() {
+  { const p = precalculee('gravier'); if (p) return enTexture(p, 8); }   // V001.6 : image précalculée (téléphone)
   const W = 1024, rnd = alea(555);
   const c = document.createElement('canvas'); c.width = c.height = W;
   const x = c.getContext('2d');
@@ -257,7 +263,7 @@ export function textureGravier() {
     x.fillStyle = 'rgba(0,0,0,0.18)'; x.beginPath(); x.ellipse(px + 0.8, py + 0.9, r, r * 0.6, 0, 0, 7); x.fill();
   }
   grain(x, W, W, 12, rnd);
-  return enTexture(c, 8);
+  return enTexture(noter('gravier', c), 8);
 }
 
 // ------------------------------------------------------------------ variation des sols (shader)
@@ -530,7 +536,7 @@ function instancier(geo, mat, liste, nom, couleur) {
 
 // Construit toutes les voitures garées. lignes : [{ y, sens }] (sens ±1 = direction de stationnement).
 // Renvoie le groupe, les matériaux à reflets et un réglage détaillé / simplifié.
-export function construireVoitures({ ZS, lignes, x0, x1, portee, rnd, qualite }) {
+export function construireVoitures({ ZS, lignes, x0, x1, portee, rnd, qualite, garder = null }) {
   const groupe = new THREE.Group(); groupe.name = 'Voitures';
   const TEINTES = [0xdcdcda, 0xe9e9e7, 0x16171a, 0x202326, 0x7d8287, 0x5b6168, 0x9aa0a6, 0x273a5a, 0x1f2f4a,
                    0x7a1c20, 0xa52a26, 0xc9c3b6, 0x3c4a3c, 0x4a3a2c, 0x2f5f7a, 0xb8bcc0];
@@ -545,7 +551,10 @@ export function construireVoitures({ ZS, lignes, x0, x1, portee, rnd, qualite })
       const cx = x + M.L / 2;
       const it = { x: cx, y: y + (rnd() - 0.5) * 0.25, z: ZS, s: 1, rot: (sens > 0 ? 0 : Math.PI) + (rnd() - 0.5) * 0.035,
                    couleur: TEINTES[Math.floor(rnd() * TEINTES.length)] };
-      it.k = k; voitures.push(it);
+      it.k = k;
+      // V001.6 : le tirage reste le même (mêmes voitures aux mêmes places) ; sur téléphone, les lointaines sont omises
+      if (garder && !garder(cx)) { x += M.L + ecart; continue; }
+      voitures.push(it);
       ombres.push({ x: cx + 0.25, y: it.y - 0.15, z: ZS + 0.015, s: 1, rot: it.rot, L: M.L, W: M.W });
       x += M.L + ecart;
     }

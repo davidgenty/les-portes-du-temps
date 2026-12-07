@@ -9,6 +9,13 @@ import { appliquerLightmap, affinerMateriaux, refletsVitres, respiration, reflet
 import { lancerBanc, resumeTexte } from './banc.js';
 import { LecteurMusical } from './musique.js';
 import { Television } from './television.js';
+import { chargerPrecalcul } from './rue_precalculee.js';
+
+// V001.6 : téléphone ou tablette (commandes au doigt, posées par tactile.js avant ce module) : chargement allégé.
+// La rue reprend ses textures déjà dessinées (images), les reflets calculés au chargement (voitures, miroirs) sont
+// omis, et l'affichage respire entre les étapes. Sur ordinateur, rien ne change.
+const LEGER = document.documentElement.classList.contains('tactile');
+const respirer = () => new Promise(ok => setTimeout(ok, 40));
 
 // P002.4 : bande originale (interface HTML indépendante du rendu 3D)
 const musique = new LecteurMusical();
@@ -344,7 +351,10 @@ async function charger() {
     if (sauve) { Object.assign(joueur, JSON.parse(sauve)); sessionStorage.removeItem('visite.position'); }
 
     const gltf = await new GLTFLoader().loadAsync(MODELE, ev => {
-      if (ev.lengthComputable) {
+      // V001.6 : servi compressé (GitHub Pages), la taille annoncée est celle du fichier compressé : on affiche alors
+      // seulement les Mo reçus
+      if (!ev.lengthComputable || ev.loaded > ev.total) { etat.textContent = `Chargement du modèle… ${(ev.loaded / 1e6).toFixed(1)} Mo reçus`; return; }
+      {
         const p = ev.loaded / ev.total;
         barre.style.width = (p * 100).toFixed(0) + '%';
         etat.textContent = `Chargement du modèle… ${(ev.loaded / 1e6).toFixed(1)} / ${(ev.total / 1e6).toFixed(1)} Mo`;
@@ -354,6 +364,7 @@ async function charger() {
     preparerModele(modele);
     scene.add(modele);
     etat.textContent = 'Lumière précalculée et matériaux…';
+    if (LEGER) await respirer();
     try {
       const meta = await (await fetch(METADONNEES, { cache: 'no-cache' })).json();
       if (meta.lightmap) {
@@ -368,31 +379,37 @@ async function charger() {
     tv = new Television({ scene, camera, renderer, modele, musique, libererSouris, estVerrouille: verrouille });
     console.info('[visite] télévision :', tv.ecranTrouve ? 'écran repéré' : 'écran non trouvé, position mesurée utilisée', tv.L.toFixed(3), '×', tv.H.toFixed(3), 'm');
     etat.textContent = 'Construction de la vue extérieure…';
+    if (LEGER) {   // V001.6 : textures de la rue déjà dessinées
+      await respirer();
+      try { console.info('[visite] textures de la rue précalculées :', await chargerPrecalcul('textures/rue_precalculee/')); }
+      catch (e) { console.warn('[visite] textures précalculées indisponibles : elles seront dessinées', e); }
+    }
     try {
       const repExt = await fetch(EXTERIEUR, { cache: 'no-cache' });
       const IMG = {};
       await Promise.all(Object.entries(IMAGES_PHOTO).map(async ([k, u]) => { IMG[k] = await chargerImage(u); }));
-      exterieur = construireExterieur(await repExt.json(), IMG, { qualite, basiliquePhoto: optionsCourantes().basiliquePhoto });
+      exterieur = construireExterieur(await repExt.json(), IMG, { qualite, basiliquePhoto: optionsCourantes().basiliquePhoto, leger: LEGER });
       scene.add(exterieur.groupe);
       scene.fog = exterieur.fog;
       scene.background = exterieur.couleurHorizon;
-      exterieur.capturerRefletsVoitures(renderer, scene);
+      if (!LEGER) exterieur.capturerRefletsVoitures(renderer, scene);   // V001.6 : pas de reflet de la rue sur téléphone
       console.info('[visite] voitures :', exterieur.nbVoitures);
       exterieur.suivreCamera({ position: new THREE.Vector3(2.2, 1.65, -2.2) });
       const r = refletsVitres(renderer, scene, modele, new THREE.Vector3(2.2, 1.65, -2.2));
       console.info('[visite] vitrages avec reflet :', r.nb);
       for (const m of verreFume) { m.envMap = r.texture; m.envMapIntensity = 1.3; m.needsUpdate = true; }
       // Miroirs : reflet statique corrigé en parallaxe (boîte de la pièce). Coordonnées three.js.
-      miroirs = refletsMiroirs(renderer, scene, modele, [
+      if (!LEGER) miroirs = refletsMiroirs(renderer, scene, modele, [
         { materiau: 'miroir ovale', capture: new THREE.Vector3(5.35, 1.55, 3.07),
           boite: new THREE.Box3(new THREE.Vector3(4.6, 0, 1.95), new THREE.Vector3(7.2, 2.5, 3.95)) },
         { materiau: 'miroir central', capture: new THREE.Vector3(1.64, 1.25, 4.7),
           boite: new THREE.Box3(new THREE.Vector3(0, 0, 0), new THREE.Vector3(4.5, 2.5, 5.85)) },
       ], pos => exterieur.suivreCamera({ position: pos }));
-      console.info('[visite] miroirs avec reflet statique :', miroirs.nb);
+      console.info('[visite] miroirs avec reflet statique :', miroirs ? miroirs.nb : 0);
     } catch (e) { console.error('[visite] vue extérieure indisponible', e); }
     appliquerQualite();
     etat.textContent = 'Préparation de l’affichage…';
+    if (LEGER) await respirer();
     renderer.compile(scene, camera);
     document.getElementById('chargement').hidden = true;
     document.getElementById('accueil').hidden = false;

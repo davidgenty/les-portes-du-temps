@@ -8,6 +8,7 @@
 // Économie : matériaux non éclairés (MeshBasicMaterial) avec un ombrage précalculé dans les couleurs
 // de sommets, géométries fusionnées par matériau et instanciation pour arbres, voitures et lampadaires.
 import * as THREE from 'three';
+import { precalculee, noter } from './rue_precalculee.js';   // V001.6
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { textureAsphalte, ASPHALTE_LONGUEUR, textureTrottoir, textureBordure, textureGazon, textureGravier,
          variationSol, construireVoitures } from './rue_detaillee.js';
@@ -133,6 +134,7 @@ function bruit(ctx, w, h, n, alpha) {
 // P002.2 : styles reconstitués d'après les photos (enduits clairs, briques de la maquette teintées,
 // encadrements de pierre, fenêtres droites ou cintrées, garde-corps en fer forgé, bandeaux, coulures).
 function textureFacade(st, graine, IMG) {
+  { const p = precalculee('facade' + graine); if (p) return texture(p); }   // V001.6 : image précalculée (téléphone)
   const rnd = aleatoire(graine);
   const W = 1024, H = 608, cw = 256, ch = 304;
   const c = document.createElement('canvas'); c.width = W; c.height = H;
@@ -193,7 +195,7 @@ function textureFacade(st, graine, IMG) {
       }
     }
   }
-  return texture(c);
+  return texture(noter('facade' + graine, c));
 }
 
 // Ardoises / tuiles neutres, teintées par les couleurs de sommets (rangées décalées).
@@ -214,6 +216,7 @@ function textureToit() {
 
 // Rez-de-chaussée : alternance porte d'entrée / fenêtre à grille, soubassement en pierre bleue.
 function textureRez(st, graine, IMG) {
+  { const p = precalculee('rez' + graine); if (p) return texture(p); }   // V001.6 : image précalculée (téléphone)
   const mur = st.mur, brique = st.brique;
   const rnd = aleatoire(graine);
   const W = 1024, H = 336, cw = 256;
@@ -243,7 +246,7 @@ function textureRez(st, graine, IMG) {
       for (let gx = x0 + 18; gx < x0 + ww - 7; gx += 16) { x.beginPath(); x.moveTo(gx, y0 + 7); x.lineTo(gx, y0 + hh - 7); x.stroke(); }
     }
   }
-  return texture(c);
+  return texture(noter('rez' + graine, c));
 }
 function choixCouleurPorte(rnd) { return ['#3a2a20', '#273a2e', '#1f2c3d', '#5a2a24', '#463a30'][Math.floor(rnd() * 5)]; }
 
@@ -258,6 +261,7 @@ function textureNervures() {
 }
 
 function textureCiel(p, IMG) {
+  { const p = precalculee(IMG ? 'ciel_photo' : 'ciel'); if (p) return texture(p, 1); }   // V001.6 : image précalculée (téléphone)
   const W = 2048, H = 1024;
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   const x = c.getContext('2d');
@@ -285,7 +289,7 @@ function textureCiel(p, IMG) {
       const gr = x.createRadialGradient(0, 0, 0, 0, 0, l); gr.addColorStop(0, 'rgba(255,255,255,0.18)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
       x.fillStyle = gr; x.beginPath(); x.arc(0, 0, l, 0, Math.PI * 2); x.fill(); x.restore();
     }
-    return texture(c, 1);
+    return texture(noter('ciel_photo', c), 1);
   }
   const rnd = aleatoire(7);
   const bouffee = (ex, ey, r, a, teinte) => {
@@ -314,7 +318,7 @@ function textureCiel(p, IMG) {
     }
     x.restore();
   }
-  return texture(c, 1);
+  return texture(noter(IMG ? 'ciel_photo' : 'ciel', c), 1);
 }
 
 // ------------------------------------------------------------------ modèles instanciés
@@ -694,7 +698,8 @@ export function construireExterieur(P, IMG = {}, OPT = {}) {
   for (let i = 0; i < 420; i++) {                                              // parc devant la basilique
     loins.push({ x: entre(B.parc_x[0], B.parc_x[1]), y: entre(-90, 130), h: entre(12, 20), d: entre(7, 11) });
   }
-  const couronneProche = geoCouronne(13, 12, 8, 3), couronneLoin = geoCouronne(6, 8, 6, 5);
+  // V001.6 : sur téléphone (OPT.leger), couronnes de l'allée à facettes moins fines (2,4 fois moins de triangles)
+  const couronneProche = OPT.leger ? geoCouronne(13, 8, 6, 3) : geoCouronne(13, 12, 8, 3), couronneLoin = geoCouronne(6, 8, 6, 5);
   const tronc = ombrer(new THREE.CylinderGeometry(0.22, 0.32, 1, 7).translate(0, 0.5, 0), 0x4b3c2e);
   const matArbre = new THREE.MeshBasicMaterial({ vertexColors: true });
   let verts = [0x5b8a36, 0x4c7a2d, 0x6a9a3c, 0x557f33, 0x7aa044, 0x456f2a, 0x8aa84a];
@@ -776,6 +781,7 @@ export function construireExterieur(P, IMG = {}, OPT = {}) {
   const cp = R.chaussee_proche, cl = R.chaussee_lointaine;
   const voitures = construireVoitures({
     ZS, x0: -450, x1: X1 - 10, rnd, qualite: OPT.qualite,
+    garder: OPT.leger ? x => Math.abs(x) <= 200 : null,   // V001.6 : téléphone, voitures à moins de 200 m seulement
     portee: OPT.qualite === 'eleve' ? 130 : 90,   // tronçons de 80 m : détaillé jusqu'à ±80 m (Moyen) ou ±160 m (Élevé), allégé au-delà
     lignes: [{ y: cp[0] + 1.05, sens: 1 }, { y: cp[1] - 1.05, sens: 1 }, { y: cl[0] + 1.05, sens: -1 }, { y: cl[1] - 1.05, sens: -1 }],
   });

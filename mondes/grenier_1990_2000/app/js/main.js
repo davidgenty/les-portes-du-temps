@@ -315,7 +315,10 @@ async function charger() {
     const meta = await (await fetch(METADONNEES, { cache: 'no-cache' })).json();
 
     const gltf = await new GLTFLoader().loadAsync(MODELE, ev => {
-      if (ev.lengthComputable) {
+      // V001.6 : servi compressé (GitHub Pages), la taille annoncée est celle du fichier compressé : on affiche alors
+      // seulement les Mo reçus
+      if (!ev.lengthComputable || ev.loaded > ev.total) { etat.textContent = `Chargement du grenier… ${(ev.loaded / 1e6).toFixed(1)} Mo reçus`; return; }
+      {
         barre.style.width = (ev.loaded / ev.total * 100).toFixed(0) + '%';
         etat.textContent = `Chargement du grenier… ${(ev.loaded / 1e6).toFixed(1)} / ${(ev.total / 1e6).toFixed(1)} Mo`;
       }
@@ -336,7 +339,14 @@ async function charger() {
     modele.traverse(o => { if (o.userData.ciel) exterieur.push(o); });
     if (meta.lightmaps && Object.keys(meta.lightmaps).length) {
       const textures = {};
-      await Promise.all(Object.entries(meta.lightmaps).filter(([, v]) => v.fichier).map(async ([k, v]) => { textures[k] = await new THREE.TextureLoader().loadAsync(EXPORT + v.fichier); }));
+      // V001.6 : sur téléphone ou tablette, l'éclairage intérieur en 2048 px (JPEG, 0,7 Mo au lieu de 8,4 Mo) ;
+      // en cas d'absence, l'original est chargé
+      const TELEPHONE = { 'lightmap_interieur.png': 'telephone/lightmap_interieur_2048.jpg' };
+      const leger = document.documentElement.classList.contains('tactile');
+      const chargerLm = f => new THREE.TextureLoader().loadAsync(EXPORT + f);
+      await Promise.all(Object.entries(meta.lightmaps).filter(([, v]) => v.fichier).map(async ([k, v]) => {
+        textures[k] = leger && TELEPHONE[v.fichier] ? await chargerLm(TELEPHONE[v.fichier]).catch(() => chargerLm(v.fichier)) : await chargerLm(v.fichier);
+      }));
       eclairageCuit = appliquerLightmaps(modele, meta.lightmaps, textures, C.exposition_lightmap);
       console.info('[visite] lumière précalculée :', eclairageCuit.materiaux.length, 'matériaux ; sans UV :', eclairageCuit.sansUV, '; non attribués :', eclairageCuit.sansEnsemble, '; lumière par sommets :', eclairageCuit.parSommets, 'maillages');
     } else console.warn('[visite] export sans lumière précalculée : éclairage temps réel de secours');

@@ -36,7 +36,9 @@ export class LecteurMusical {
     this.enVisite = false;            // souris capturée (déplacement en cours)
     this.attenteInteraction = false;  // lecture demandée mais refusée par le navigateur : on attend un clic / une touche
     this.audio = new Audio();
-    this.audio.preload = 'auto';
+    // V001.6 : sur téléphone ou tablette (commandes au doigt), le morceau n'est téléchargé qu'au moment de l'écouter,
+    // pour laisser toute la connexion à la maquette pendant le chargement
+    this.audio.preload = document.documentElement.classList.contains('tactile') ? 'none' : 'auto';
     this.construireInterface();
     this.brancherMenu();
     this.appliquerVolume();
