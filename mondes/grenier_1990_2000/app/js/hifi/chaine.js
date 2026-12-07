@@ -82,6 +82,7 @@ export class ChaineHifi {
     this.molVolume = new Piece(n('Volume_·_pivot_Y')).regler(X);
     this.aiguille = new Piece(n('Curseur_sur_la_graduation')).regler(X, Z);
     this.eqPieces = ['60Hz', '150Hz', '400Hz', '1kHz', '3kHz', '10kHz'].map(f => new Piece(n('Curseur_égaliseur_' + f)).regler(X, Y));
+    this.curVolume = this._creerCurseurVolume(n('Curseur_égaliseur_10kHz'));   // V001.3
     this.portes = [1, 2].map(k => new Piece(n(`Porte_de_cassette_${k}_·_charnière_basse_X`)).regler(Z));
     this.capot = new Piece(n('Capot_·_pivot_des_charnières_X')).regler(Z);
     this.bras = new Piece(n('Bras_de_lecture_·_pivot_horizontal_Z')).regler(Y, Y);
@@ -118,6 +119,7 @@ export class ChaineHifi {
     act(this.alim.o, { t: 'alim' }); act(n('Marquage_alimentation') || this.alim.o, { t: 'alim' });
     act(this.reglage.o, { t: 'reglage' }); act(this.molVolume.o, { t: 'volume' });
     this.eqPieces.forEach((p, i) => act(p.o, { t: 'eq', i }));
+    if (this.curVolume) for (const o of [this.curVolume.o, ...this.decorVolume]) act(o, { t: 'volume', curseur: true });   // V001.3
     racine.traverse(o => { const m = o.name.match(/^Rail_égaliseur(\d*)$/); if (m) act(o, { t: 'eq', i: m[1] ? +m[1] : 0 }); });
     this.portes.forEach((p, d) => act(p.o, { t: 'porte', d }));
     act(this.capot.o, { t: 'capot' }); act(this.bras.o, { t: 'bras' }); const rb = n('Repose-bras'); if (rb) act(rb, { t: 'bras' });
@@ -188,7 +190,39 @@ export class ChaineHifi {
     const z0 = zCadran(b, LIMITES[b][0]), z1 = zCadran(b, LIMITES[b][1]);
     this.reglage.poser(-((zCadran(b, f) - z0) / (z1 - z0)) * TOURS_CADRAN * 2 * Math.PI);
   }
-  _poserVolume() { this.molVolume.poser(-(this.etat.volume - 0.5) * 1.6 * Math.PI); this.audio.reglerVolume(this.etat.marche ? this.etat.volume : 0); }
+  // V001.3 : grand curseur de volume, même allure que ceux de l'égaliseur (course ±1,05 cm autour de 0,7325 m)
+  _creerCurseurVolume(modele10k) {
+    if (!modele10k) return null;
+    const parent = modele10k.parent, pas = 0.0285, yc = 0.7325, course = 0.0105;
+    const w0 = modele10k.getWorldPosition(new THREE.Vector3());
+    const versParent = w => parent.worldToLocal(w.clone());
+    // curseur : copie conforme (mêmes pièces et matières), un pas plus à droite
+    const c = modele10k.clone(true); c.name = 'Curseur_égaliseur_volume';
+    c.position.copy(modele10k.position).add(versParent(w0.clone().add(new THREE.Vector3(0, 0, pas))).sub(versParent(w0)));
+    parent.add(c); c.updateMatrixWorld(true);
+    // glissière, graduations et sérigraphie : posées dans le monde contre la façade (x = 0,8076), face au visiteur
+    const z = w0.z + pas, xF = 0.8076, decor = [];
+    const plaque = (l, h, y, dz, mat, nom) => {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(l, h), mat); m.name = nom;
+      m.position.copy(versParent(new THREE.Vector3(xF, y, z + dz)));
+      m.quaternion.copy(parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(new THREE.Quaternion().setFromAxisAngle(Y, -Math.PI / 2)));
+      parent.add(m); m.updateMatrixWorld(true); decor.push(m); return m;
+    };
+    const noir = new THREE.MeshBasicMaterial({ color: 0x0b0b0c });
+    const gris = new THREE.MeshBasicMaterial({ color: 0x3c3c3c });
+    // mêmes proportions que les glissières de l'égaliseur (relevées à l'écran) : 3,4 mm × 29 mm, 3 graduations à gauche
+    plaque(0.0034, 0.029, 0.7335, 0, noir, 'Glissière_du_volume');
+    for (const dy of [-0.0062, 0, 0.0062]) plaque(0.003, 0.0005, 0.7335 + dy, -0.0072, gris, 'Graduation_du_volume');
+    const cv = document.createElement('canvas'); cv.width = 256; cv.height = 64;
+    const g = cv.getContext('2d'); g.fillStyle = '#3c3c3c'; g.font = '40px "Century Gothic", Futura, "Trebuchet MS", Arial, sans-serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('VOLUME', 128, 34);
+    const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+    plaque(0.032, 0.008, 0.7155, 0, new THREE.MeshBasicMaterial({ map: tex, transparent: true }), 'Sérigraphie_VOLUME');
+    this.decorVolume = decor;
+    return new Piece(c).regler(X, Y);
+  }
+  _poserVolume() { this.molVolume.poser(-(this.etat.volume - 0.5) * 1.6 * Math.PI);
+    if (this.curVolume) this.curVolume.poser(0, (this.etat.volume * 2 - 1) * 0.0105 - (this.curVolume.pMonde.y - 0.7325)); this.audio.reglerVolume(this.etat.marche ? this.etat.volume : 0); }
   _poserTouches(d) { this.touches[d].forEach((p, i) => p.poser(0, this.decks[d].enfoncees.has(i) ? this.deplaceTouche : 0)); }
   _montrerCassette(d, oui) { for (const { o } of this.cassettePieces[d]) { o.visible = oui; o.userData.retire = !oui; } }
   _majEtiquette(d) {
@@ -590,7 +624,8 @@ export class ChaineHifi {
       case 'selecteur': return a.s === 'PHONO' ? 'PHONO : écouter la platine vinyle' : `${a.s} : radio ${a.s === 'FM' ? '(modulation de fréquence)' : '(ondes moyennes)'}`;
       case 'alim': return e.marche ? 'POWER : éteindre la chaîne' : 'POWER : allumer la chaîne';
       case 'reglage': return 'Accord : molette de la souris ou glisser · clic : station suivante (Maj : précédente)';
-      case 'volume': return `Volume ${Math.round(e.volume * 100)} % : molette de la souris ou glisser`;
+      case 'volume': return a.curseur ? `Volume ${Math.round(e.volume * 100)} % : glisser vers le haut ou le bas · clic sur la glissière · molette`
+        : `Volume ${Math.round(e.volume * 100)} % : molette de la souris ou glisser`;
       case 'eq': return `Égaliseur ${['60 Hz', '150 Hz', '400 Hz', '1 kHz', '3 kHz', '10 kHz'][a.i]} : ${e.eq[a.i] > 0 ? '+' : ''}${e.eq[a.i]} dB · glisser ou molette`;
       case 'porte': return this.decks[a.d].porteCible ? `Refermer la porte ${a.d ? 'B' : 'A'}` : `Ouvrir la porte ${a.d ? 'B' : 'A'} (changer de cassette)`;
       case 'capot': return this.disque.capotCible ? 'Refermer le capot' : 'Ouvrir le capot de la platine';
@@ -600,7 +635,9 @@ export class ChaineHifi {
     }
     return '';
   }
-  _executer(a, e) {
+  _executer(a, e, point) {
+    // V001.3 : un clic sur la glissière place directement le curseur de volume à cet endroit
+    if (a.t === 'volume' && a.curseur && point) { this.audio.activer(); this.reglerVolume((point.y - (0.7325 - 0.0105)) / 0.021); this._sauver(); return; }
     switch (a.t) {
       case 'touche': this.toucheCassette(a.d, a.i); break;
       case 'selecteur': this.choisirSelecteur(a.s); break;
@@ -644,7 +681,7 @@ export class ChaineHifi {
       if (this.mode === 'debout' || this.trans || e.button !== 0) return;
       if (e.target !== this.canvas) return;
       const t = this._toucher(e); if (!t) return;
-      glisse = { a: t.a, x: e.clientX, y: e.clientY, bouge: false, v0: t.a.t === 'volume' ? this.etat.volume : t.a.t === 'eq' ? this.etat.eq[t.a.i] : 0 };
+      glisse = { a: t.a, point: t.point, x: e.clientX, y: e.clientY, bouge: false, v0: t.a.t === 'volume' ? this.etat.volume : t.a.t === 'eq' ? this.etat.eq[t.a.i] : 0 };
       e.preventDefault();
     });
     window.addEventListener('pointermove', e => {
@@ -655,7 +692,7 @@ export class ChaineHifi {
         if (glisse.bouge) {
           const a = glisse.a;
           if (a.t === 'reglage' || a.t === 'cadran') { this.accorder((dx + dy - (glisse.dernier || 0)) * PAS[this.etat.bandeRadio] * 0.8); glisse.dernier = dx + dy; }
-          else if (a.t === 'volume') this.reglerVolume(glisse.v0 + (dx + dy) / 220);
+          else if (a.t === 'volume') this.reglerVolume(glisse.v0 + (a.curseur ? dy / 160 : (dx + dy) / 220));
           else if (a.t === 'eq') this.reglerEq(a.i, glisse.v0 + dy / 6);
           this._bulle(e, this._libelle(a));
         }
@@ -667,7 +704,7 @@ export class ChaineHifi {
     });
     window.addEventListener('pointerup', e => {
       if (!glisse) return; const g = glisse; glisse = null;
-      if (!g.bouge) this._executer(g.a, e); else this._sauver();
+      if (!g.bouge) this._executer(g.a, e, g.point); else this._sauver();
     });
     window.addEventListener('wheel', e => {
       if (this.mode === 'debout' || this.trans || e.target !== this.canvas) return;
