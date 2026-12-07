@@ -93,12 +93,15 @@ graphique de 2017) et garde en mémoire ce qu'on y a laissé.
 
 ## Version en ligne et version complète
 
-Cette page présente la **version en ligne**. La version complète tourne sur mon PC, avec un petit serveur
-local, et ajoute :
+Cette page présente la **version en ligne**. Quelques limites, à connaître avant de visiter :
 
-* la vraie navigation Internet dans le Pentium (Internet Explorer y ouvre de vrais sites, YouTube compris) ;
-* la radio de la chaîne hi-fi ;
-* tous mes albums sur la chaîne hi-fi (ici, un seul morceau).
+* **Internet dans le Pentium est très limité.** Internet Explorer s'ouvre, et quelques sites comme Wikipédia
+  s'affichent, mais la plupart des sites (YouTube, par exemple) refusent d'apparaître à l'intérieur d'une autre
+  page : inutile d'insister, ce n'est pas votre connexion.
+* **Pas de radio** sur la chaîne hi-fi.
+* **Un seul morceau** sur la chaîne hi-fi.
+
+Tout cela fonctionne dans la version complète, qui tourne sur mon PC avec un petit serveur local.
 
 Pour une publication publique, quelques éléments ont aussi été remplacés : les deux affiches de films du grenier
 sont devenues des affiches originales, sans marque, et l'image et les sons de démarrage de Windows 95 ne sont pas
