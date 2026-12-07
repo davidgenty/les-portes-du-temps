@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Bienvenue sur Internet</title>
+<style>
+  body { margin: 0; font: 13px "Times New Roman", serif; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='8'%3E%3Crect width='120' height='8' fill='%23ffffff'/%3E%3Crect width='22' height='8' fill='%23000080'/%3E%3C/svg%3E") repeat-y; color: #000; }
+  .page { margin-left: 150px; padding: 14px 18px 30px 0; max-width: 560px; }
+  h1 { font: bold 26px Arial, sans-serif; color: #000080; margin: 4px 0 2px; }
+  h2 { font: bold 15px Arial, sans-serif; color: #800000; margin: 18px 0 6px; border-bottom: 1px solid #c0c0c0; }
+  a { color: #0000ee; } a:visited { color: #551a8b; }
+  .bandeau { font: italic 12px Arial, sans-serif; color: #404040; }
+  .marquee { overflow: hidden; white-space: nowrap; background: #ffffcc; border: 1px solid #c0c0c0; padding: 2px 0; margin: 10px 0; font: 12px Arial, sans-serif; }
+  .marquee span { display: inline-block; padding-left: 100%; animation: defile 22s linear infinite; }
+  @keyframes defile { to { transform: translateX(-100%); } }
+  .note { font: 11px Arial, sans-serif; color: #606060; }
+  form { margin: 6px 0; } input[type=text] { width: 300px; }
+  .compteur { font: 12px "Courier New", monospace; background: #000; color: #0f0; padding: 1px 6px; }
+  ul { margin: 4px 0; padding-left: 20px; } li { margin: 3px 0; }
+  .menu { position: fixed; left: 26px; top: 20px; width: 110px; font: bold 12px Arial, sans-serif; }
+  .menu a { display: block; color: #000080; margin-bottom: 10px; }
+</style>
+</head>
+<body>
+<div class="menu"><a href="#recherche">Rechercher</a><a href="#encyclo">Encyclopédie</a><a href="#archives">Archives du Web</a><a href="#pc">Le Pentium</a></div>
+<div class="page">
+  <h1>Bienvenue sur Internet !</h1>
+  <div class="bandeau">Page de démarrage du Pentium 166 du grenier · « optimisé pour Internet Explorer, 800 × 600 »</div>
+  <div class="marquee"><span>★ Nouveau : le Pentium du grenier se connecte au Web moderne avec son navigateur d'époque… ★ Wikipédia, Google, YouTube… s'affichent sur l'écran du Pentium ; en cas de souci : « Ouvrir dans Windows » ★</span></div>
+
+  <h2 id="recherche">Rechercher sur le Web</h2>
+  <form id="formulaire" action="https://www.google.com/search" method="get">
+    <input type="text" id="champ" name="q" placeholder="Votre recherche"> <input type="submit" value="Rechercher">
+  </form>
+  <p class="note" id="note-moteur">Moteur : Google.</p>
+  <script>
+  // Mode de secours (page affichée dans un cadre, moteur moderne absent) : Google refuse les cadres,
+  // la recherche passe alors par Marginalia Search, qui les accepte.
+  if (window.top !== window) {
+    document.getElementById('formulaire').action = 'https://search.marginalia.nu/search';
+    document.getElementById('champ').name = 'query';
+    document.getElementById('note-moteur').textContent = "Moteur : Marginalia Search (mode de secours : Google, Bing, DuckDuckGo et Qwant refusent l'affichage dans un cadre).";
+  }
+  </script>
+
+  <h2 id="encyclo">Encyclopédie</h2>
+  <ul>
+    <li><a href="https://fr.wikipedia.org/wiki/Windows_95">Windows 95</a> sur Wikipédia</li>
+    <li><a href="https://fr.wikipedia.org/wiki/Intel_Pentium">Intel Pentium</a></li>
+    <li><a href="https://fr.wikipedia.org/wiki/Internet_Explorer">Internet Explorer</a></li>
+  </ul>
+
+  <h2 id="archives">Archives du Web</h2>
+  <ul>
+    <li><a href="https://archive.org/">Internet Archive</a> — logiciels, livres, musique et films anciens</li>
+    <li><a href="https://www.dosdays.co.uk/topics/bios_award.php">DOS Days</a> — les BIOS Award des années 1990</li>
+  </ul>
+
+  <h2 id="pc">Le Pentium du grenier</h2>
+  <p>Fujitsu Pentium 166 MHz · 16 Mo de mémoire (estimation) · Windows 95.<br>
+  Vous êtes le visiteur n° <span class="compteur">000166</span> depuis 1997.</p>
+  <p class="note">Page locale de la visite ROOM 1990–2000 (P001.5.1) : aucune donnée n'est envoyée.</p>
+</div>
+</body>
+</html>

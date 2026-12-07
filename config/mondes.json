@@ -1,0 +1,43 @@
+{
+  "_note": "Registre des mondes de LES PORTES DU TEMPS. Coordonnées propres à CHAQUE monde : repère Blender de sa maquette (x, y en mètres au sol), regard « yaw » en radians (0 = vers +Y Blender, positif = vers -X), « pitch » en radians (négatif = vers le bas). Ne jamais reporter une position d'un monde dans un autre.",
+  "version": 1,
+  "monde_initial_propose": "grenier_1990_2000",
+  "mondes": {
+    "grenier_1990_2000": {
+      "nom": "Grenier — 1990–2000",
+      "nom_accueil": "Le grenier",
+      "sous_titre": "ROOM 1990–2000",
+      "description": "Le grenier familial des années 1990–2000 : le Pentium 166, la chaîne hi-fi, les jouets et les photographies.",
+      "repertoire": "mondes/grenier_1990_2000",
+      "page": "app/index.html",
+      "version_source": "ROOM 1990–2000 P001.5.1",
+      "adaptateur": "grenier",
+      "image": "moteur_commun/images/grenier.jpg",
+      "cle_position": "grenier.position",
+      "depart": null,
+      "points": {
+        "haut_escalier": { "x": 1.40, "y": -0.85, "yaw": 1.20, "pitch": -0.06, "description": "Sommet de l'escalier, sur le palier (x = 1,40 : seul axe libre du palier pour un corps de 17 cm de rayon) : regard le long de la rambarde, vers le grenier" },
+        "secours": { "x": 0.025, "y": -0.257, "yaw": 0.0, "pitch": -0.05, "description": "Point de départ validé de P001.5.1 (palier côté cloison)" }
+      },
+      "capacites": ["pentium_166", "internet_webview2", "chaine_hifi", "chaise_pivotante", "postures"]
+    },
+    "appartement_bruxelles": {
+      "nom": "Bruxelles",
+      "nom_accueil": "L'appartement de Bruxelles",
+      "sous_titre": "BRUSSELS APARTMENT 3D",
+      "description": "L'ancien appartement de Bruxelles : le salon, la cuisine, la terrasse, le téléviseur et « Là où demeure mon âme ».",
+      "repertoire": "mondes/appartement_bruxelles",
+      "page": "app/index.html",
+      "version_source": "BRUSSELS APARTMENT 3D P002.7",
+      "adaptateur": "bruxelles",
+      "image": "moteur_commun/images/bruxelles.jpg",
+      "cle_position": "visite.position",
+      "depart": null,
+      "points": {
+        "entree": { "x": 6.15, "y": -5.40, "yaw": 1.20, "pitch": -0.05, "description": "Patio d'entrée, juste derrière la porte, regard vers l'intérieur : le salon par la baie du patio (la porte reste derrière, à gauche)" },
+        "secours": { "x": 2.1, "y": -3.3, "yaw": 0.0, "pitch": -0.05, "description": "Point de départ validé de P002.7 (salon, regard vers la baie)" }
+      },
+      "capacites": ["television", "bande_originale", "vue_exterieure"]
+    }
+  }
+}

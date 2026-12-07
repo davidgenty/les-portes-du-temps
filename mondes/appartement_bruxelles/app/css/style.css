@@ -1,0 +1,204 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #d9dce0; font-family: "Segoe UI", system-ui, sans-serif; color: #222; }
+canvas#scene { display: block; width: 100vw; height: 100vh; }
+[hidden] { display: none !important; }
+
+#chargement, #accueil {
+  position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(30, 32, 36, .55); backdrop-filter: blur(2px);
+}
+.carte {
+  background: #fbfaf7; border-radius: 10px; padding: 28px 32px; width: min(560px, 92vw);
+  box-shadow: 0 10px 40px rgba(0,0,0,.25);
+}
+h1 { margin: 0 0 4px; font-size: 24px; font-weight: 600; }
+.sous-titre { margin: 0 0 20px; color: #666; font-size: 14px; }
+.barre { height: 6px; background: #e4e1da; border-radius: 3px; overflow: hidden; }
+#barre-progression { height: 100%; width: 0; background: #7a2032; transition: width .2s; }
+#etat-chargement { font-size: 13px; color: #666; margin: 10px 0 0; }
+
+button { font: inherit; cursor: pointer; border-radius: 6px; border: 1px solid #c9c4ba; background: #fff; padding: 6px 12px; }
+button:hover { background: #f1eee8; }
+button.principal { display: block; width: 100%; padding: 12px; font-size: 16px; background: #7a2032; color: #fff; border: 0; margin-bottom: 18px; }
+button.principal:hover { background: #8d2a3e; }
+
+table.touches { width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 16px; }
+table.touches td { padding: 4px 0; border-bottom: 1px solid #eeebe5; }
+table.touches td:first-child { white-space: nowrap; }
+table.touches td:last-child { text-align: right; color: #555; padding-left: 12px; }
+kbd { display: inline-block; min-width: 22px; text-align: center; padding: 1px 5px; margin: 0 1px; border: 1px solid #c9c4ba; border-bottom-width: 2px; border-radius: 4px; background: #fff; font: 12px Consolas, monospace; }
+
+.reglages { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; font-size: 14px; }
+.reglages select { font: inherit; margin-left: 6px; padding: 3px; }
+.note { font-size: 12px; color: #777; margin: 12px 0 0; min-height: 1em; }
+
+#hud { position: fixed; inset: 0; pointer-events: none; }
+#piece { position: absolute; left: 16px; bottom: 14px; padding: 4px 10px; border-radius: 4px; background: rgba(0,0,0,.45); color: #fff; font-size: 14px; }
+#viseur { position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: rgba(255,255,255,.85); box-shadow: 0 0 2px rgba(0,0,0,.6); }
+#btn-reinit-hud { position: absolute; right: 16px; bottom: 14px; pointer-events: auto; background: rgba(0,0,0,.45); color: #fff; border: 0; }
+#fps { position: fixed; top: 10px; left: 10px; padding: 3px 8px; background: rgba(0,0,0,.55); color: #9f9; font: 13px Consolas, monospace; border-radius: 4px; }
+#erreur { position: fixed; left: 50%; top: 20px; transform: translateX(-50%); max-width: 80vw; padding: 12px 16px; background: #fde8e8; color: #7a1010; border: 1px solid #e3a3a3; border-radius: 6px; font-size: 14px; white-space: pre-wrap; }
+
+details.options { margin-top: 12px; font-size: 13px; }
+details.options summary { cursor: pointer; color: #555; margin-bottom: 8px; }
+details.options .reglages { margin-top: 6px; }
+#banc { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(30,32,36,.55); }
+#banc pre { font: 13px Consolas, monospace; white-space: pre-wrap; background: #f3f1ec; padding: 10px; border-radius: 6px; }
+
+/* ------------------------------------------------------------------ P002.4 : lecteur musical */
+#lecteur-musique {
+  position: fixed; right: 16px; bottom: 56px; z-index: 20;
+  font: 13px/1.3 "Segoe UI", system-ui, sans-serif; color: #f4efe6;
+  transition: opacity .8s ease;
+}
+#lecteur-musique.endormi { opacity: 0; }
+#lecteur-musique.endormi:hover { opacity: 1; }
+#lecteur-musique button { background: none; border: 0; padding: 4px; color: inherit; border-radius: 50%; line-height: 0; }
+#lecteur-musique button:hover { background: rgba(255,255,255,.14); }
+#lecteur-musique svg { width: 18px; height: 18px; fill: currentColor; }
+.mus-panneau {
+  width: 300px; padding: 10px 12px 8px; border-radius: 12px;
+  background: rgba(28, 24, 26, .72); border: 1px solid rgba(255,255,255,.12);
+  box-shadow: 0 6px 24px rgba(0,0,0,.28);   /* pas de flou d'arrière-plan : il serait recalculé à chaque image de la scène */
+}
+.mus-entete { display: flex; align-items: flex-start; gap: 8px; }
+.mus-infos { flex: 1; min-width: 0; }
+.mus-titre { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: .2px; }
+.mus-artiste { font-size: 12px; color: #d9b8a0; }
+.mus-temps { display: flex; align-items: center; gap: 8px; margin: 8px 0 4px; font: 11px Consolas, monospace; color: #cfc6ba; }
+.mus-commandes { display: flex; align-items: center; gap: 4px; }
+.mus-commandes .mus-lecture svg { width: 24px; height: 24px; }
+.mus-prec, .mus-suiv { display: none; }
+#lecteur-musique.plusieurs .mus-prec, #lecteur-musique.plusieurs .mus-suiv { display: inline-block; }
+.mus-boucle { position: relative; opacity: .45; }
+.mus-boucle.actif { opacity: 1; color: #f0c9a8; }
+.mus-un { display: none; position: absolute; right: 1px; bottom: 1px; font: bold 9px sans-serif; }
+.mus-boucle.un .mus-un { display: block; }
+.mus-vol { display: flex; align-items: center; gap: 4px; margin-left: auto; color: #cfc6ba; }
+.mus-vol svg { width: 16px; height: 16px; }
+.mus-message { font-size: 11px; color: #f0c9a8; min-height: 0; }
+.mus-message:empty { display: none; }
+.mus-message:not(:empty) { margin-top: 4px; }
+/* curseurs fins */
+#lecteur-musique input[type=range] { -webkit-appearance: none; appearance: none; height: 4px; border-radius: 2px; background: rgba(255,255,255,.22); outline: none; margin: 0; }
+#lecteur-musique .mus-progression { flex: 1; background: linear-gradient(to right, #d9a37f var(--p, 0%), rgba(255,255,255,.22) var(--p, 0%)); }
+#lecteur-musique .mus-volume { width: 70px; }
+#lecteur-musique input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 11px; height: 11px; border-radius: 50%; background: #f4efe6; cursor: pointer; }
+#lecteur-musique input[type=range]::-moz-range-thumb { width: 11px; height: 11px; border: 0; border-radius: 50%; background: #f4efe6; cursor: pointer; }
+/* icône réduite */
+.mus-icone { display: none; }
+#lecteur-musique.reduit .mus-panneau { display: none; }
+#lecteur-musique.reduit .mus-icone {
+  display: block; width: 40px; height: 40px; padding: 0 !important; border-radius: 50% !important;
+  background: rgba(28, 24, 26, .62) !important; border: 1px solid rgba(255,255,255,.14) !important;
+  box-shadow: 0 4px 16px rgba(0,0,0,.25);
+}
+#lecteur-musique.reduit .mus-icone svg { width: 20px; height: 20px; }
+#lecteur-musique.reduit:not(.en-lecture) .mus-icone { color: #a59c92; }
+/* section musique du menu Échap */
+.reglages.musique-menu { margin-top: 12px; padding-top: 10px; border-top: 1px solid #eeebe5; }
+.reglages.musique-menu input[type=range] { vertical-align: middle; width: 110px; margin-left: 6px; }
+
+/* ------------------------------------------------------------------ P002.6 : télévision interactive */
+.reglages.tele-menu select { margin-left: 6px; }
+#tv-indice {
+  position: fixed; left: 50%; top: calc(50% + 22px); transform: translateX(-50%); z-index: 15; pointer-events: none;
+  padding: 4px 10px; border-radius: 12px; background: rgba(20, 22, 26, .62); color: #f4efe6;
+  font: 13px "Segoe UI", system-ui, sans-serif; opacity: 0; transition: opacity .25s ease;
+}
+#tv-indice.visible { opacity: 1; }
+body.vise-tele #viseur { width: 10px; height: 10px; margin: -5px 0 0 -5px; background: #f0c9a8; }
+#reprise-visite {
+  position: fixed; left: 50%; top: 14px; transform: translateX(-50%); z-index: 18; pointer-events: none;
+  padding: 6px 14px; border-radius: 14px; background: rgba(20, 22, 26, .6); color: #f4efe6;
+  font: 13px "Segoe UI", system-ui, sans-serif;
+}
+#reprise-visite kbd { background: rgba(255,255,255,.15); border-radius: 3px; padding: 0 4px; font: inherit; }
+
+#telecommande {
+  position: fixed; left: 16px; bottom: 52px; z-index: 21;
+  font: 13px/1.3 "Segoe UI", system-ui, sans-serif; color: #f4efe6;
+}
+#telecommande.fermee { display: none; }
+#telecommande button { background: none; border: 0; padding: 4px; color: inherit; border-radius: 50%; line-height: 0; cursor: pointer; }
+#telecommande button:hover:not(:disabled) { background: rgba(255,255,255,.14); }
+#telecommande button:disabled { opacity: .35; cursor: default; }
+#telecommande svg { width: 18px; height: 18px; fill: currentColor; }
+.tv-panneau {
+  width: 340px; padding: 10px 12px 8px; border-radius: 12px;
+  background: rgba(22, 26, 32, .74); border: 1px solid rgba(255,255,255,.12);
+  box-shadow: 0 6px 24px rgba(0,0,0,.28);
+}
+.tv-entete { display: flex; align-items: center; gap: 6px; }
+.tv-voyant { width: 8px; height: 8px; border-radius: 50%; background: #b33a2e; box-shadow: 0 0 4px #b33a2e; flex: none; }
+#telecommande.allumee .tv-voyant { background: #5fc27a; box-shadow: 0 0 5px #5fc27a; }
+.tv-infos { flex: 1; min-width: 0; }
+.tv-titre { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tv-sous-titre { font-size: 12px; color: #a9c0d6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#telecommande button.tv-liste-btn.actif { color: #9fc6ec; }
+.tv-reprise { display: flex; gap: 6px; margin-top: 8px; }
+.tv-reprise button, .tv-ajouter, .tv-liste-entete button {
+  border-radius: 14px !important; line-height: 1.2 !important; padding: 4px 10px !important;
+  background: rgba(255,255,255,.12) !important; font: 12px "Segoe UI", system-ui, sans-serif;
+}
+.tv-reprise .tv-reprendre, .tv-ajouter { background: #2f6fa8 !important; }
+.tv-temps { display: flex; align-items: center; gap: 8px; margin: 8px 0 4px; font: 11px Consolas, monospace; color: #c3ccd6; }
+.tv-commandes { display: flex; align-items: center; gap: 2px; }
+.tv-commandes .tv-lecture svg { width: 24px; height: 24px; }
+#telecommande button.tv-marche { color: #e58b80; }
+#telecommande.allumee button.tv-marche { color: #7fd497; }
+.tv-prec, .tv-suiv { display: none; }
+#telecommande.plusieurs .tv-prec, #telecommande.plusieurs .tv-suiv { display: inline-block; }
+.tv-boucle, .tv-format { position: relative; }
+.tv-boucle { opacity: .7; }
+#telecommande button.tv-boucle.actif { opacity: 1; color: #9fc6ec; }
+.tv-mode, .tv-mode-f { position: absolute; right: -1px; bottom: -1px; font: bold 9px sans-serif; }
+.tv-plein { margin-left: auto; }
+.tv-son { display: flex; align-items: center; gap: 6px; margin-top: 4px; color: #c3ccd6; }
+.tv-son svg { width: 16px; height: 16px; }
+.tv-ajouter { margin-left: auto; color: #fff !important; }
+.tv-message { font-size: 11px; color: #f0c9a8; }
+.tv-message:empty { display: none; }
+.tv-message:not(:empty) { margin-top: 5px; }
+#telecommande input[type=range] { -webkit-appearance: none; appearance: none; height: 4px; border-radius: 2px; background: rgba(255,255,255,.22); outline: none; margin: 0; }
+#telecommande .tv-progression { flex: 1; background: linear-gradient(to right, #6fa8dc var(--p, 0%), rgba(255,255,255,.22) var(--p, 0%)); }
+#telecommande .tv-volume { width: 90px; }
+#telecommande input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 11px; height: 11px; border-radius: 50%; background: #f4efe6; cursor: pointer; }
+#telecommande input[type=range]::-moz-range-thumb { width: 11px; height: 11px; border: 0; border-radius: 50%; background: #f4efe6; cursor: pointer; }
+.tv-liste { margin-top: 8px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,.12); }
+.tv-liste-entete { display: flex; align-items: center; gap: 6px; }
+.tv-liste-entete strong { flex: 1; font-size: 12px; }
+.tv-elements { list-style: decimal; margin: 6px 0 0; padding-left: 22px; max-height: 180px; overflow-y: auto; font-size: 12px; }
+.tv-elements li { display: flex; align-items: center; }
+.tv-elements li::marker { color: #8a97a5; }
+.tv-nom { flex: 1; text-align: left; border-radius: 4px !important; padding: 3px 4px !important; line-height: 1.3 !important;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font: 12px "Segoe UI", system-ui, sans-serif; }
+#telecommande .tv-elements li.courant button.tv-nom { color: #9fc6ec; font-weight: 600; }
+#telecommande .tv-elements li.illisible button.tv-nom { color: #e58b80; text-decoration: line-through; }
+#telecommande .tv-elements li.a-autoriser button.tv-nom { color: #b8b0a6; font-style: italic; }
+.tv-retirer svg { width: 14px !important; height: 14px !important; }
+.tv-note { font-size: 11px; color: #8a97a5; margin: 6px 0 0; }
+.tv-icone { display: none; }
+#telecommande.reduite .tv-panneau { display: none; }
+#telecommande.reduite .tv-icone {
+  display: block; width: 40px; height: 40px; padding: 0 !important; border-radius: 50% !important;
+  background: rgba(22, 26, 32, .62) !important; border: 1px solid rgba(255,255,255,.14) !important;
+}
+#telecommande.reduite .tv-icone svg { width: 20px; height: 20px; }
+#telecommande.reduite.en-lecture .tv-icone { color: #9fc6ec; }
+
+/* mode cinéma : même élément vidéo, plein écran */
+#tv-cinema { display: none; }
+#tv-cinema video { display: none; }
+#tv-cinema.actif { display: flex; position: fixed; inset: 0; z-index: 50; background: #000; align-items: center; justify-content: center; }
+#tv-cinema.actif video { display: block; width: 100%; height: 100%; object-fit: contain; }
+#tv-cinema.actif.remplir video { object-fit: cover; }
+#tv-cinema.actif #telecommande { left: 50%; transform: translateX(-50%); bottom: 24px; transition: opacity .6s ease; }
+#tv-cinema.actif.calme { cursor: none; }
+#tv-cinema.actif.calme #telecommande { opacity: 0; }
+/* P002.6 : choix de la musique à l'entrée */
+.choix-entree { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.choix-entree .secondaire { padding: 10px 16px; border-radius: 6px; border: 1px solid #cfc8bd; background: #f6f3ee; color: #3a332c; cursor: pointer; font-size: 14px; }
+.choix-entree .secondaire:hover { background: #ece7df; }
+.choix-entree { margin-bottom: 18px; }
+.choix-entree button.principal { width: auto; flex: 1 1 260px; margin-bottom: 0; }

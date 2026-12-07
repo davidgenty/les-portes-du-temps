@@ -1,0 +1,66 @@
+{
+  "_note": "Pentium 166 virtuel (P001.1). Caractéristiques ESTIMÉES : le BIOS exact et la mémoire du Fujitsu du propriétaire ne sont pas connus. Modifier puis recharger la page (F5).",
+  "bios": {
+    "ligne1": "Award Modular BIOS v4.51PG, An Energy Star Ally",
+    "ligne2": "Copyright (C) 1984-97, Award Software, Inc.",
+    "version": "Release 08/14/1997 S",
+    "processeur": "PENTIUM-MMX CPU at 166MHz",
+    "type_processeur": "PENTIUM-MMX",
+    "frequence": "166MHz",
+    "memoire_ko": 16384,
+    "memoire_cache_ko": 256,
+    "disque_maitre": "FUJITSU M1636TAU",
+    "disque_maitre_resume": "LBA ,Mode 4, 1226MB",
+    "disque_esclave": "None",
+    "cd_rom": "ATAPI CD-ROM DRIVE 8X",
+    "disquette": "1.44M, 3.5 in.",
+    "pied_de_page": "08/14/97-i430TX-SMC67x-2A59GF0FC-00"
+  },
+  "durees": {
+    "_note": "Secondes. « facteur » multiplie toutes les durées (0.5 = deux fois plus rapide).",
+    "facteur": 1.0,
+    "noir_initial": 1.2,
+    "comptage_memoire": 2.6,
+    "detection_disque": 0.55,
+    "resume_configuration": 3.2,
+    "demarrage_windows_texte": 1.4,
+    "ecran_windows95": 7.0,
+    "arret_windows": 2.6
+  },
+  "ecran": {
+    "largeur_px": 800,
+    "hauteur_px": 600,
+    "effets_crt": true,
+    "lignes_balayage": true
+  },
+  "sons": {
+    "volume": 0.6,
+    "_note_fichiers": "Version publique : sons de Windows non inclus (droits de Microsoft). Emplacements facultatifs : déposer ici les sons d'époque dont vous avez le droit d'usage. S'ils manquent, la séquence continue sans eux.",
+    "demarrage_windows": "",
+    "arret_windows": "",
+    "_note_haut_parleurs": "Les sons de Windows sortent des deux enceintes multimédias posées de part et d'autre du moniteur (coordonnées Blender x, y, z).",
+    "haut_parleurs": { "gauche": [-0.664, 2.236, 0.847], "droite": [-0.665, 2.842, 0.847] }
+  },
+  "navigateur": {
+    "accueil": "pages/accueil_ie.html",
+    "recherche": "https://search.marginalia.nu/search?query=",
+    "_note_moteur": "P001.2 : vrai navigateur Edge WebView2 hors écran (moteur/MoteurInternet.exe). false = retour à l'affichage intégré (iframe) de P001.1. ips_* : images par seconde maximales selon la situation ; qualite_image : qualité JPEG des images (30 à 95) ; ie_plein_ecran : Internet Explorer s'ouvre agrandi.",
+    "moteur_moderne": true,
+    "recherche_moteur": "https://www.google.com/search?q=",
+    "ips_utilisation": 30, "ips_assis": 15, "ips_debout": 6, "distance_vue": 4.5,
+    "qualite_image": 72,
+    "ie_plein_ecran": true,
+    "_note_son": "P001.3 : son_spatialise true = le son des sites sort des deux enceintes 3D du bureau (capture du seul navigateur du Pentium) ; false = son direct de Windows comme en P001.2 (volume selon la distance). son_tampon_ms / son_tampon_max_ms : réserve du lecteur (retard du son) et retard maximal toléré avant rattrapage. son_attenuation_native_db : pendant le son spatialisé, la sortie directe du navigateur est réduite de cette valeur (inaudible) puis compensée exactement dans la capture.",
+    "son_spatialise": true, "son_tampon_ms": 45, "son_tampon_max_ms": 150, "son_attenuation_native_db": 80,
+    "favoris": [
+      ["Page de démarrage du grenier", "pages/accueil_ie.html"],
+      ["Google", "https://www.google.com/"],
+      ["YouTube", "https://www.youtube.com/"],
+      ["ChatGPT", "https://chatgpt.com/"],
+      ["Wikipédia", "https://fr.wikipedia.org/wiki/Windows_95"],
+      ["Internet Archive", "https://archive.org/"],
+      ["Marginalia (recherche)", "https://search.marginalia.nu/"],
+      ["DOS Days (BIOS Award)", "https://www.dosdays.co.uk/topics/bios_award.php"]
+    ]
+  }
+}

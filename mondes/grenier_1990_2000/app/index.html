@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visite immersive · Grenier 1990–2000 · P001.5.1</title>
+<!-- LES PORTES DU TEMPS : pont avec l'univers (V001.0, sans effet si la page est ouverte seule) ; menu simplifié (V001.1) -->
+<script src="../../../moteur_commun/pont_monde.js"></script>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/win95.css">
+<link rel="stylesheet" href="css/menu.css">
+<script type="importmap">
+{ "imports": {
+    "three": "./vendor/three/build/three.module.js",
+    "three/addons/": "./vendor/three/addons/"
+} }
+</script>
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<div id="chargement">
+  <div class="carte">
+    <h1>Le grenier · 1990–2000</h1>
+    <p class="sous-titre">Visite immersive · P001.5.1 · maquette Blender V001.5</p>
+    <div class="barre"><div id="barre-progression"></div></div>
+    <p id="etat-chargement">Chargement du grenier…</p>
+  </div>
+</div>
+
+<div id="accueil" hidden>
+  <div class="carte menu">
+    <div class="entete">
+      <div>
+        <h1>Le grenier · 1990–2000</h1>
+        <p class="sous-titre">Visite immersive · P001.5.1 · maquette Blender V001.5</p>
+      </div>
+      <div class="choix-entree">
+        <button id="btn-entrer" class="principal">Entrer dans le grenier</button>
+        <button id="btn-plein-ecran" class="secondaire">Plein écran</button>
+      </div>
+    </div>
+
+    <h2>L’essentiel</h2>
+    <div class="essentiel">
+      <div class="tuile"><div class="touches-tuile"><kbd class="g">Z</kbd><kbd class="g">Q</kbd><kbd class="g">S</kbd><kbd class="g">D</kbd></div>
+        <p>Se déplacer<small>ou flèches · <kbd>Maj</kbd> plus vite</small></p></div>
+      <div class="tuile"><div class="touches-tuile"><span class="souris" aria-hidden="true"></span></div>
+        <p>Regarder autour de soi<small>bouger la souris</small></p></div>
+      <div class="tuile"><div class="touches-tuile"><kbd class="g">Clic</kbd><span class="ou">ou</span><kbd class="g">E</kbd></div>
+        <p>Agir sur ce que vise le point<small>chaise, Pentium, moniteur, chaîne hi-fi</small></p></div>
+      <div class="tuile"><div class="touches-tuile"><kbd class="g">C</kbd></div>
+        <p>S’accroupir / se relever<small>château, figurines, Rancor</small></p></div>
+      <div class="tuile"><div class="touches-tuile"><kbd class="g">Espace</kbd></div>
+        <p>Pointe des pieds<small>maintenir, pour voir dehors par un Velux</small></p></div>
+      <div class="tuile"><div class="touches-tuile"><kbd class="g">Échap</kbd></div>
+        <p>Pause et ce menu<small>clic dans la vue pour reprendre</small></p></div>
+    </div>
+
+    <h2>Selon l’endroit</h2>
+    <div class="endroits">
+      <div class="endroit"><b><span class="sym">▣</span>Au Pentium</b>
+        <span>Assis, clic sur l’écran pour utiliser Windows · la chaise pivote avec le regard <span class="nw">(<kbd>Q</kbd> <kbd>D</kbd>)</span> · <span class="nw"><kbd>R</kbd> face au bureau</span> · <span class="nw"><kbd>Échap</kbd> recule d’un cran</span></span></div>
+      <div class="endroit"><b><span class="sym">◉</span>À la chaîne hi-fi</b>
+        <span>Clic sur les touches et les molettes · molette de la souris : accord, volume, égaliseur · <span class="nw"><kbd>Tab</kbd> platine vinyle</span> · <span class="nw"><kbd>Échap</kbd> se relever</span></span></div>
+      <div class="endroit seulement-portes"><b><span class="sym">↘</span>Vers Bruxelles</b>
+        <span>Debout, descendre l’escalier du palier</span></div>
+      <div class="endroit"><b><span class="sym">⌂</span>Sous les toits</b>
+        <span>Sous les rampants, le regard se baisse tout seul</span></div>
+    </div>
+
+    <div class="pied">
+      <div class="petites"><span><kbd>R</kbd> point de départ</span><span><kbd>P</kbd> plein écran</span><span><kbd>F</kbd> mesures</span></div>
+    </div>
+
+    <details class="reglages-lieu">
+      <summary>⚙ Réglages</summary>
+      <div class="groupe">
+        <strong>Affichage</strong>
+        <div class="reglages">
+          <label>Qualité graphique
+            <select id="qualite">
+              <option value="faible">Faible (performances)</option>
+              <option value="moyen">Moyen (équilibré)</option>
+              <option value="eleve">Élevé</option>
+            </select>
+          </label>
+          <label><input type="checkbox" id="fps-actif"> Mesures de performance</label>
+          <label><input type="checkbox" id="collisions-actives" checked> Collisions</label>
+          <label><input type="checkbox" id="vue-exterieure" checked> Paysage des Velux</label>
+        </div>
+        <p class="note" id="note-qualite"></p>
+      </div>
+      <div class="groupe">
+        <strong>Visiteur</strong>
+        <div class="reglages">
+          <label>Hauteur du regard <input type="range" id="hauteur-yeux" min="1.50" max="1.75" step="0.01"> <span id="val-yeux"></span></label>
+          <button id="btn-yeux-defaut">1,65 m (défaut)</button>
+          <button id="btn-reinit">Réinitialiser la position</button>
+        </div>
+      </div>
+      <div class="groupe">
+        <strong>Pentium</strong>
+        <div class="reglages">
+          <label><input type="checkbox" id="effets-crt" checked> Effets cathodiques</label>
+          <label>Volume <input type="range" id="volume-pentium" min="0" max="1" step="0.05"></label>
+        </div>
+      </div>
+      <details class="options">
+        <summary>Informations techniques</summary>
+        <p class="note" id="info-webgl"></p>
+        <div class="reglages"><button id="btn-banc" title="Parcours automatique d’environ 60 s avec mesure des performances">Test de performance (≈ 60 s)</button></div>
+      </details>
+    </details>
+  </div>
+</div>
+
+<div id="hud" hidden>
+  <div id="piece"></div>
+  <div id="viseur"></div>
+  <div id="indication" hidden></div>
+  <div id="posture" hidden></div>
+  <button id="btn-reinit-hud" title="Revenir au point de départ (R)">⟲ Départ</button>
+</div>
+<div id="voile-agrandi" hidden></div>
+<div id="bandeau-poste" hidden>
+  <button class="bp-ecran">🖵 Utiliser l’écran</button>
+  <button class="bp-regard">👀 Regarder autour</button>
+  <button class="bp-centre" title="Revenir face au bureau (R)">⟲ Face au bureau</button>
+  <button class="bp-agrandir">⤢ Agrandir</button>
+  <button class="bp-marche">⏻ Bouton marche</button>
+  <button class="bp-lever">⇧ Se lever</button>
+  <span class="bp-aide"><kbd>Échap</kbd> revenir d’un cran</span>
+</div>
+<div id="bandeau-hifi" hidden>
+  <div class="bh-info">—</div>
+  <div class="bh-boutons">
+    <button class="bh-marche">⏻ Allumer</button>
+    <button class="bh-prec" title="Station précédente">◀ Station</button>
+    <button class="bh-suiv" title="Station suivante">Station ▶</button>
+    <button class="bh-stations">📻 Liste des stations</button>
+    <button class="bh-musique">📼 Cassettes et disques</button>
+    <button class="bh-vue">⇡ Platine vinyle (Tab)</button>
+    <label class="bh-effets" title="Souffle de bande, craquements du vinyle"><input type="checkbox"> Souffle et craquements</label>
+    <button class="bh-lever">⇧ Se relever</button>
+    <span class="bp-aide"><span class="nw"><kbd>Échap</kbd> se relever</span></span>
+  </div>
+</div>
+<div id="panneau-hifi" hidden><div class="ph-titre"></div><div class="ph-liste"></div><button class="ph-fermer">Fermer</button></div>
+<div id="bulle-hifi" hidden></div>
+<div id="reprise" hidden>Cliquer dans la vue pour reprendre la visite</div>
+<div id="fps" hidden></div>
+<div id="banc" hidden><div class="carte"><h1>Test de performance</h1><pre></pre>
+  <p><a hidden>Enregistrer le rapport (JSON)</a></p>
+  <p class="note">Faire le test en plein écran, fenêtre au premier plan.</p>
+  <button onclick="document.getElementById('banc').hidden=true;document.getElementById('accueil').hidden=false;">Fermer</button></div></div>
+<div id="erreur" hidden></div>
+
+<script>
+// V001.1 : à l'ouverture des réglages, le menu défile jusqu'à eux
+document.querySelector('details.reglages-lieu').addEventListener('toggle', e => {
+  if (e.target.open) e.target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

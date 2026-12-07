@@ -1,0 +1,98 @@
+/* LES PORTES DU TEMPS · V001.0 — page de l'univers : accueil, voile des passages, commandes communes.
+   Sobre et typographique : fond noir chaud, ivoire, un filet doré. Aucune police téléchargée. */
+:root {
+  --noir: #0c0a08; --ivoire: #efe7d8; --ivoire-doux: #b9ae9b; --or: #b89a5e;
+  --serif: Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+  --sans: "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; background: var(--noir); color: var(--ivoire); overflow: hidden; }
+body { font-family: var(--sans); }
+button { font: inherit; }
+kbd { font-family: var(--sans); font-size: .85em; border: 1px solid #5a5244; border-bottom-width: 2px; border-radius: 3px; padding: 0 .35em; background: #1b1712; }
+
+/* ------------------------------------------------------------------ cadre du monde */
+#scene-monde, #scene-monde iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #000; }
+
+/* ------------------------------------------------------------------ accueil */
+#accueil {
+  position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at 50% 35%, #1c1712 0%, var(--noir) 70%);
+  transition: opacity .6s ease;
+}
+#accueil.cache { opacity: 0; pointer-events: none; }
+.accueil-contenu { width: min(1040px, 92vw); text-align: center; }
+#accueil header h1 {
+  font-family: var(--serif); font-weight: normal; letter-spacing: .32em; font-size: clamp(26px, 3.6vw, 46px);
+  margin: 0; padding-left: .32em;
+}
+.signature { font-family: var(--serif); font-style: italic; color: var(--or); letter-spacing: .12em; margin: .5em 0 0; font-size: 18px; }
+#accueil header::after { content: ""; display: block; width: 90px; height: 1px; background: var(--or); opacity: .6; margin: 26px auto 0; }
+.invite { font-family: var(--serif); color: var(--ivoire-doux); font-size: 19px; margin: 30px 0 22px; }
+.lieux { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.lieu {
+  position: relative; display: block; padding: 0; border: 1px solid #3a332a; background: #15110d; color: inherit; cursor: pointer;
+  text-align: left; overflow: hidden; border-radius: 2px; transition: border-color .25s, transform .25s;
+}
+.lieu:hover, .lieu:focus-visible { border-color: var(--or); transform: translateY(-2px); outline: none; }
+.lieu img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; filter: saturate(.9) brightness(.86); transition: filter .25s; }
+.lieu:hover img { filter: none; }
+.lieu .texte { padding: 16px 18px 18px; }
+.lieu .nom { font-family: var(--serif); font-size: 23px; }
+.lieu .sous-titre { color: var(--or); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; margin-top: 4px; }
+.lieu .desc { color: var(--ivoire-doux); font-size: 14px; margin-top: 8px; line-height: 1.45; }
+.note { color: #8d8373; font-size: 13.5px; margin: 26px 0 0; }
+.options-accueil { margin-top: 22px; display: flex; gap: 18px; justify-content: center; align-items: center; flex-wrap: wrap; color: var(--ivoire-doux); font-size: 13.5px; }
+button.discret, .panneau button, #barre button {
+  background: transparent; color: var(--ivoire-doux); border: 1px solid #3f382e; padding: 6px 14px; cursor: pointer; border-radius: 2px;
+}
+button.discret:hover, .panneau button:hover, #barre button:hover { color: var(--ivoire); border-color: var(--or); }
+
+/* ------------------------------------------------------------------ voile des passages */
+#voile {
+  position: fixed; inset: 0; z-index: 30; background: #000; display: flex; align-items: center; justify-content: center;
+  opacity: 1; transition: opacity var(--duree-voile, .9s) ease;
+}
+#voile.cache { opacity: 0; pointer-events: none; }
+.voile-contenu { text-align: center; opacity: 0; transition: opacity .5s ease .15s; }
+#voile.texte .voile-contenu { opacity: 1; }
+.voile-titre { font-family: var(--serif); letter-spacing: .32em; font-size: 15px; color: #8d8373; margin: 0; padding-left: .32em; }
+.voile-lieu { font-family: var(--serif); font-size: 30px; margin: 16px 0 0; min-height: 1.2em; letter-spacing: .04em; }
+#voile.sans-nom .voile-lieu { visibility: hidden; }
+.voile-barre { width: 160px; height: 1px; background: #2b261f; margin: 26px auto 0; overflow: hidden; }
+#voile-progression { height: 100%; width: 0; background: var(--or); transition: width .3s; }
+.voile-etat { color: #6d6457; font-size: 12.5px; margin-top: 12px; min-height: 1.3em; }
+
+/* ------------------------------------------------------------------ reprise, barre, panneaux */
+#reprise {
+  position: fixed; left: 50%; bottom: 13%; transform: translateX(-50%); z-index: 25; pointer-events: none;
+  background: rgba(10, 8, 6, .72); color: var(--ivoire); padding: 9px 20px; border-radius: 2px; font-size: 15px;
+  border: 1px solid rgba(184, 154, 94, .45); letter-spacing: .02em;
+}
+#indice-passage {
+  position: fixed; left: 50%; top: calc(50% + 34px); transform: translateX(-50%); z-index: 24; pointer-events: none;
+  color: var(--ivoire); font-family: var(--serif); font-size: 15px; letter-spacing: .04em; white-space: nowrap;
+  background: rgba(10, 8, 6, .68); border: 1px solid rgba(184, 154, 94, .45); padding: 6px 16px; border-radius: 2px;
+}
+#barre {
+  position: fixed; top: 0; left: 50%; transform: translateX(-50%); z-index: 26; display: flex; gap: 10px; align-items: center;
+  background: rgba(12, 10, 8, .88); border: 1px solid #3a332a; border-top: 0; padding: 7px 12px; font-size: 13px;
+  width: max-content; white-space: nowrap;   /* V001.1 : la barre ne se replie plus sur deux lignes */
+}
+.barre-titre { font-family: var(--serif); letter-spacing: .22em; color: #8d8373; font-size: 12px; }
+.barre-lieu { font-family: var(--serif); color: var(--ivoire); margin-right: 6px; }
+#barre button { padding: 4px 11px; font-size: 13px; }
+.panneau {
+  position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 40; width: min(620px, 92vw); max-height: 86vh; overflow: auto;
+  background: #14110d; border: 1px solid #3f382e; padding: 22px 26px; line-height: 1.5; font-size: 14.5px; box-shadow: 0 10px 50px rgba(0,0,0,.6);
+}
+.panneau h2 { font-family: var(--serif); font-weight: normal; margin: 0 0 12px; font-size: 22px; }
+.panneau h3 { font-family: var(--serif); font-weight: normal; color: var(--or); margin: 16px 0 6px; font-size: 16px; }
+.panneau ul { margin: 0; padding-left: 20px; color: var(--ivoire-doux); }
+.panneau p { color: var(--ivoire-doux); }
+.panneau-boutons { display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px; flex-wrap: wrap; }
+#aide-texte table { border-collapse: collapse; width: 100%; color: var(--ivoire-doux); }
+#aide-texte td { padding: 3px 8px 3px 0; vertical-align: top; border-bottom: 1px solid #241f19; }
+#fin { position: fixed; inset: 0; z-index: 50; background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: var(--ivoire-doux); }
+@media (max-width: 760px) { .lieux { grid-template-columns: 1fr; } }

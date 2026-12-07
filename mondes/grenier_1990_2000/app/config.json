@@ -1,0 +1,13 @@
+{
+  "_note": "Réglages de navigation de la visite P001.0. Modifiables avec un éditeur de texte, puis recharger la page (F5).",
+  "hauteur_yeux": 1.65,
+  "marge_tete": 0.15,
+  "hausse_pointe_pieds": 0.30,
+  "vitesse_marche": 1.25,
+  "facteur_course": 1.8,
+  "sensibilite": 0.0022,
+  "champ_vision": 72,
+  "exposition": 0.92,
+  "exposition_lightmap": 1.0,
+  "intensite_environnement": 0.22
+}

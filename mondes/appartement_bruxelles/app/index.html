@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visite immersive · Appartement de Bruxelles · P002.7</title>
+<!-- LES PORTES DU TEMPS : pont avec l'univers (V001.0, sans effet si la page est ouverte seule) ; menu simplifié (V001.1) -->
+<script src="../../../moteur_commun/pont_monde.js"></script>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/menu.css">
+<script type="importmap">
+{ "imports": {
+    "three": "./vendor/three/build/three.module.js",
+    "three/addons/": "./vendor/three/addons/"
+} }
+</script>
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<div id="chargement">
+  <div class="carte">
+    <h1>Appartement de Bruxelles</h1>
+    <p class="sous-titre">Visite immersive · prototype P002.7 · maquette V001.6</p>
+    <div class="barre"><div id="barre-progression"></div></div>
+    <p id="etat-chargement">Chargement du modèle…</p>
+  </div>
+</div>
+
+<div id="accueil" hidden>
+  <div class="carte menu">
+    <div class="entete">
+      <div>
+        <h1>Appartement de Bruxelles</h1>
+        <p class="sous-titre">Visite immersive · P002.7 · bande originale : « Là où demeure mon âme », Daewolf</p>
+      </div>
+      <div class="choix-entree">
+        <button id="btn-entrer" class="principal">♪ Entrer avec la musique</button>
+        <button id="btn-entrer-silence" class="secondaire">Sans musique</button>
+      </div>
+    </div>
+
+    <h2>L’essentiel</h2>
+    <div class="essentiel quatre">
+      <div class="tuile"><div class="touches-tuile"><kbd class="g">Z</kbd><kbd class="g">Q</kbd><kbd class="g">S</kbd><kbd class="g">D</kbd></div>
+        <p>Se déplacer<small>ou flèches · <kbd>Maj</kbd> plus vite</small></p></div>
+      <div class="tuile"><div class="touches-tuile"><span class="souris" aria-hidden="true"></span></div>
+        <p>Regarder autour de soi<small>bouger la souris</small></p></div>
+      <div class="tuile"><div class="touches-tuile"><kbd class="g">M</kbd></div>
+        <p>Musique<small>lecture / pause</small></p></div>
+      <div class="tuile"><div class="touches-tuile"><kbd class="g">Échap</kbd></div>
+        <p>Pause et ce menu<small>clic dans la vue pour reprendre</small></p></div>
+    </div>
+
+    <h2>Selon l’endroit</h2>
+    <div class="endroits">
+      <div class="endroit"><b><span class="sym">▭</span>La télévision</b>
+        <span>Clic sur l’écran pour l’allumer ou l’éteindre · <span class="nw"><kbd>T</kbd> télécommande</span> : vos vidéos, le volume, le format</span></div>
+      <div class="endroit"><b><span class="sym">♪</span>La bande originale</b>
+        <span><span class="nw"><kbd>M</kbd> lecture / pause</span> · lecteur et volume dans les réglages</span></div>
+      <div class="endroit seulement-portes"><b><span class="sym">↗</span>Vers le grenier</b>
+        <span>Dans le patio d’entrée, viser la porte d’entrée, puis <span class="nw">clic ou <kbd>E</kbd></span></span></div>
+    </div>
+
+    <div class="pied">
+      <div class="petites"><span><kbd>R</kbd> point de départ</span><span><kbd>F</kbd> mesures</span><span><kbd>F11</kbd> plein écran</span></div>
+      <button id="btn-plein-ecran-lieu" class="secondaire">Plein écran</button>
+    </div>
+
+    <details class="reglages-lieu">
+      <summary>⚙ Réglages</summary>
+      <div class="groupe">
+        <strong>Affichage</strong>
+        <div class="reglages">
+          <label>Qualité graphique
+            <select id="qualite">
+              <option value="faible">Faible</option>
+              <option value="moyen">Moyen</option>
+              <option value="eleve">Élevé</option>
+            </select>
+          </label>
+          <label><input type="checkbox" id="fps-actif"> Compteur FPS</label>
+          <label><input type="checkbox" id="collisions-actives" checked> Collisions</label>
+          <label><input type="checkbox" id="vue-exterieure" checked> Vue extérieure</label>
+          <button id="btn-reinit">Réinitialiser la position</button>
+        </div>
+        <p class="note" id="note-qualite"></p>
+      </div>
+      <div class="groupe">
+        <strong>Musique</strong>
+        <div class="reglages musique-menu">
+          <label><input type="checkbox" id="mus-active"> Bande originale</label>
+          <label><input type="checkbox" id="mus-lecteur"> Afficher le lecteur</label>
+          <label>Volume <input type="range" id="mus-volume" min="0" max="100" step="1"></label>
+        </div>
+      </div>
+      <div class="groupe">
+        <strong>Télévision</strong>
+        <div class="reglages musique-menu tele-menu">
+          <button id="tv-ouvrir">Ouvrir la télécommande</button>
+          <label>Musique pendant une vidéo
+            <select id="tv-musique">
+              <option value="pause">Mettre en pause</option>
+              <option value="attenuer">Atténuer</option>
+              <option value="ensemble">Garder les deux</option>
+            </select></label>
+          <label>Format
+            <select id="tv-format">
+              <option value="original">Original</option>
+              <option value="auto">Ajustement automatique</option>
+              <option value="remplissage">Remplissage</option>
+            </select></label>
+          <label><input type="checkbox" id="tv-spatial"> Son spatialisé</label>
+          <label><input type="checkbox" id="tv-halo"> Halo lumineux de l’écran</label>
+        </div>
+      </div>
+      <details class="options">
+        <summary>Options graphiques (chaque amélioration peut être désactivée)</summary>
+        <div id="options-avancees" class="reglages"></div>
+        <div class="reglages"><button id="btn-options-defaut">Revenir aux réglages de base</button>
+          <button id="btn-banc" title="Parcours automatique de 60 s avec mesure des performances">Test de performance (60 s)</button></div>
+      </details>
+    </details>
+  </div>
+</div>
+
+<div id="hud" hidden>
+  <div id="piece"></div>
+  <div id="viseur"></div>
+  <button id="btn-reinit-hud" title="Revenir au point de départ (R)">⟲ Départ</button>
+</div>
+<div id="fps" hidden></div>
+<div id="reprise-visite" hidden>Cliquer dans le salon pour reprendre la visite · <kbd>Échap</kbd> menu · <span class="nw"><kbd>T</kbd> télécommande</span></div>
+<div id="banc" hidden><div class="carte"><h1>Test de performance</h1><pre></pre>
+  <p><a hidden>Enregistrer le rapport (JSON)</a></p>
+  <p class="note">Faire le test en plein écran (F11), fenêtre au premier plan. Échap ou clic pour reprendre la visite.</p>
+  <button onclick="document.getElementById('banc').hidden=true;document.getElementById('accueil').hidden=false;">Fermer</button></div></div>
+<div id="erreur" hidden></div>
+
+<script>
+// V001.1 : bouton « Plein écran » du menu (dans l'univers, le plein écran est celui de l'univers et survit aux passages)
+document.getElementById('btn-plein-ecran-lieu').addEventListener('click', () => {
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  else document.documentElement.requestFullscreen().catch(() => {});
+});
+// V001.1 : à l'ouverture des réglages, le menu défile jusqu'à eux
+document.querySelector('details.reglages-lieu').addEventListener('toggle', e => {
+  if (e.target.open) e.target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LES PORTES DU TEMPS</title>
+<link rel="stylesheet" href="moteur_commun/portes.css">
+</head>
+<body>
+
+<!-- un seul monde à la fois : son cadre est créé à l'entrée et détruit au départ -->
+<div id="scene-monde"></div>
+
+<!-- accueil : choix du lieu de départ (aucune scène 3D n'est chargée ici) -->
+<section id="accueil">
+  <div class="accueil-contenu">
+    <header>
+      <h1>LES PORTES DU TEMPS</h1>
+      <p class="signature">Daewolf</p>
+    </header>
+    <p class="invite">Où souhaitez-vous commencer ?</p>
+    <div id="choix-lieux" class="lieux"></div>
+    <p class="note">Ensuite, on passe d'un lieu à l'autre sans revenir ici : par l'escalier du grenier, par la porte d'entrée de l'appartement.</p>
+    <div class="options-accueil">
+      <label><input type="checkbox" id="opt-noms"> Afficher le nom des lieux pendant les passages</label>
+      <button id="btn-pe-accueil" class="discret">Plein écran</button>
+      <button id="btn-aide-accueil" class="discret">Aide</button>
+      <button id="btn-quitter-accueil" class="discret">Quitter l'univers</button>
+    </div>
+  </div>
+</section>
+
+<!-- voile des passages : fondu au noir, titre sobre, avancement réel du chargement -->
+<div id="voile" class="cache">
+  <div class="voile-contenu">
+    <p class="voile-titre">LES PORTES DU TEMPS</p>
+    <p class="voile-lieu" id="voile-lieu"></p>
+    <div class="voile-barre"><div id="voile-progression"></div></div>
+    <p class="voile-etat" id="voile-etat"></p>
+  </div>
+</div>
+
+<!-- invitation à reprendre (le navigateur exige un clic pour capturer de nouveau la souris) -->
+<div id="reprise" hidden>Cliquer pour entrer</div>
+
+<!-- indication d'un passage visé (porte d'entrée de l'appartement…) -->
+<div id="indice-passage" hidden></div>
+
+<!-- commandes communes, visibles seulement quand la souris est libre (Échap) -->
+<nav id="barre" hidden>
+  <span class="barre-titre">LES PORTES DU TEMPS</span>
+  <span class="barre-lieu" id="barre-lieu"></span>
+  <button id="btn-lieux" title="Revenir à l'accueil pour choisir un lieu">Choisir un lieu</button>
+  <button id="btn-pe" title="Plein écran de l'univers (aussi : P dans le grenier, F11)">Plein écran</button>
+  <button id="btn-aide">Aide</button>
+  <button id="btn-quitter">Quitter</button>
+</nav>
+
+<div id="aide" class="panneau" hidden>
+  <h2>Aide · <span id="aide-lieu"></span></h2>
+  <div id="aide-texte"></div>
+  <h3>Les passages</h3>
+  <ul>
+    <li><strong>Du grenier vers Bruxelles :</strong> debout, descendre l'escalier du palier (avancer sur les marches). Regarder l'escalier, s'en approcher ou reculer ne déclenche rien.</li>
+    <li><strong>De Bruxelles vers le grenier :</strong> dans le patio d'entrée, viser la porte d'entrée (« Sortir de l'appartement ») et cliquer, ou appuyer sur <kbd>E</kbd>.</li>
+  </ul>
+  <h3>Commun aux deux lieux</h3>
+  <ul>
+    <li><kbd>Échap</kbd> libère la souris et affiche le menu du lieu ainsi que cette barre en haut de l'écran.</li>
+    <li>Après un passage, un clic dans la vue reprend la visite si le navigateur le demande.</li>
+    <li>Le plein écran est conservé d'un lieu à l'autre.</li>
+  </ul>
+  <div class="panneau-boutons">
+    <button id="btn-oublier" class="discret" title="Le Pentium, la chaîne hi-fi et la télévision repartiront de leur état initial à la prochaine entrée dans chaque lieu">Oublier l'état laissé dans les lieux</button>
+    <button id="btn-fermer-aide">Fermer</button>
+  </div>
+</div>
+
+<div id="confirmation" class="panneau" hidden>
+  <h2>Quitter LES PORTES DU TEMPS ?</h2>
+  <p>La visite se ferme ; l'état laissé dans les lieux est oublié.</p>
+  <div class="panneau-boutons"><button id="btn-quitter-oui">Quitter</button><button id="btn-quitter-non">Rester</button></div>
+</div>
+
+<div id="erreur" class="panneau" hidden>
+  <h2>Le passage n'a pas abouti</h2>
+  <p id="erreur-texte"></p>
+  <div class="panneau-boutons">
+    <button id="btn-reessayer">Réessayer</button>
+    <button id="btn-revenir">Revenir au lieu précédent</button>
+    <button id="btn-erreur-accueil">Accueil</button>
+  </div>
+</div>
+
+<div id="fin" hidden>
+  <p class="voile-titre">LES PORTES DU TEMPS</p>
+  <p>L'univers est fermé. Vous pouvez fermer cet onglet.</p>
+</div>
+
+<script type="module" src="moteur_commun/portes.js"></script>
+</body>
+</html>

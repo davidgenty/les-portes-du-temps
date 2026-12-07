@@ -1,0 +1,25 @@
+{
+  "_note": "Décor extérieur de la visite P002 : vue depuis les fenêtres et la terrasse, non visitable. Toutes les cotes sont des ESTIMATIONS d'après les photos (01_REFERENCES/Terrasse, Photos_origines/Images_vues_terrasse) et la fiche 06 du dossier maître. Coordonnées Blender : X le long de la façade (vers la basilique = +X), Y vers la rue, Z vers le haut, Z = 0 au sol de l'appartement.",
+  "hauteur_appartement_au_dessus_de_la_rue": 10.0,
+  "_hauteur": "Estimation : 3e étage, la cime des arbres de l'allée arrive à hauteur des yeux sur les photos. Non mesuré.",
+  "hauteur_etage": 2.68,
+  "_etage": "Repris de la maquette : sol à 0, dessus de la dalle supérieure à 2,68 m.",
+  "immeuble": { "travee": 7.55, "x_min": -38.0, "x_max": 37.6, "etages_dessus": 2, "profondeur": 14.0 },
+  "rue": {
+    "trottoir_proche": [1.8, 5.2],
+    "chaussee_proche": [5.2, 13.4],
+    "allee_centrale": [13.4, 30.6],
+    "chaussee_lointaine": [30.6, 38.8],
+    "trottoir_lointain": [38.8, 42.2],
+    "x_debut": -900, "x_fin": 430,
+    "_rue": "Boulevard à allée centrale arborée, voitures garées des deux côtés de chaque chaussée."
+  },
+  "arbres_allee": { "rangs_y": [17.2, 26.8], "espacement": 8.5, "hauteur": [10.0, 12.5], "diametre_couronne": [6.5, 8.5] },
+  "maisons_en_face": { "y_facade": 42.2, "etages": [4, 6], "hauteur_niveau": 3.1, "largeur_baie": 2.6, "baies": [2, 4] },
+  "basilique": {
+    "x_facade": 640, "y_axe": 22.0,
+    "_basilique": "Basilique de Koekelberg simplifiée : façade à deux tours, nef, tambour et dôme vert-de-gris, environ 89 m au sommet. Distance estimée.",
+    "parc_x": [440, 610]
+  },
+  "ciel": { "zenith": "#6c98cf", "horizon": "#dbe3ea", "nuages": 120, "brouillard": [160, 2600] }
+}

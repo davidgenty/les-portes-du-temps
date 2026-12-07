@@ -1,0 +1,40 @@
+{
+  "_note": "Registre des passages entre mondes. Chaque passage part d'un monde, se déclenche selon son « declencheur » (interprété par l'adaptateur du monde source) et conduit à un point d'arrivée nommé du monde de destination.",
+  "version": 1,
+  "passages": [
+    {
+      "id": "escalier_grenier_vers_bruxelles",
+      "source": "grenier_1990_2000",
+      "destination": "appartement_bruxelles",
+      "arrivee": "entree",
+      "declencheur": {
+        "type": "escalier",
+        "zone": { "x_max": 0.98, "y_min": -1.40, "y_max": -0.66 },
+        "sol_max": -0.10,
+        "direction_descente": [-1, 0],
+        "vitesse_min": 0.25,
+        "orientation_min": 0.20,
+        "animation": { "x_cible": 0.80, "duree": 1.0 },
+        "rearmement": { "distance": 0.25, "delai": 1.2 },
+        "postures_refusees": ["assis", "accroupi", "chaine_hifi", "pentium"]
+      },
+      "transition": { "fondu_sortie_ms": 900, "fondu_entree_ms": 1100 }
+    },
+    {
+      "id": "porte_bruxelles_vers_grenier",
+      "source": "appartement_bruxelles",
+      "destination": "grenier_1990_2000",
+      "arrivee": "haut_escalier",
+      "declencheur": {
+        "type": "porte",
+        "objet": "Porte_Entrée_·_Vantail",
+        "axe": "Porte_Entrée_·_Axe_paumelles",
+        "distance_max": 2.0,
+        "texte": "Sortir de l'appartement",
+        "ouverture": { "angle": -0.70, "duree": 1.0 },
+        "rearmement": { "delai": 1.0 }
+      },
+      "transition": { "fondu_sortie_ms": 900, "fondu_entree_ms": 1100 }
+    }
+  ]
+}

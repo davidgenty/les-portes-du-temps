@@ -1,0 +1,56 @@
+/* LES PORTES DU TEMPS V001.1 — menu du lieu, présentation simplifiée (même fichier dans les deux lieux).
+   Les commandes et les réglages sont ceux des versions validées ; seule leur présentation change :
+   l'essentiel en grandes tuiles, les équipements « selon l'endroit », les réglages repliés. */
+#accueil .carte.menu { width: min(760px, 94vw); max-height: 94vh; overflow-y: auto; padding: 22px 28px 18px; }
+.menu .entete { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+.menu .entete > div:first-child { flex: 1 1 300px; min-width: 0; }
+.menu .entete h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; font-size: 28px; letter-spacing: .2px; }
+.menu .entete .sous-titre { margin: 2px 0 0; font-size: 13px; color: #8a8378; }
+.menu .entete .choix-entree { margin: 0; flex: 0 0 auto; display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.menu .entete .choix-entree button.principal { flex: 0 0 auto; width: auto; padding: 11px 22px; border-radius: 8px; font-size: 15px; }
+.menu .entete .choix-entree .secondaire { padding: 10px 16px; border-radius: 8px; }
+
+.menu h2 { margin: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: #9a9184; }
+.menu .essentiel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-bottom: 16px; }
+.menu .essentiel.quatre { grid-template-columns: 1.45fr repeat(3, minmax(0, 1fr)); }
+.menu .tuile { background: #fff; border: 1px solid #ebe6dd; border-radius: 12px; padding: 11px 13px 10px; display: flex; flex-direction: column; gap: 8px; }
+.menu .tuile .touches-tuile { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; min-height: 34px; }
+.menu .tuile .ou { font-size: 12px; color: #a39b8f; margin: 0 2px; }
+.menu .tuile p { margin: 0; font-size: 14px; line-height: 1.35; color: #4a443c; }
+.menu .tuile p small { display: block; margin-top: 3px; font-size: 12px; color: #8a8378; }
+.menu kbd.g { min-width: 34px; height: 34px; line-height: 30px; padding: 0 8px; font-size: 14px; border-radius: 7px; color: #2b2620; }
+.menu kbd.g { font-family: "Segoe UI", system-ui, sans-serif; font-weight: 600; font-size: 13px; }
+.menu .souris { display: inline-block; width: 22px; height: 32px; border: 2px solid #a39b8f; border-radius: 11px; position: relative; background: #fff; }
+.menu .souris::after { content: ""; position: absolute; left: 50%; top: 6px; width: 2px; height: 7px; margin-left: -1px; border-radius: 1px; background: #a39b8f; }
+.menu .nw { white-space: nowrap; }
+
+.menu .endroits { margin-bottom: 10px; }
+.menu .endroit { display: flex; gap: 14px; align-items: baseline; padding: 8px 2px; border-top: 1px solid #eeebe5; font-size: 14px; }
+.menu .endroit:last-child { border-bottom: 1px solid #eeebe5; }
+.menu .endroit b { flex: 0 0 170px; font-weight: 600; color: #3a332c; }
+.menu .endroit b .sym { display: inline-block; width: 22px; color: #7a2032; }
+.menu .endroit span { color: #5f584e; line-height: 1.45; }
+.seulement-portes { display: none !important; }
+html.dans-portes .seulement-portes { display: flex !important; }
+/* dans l'univers, la barre du haut (60 px) reste visible au-dessus du menu */
+html.dans-portes #accueil { padding: 68px 0 12px; }
+html.dans-portes #accueil .carte.menu { max-height: calc(100vh - 84px); }
+
+.menu .pied { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; color: #8a8378; }
+.menu .pied .petites kbd { margin-right: 3px; }
+.menu .pied .petites span + span::before { content: "·"; margin: 0 8px; color: #c9c2b6; }
+.menu details.reglages-lieu { margin-top: 10px; }
+.menu details.reglages-lieu > summary { list-style: none; display: inline-block; cursor: pointer; padding: 7px 14px; border: 1px solid #d6cfc3; border-radius: 8px; background: #fff; font-size: 14px; color: #3a332c; }
+.menu details.reglages-lieu > summary::-webkit-details-marker { display: none; }
+.menu details.reglages-lieu > summary:hover { background: #f1eee8; }
+.menu details.reglages-lieu[open] > summary { background: #f1eee8; }
+.menu .groupe { margin-top: 14px; padding-top: 12px; border-top: 1px solid #eeebe5; }
+.menu .groupe > strong { display: block; margin-bottom: 8px; font-size: 12px; font-weight: 600; letter-spacing: .5px; text-transform: uppercase; color: #9a9184; }
+.menu .groupe .reglages.musique-menu { margin-top: 0; padding-top: 0; border-top: 0; }
+.menu .groupe .reglages + .reglages { margin-top: 10px; }
+
+@media (max-width: 640px) {
+  .menu .essentiel, .menu .essentiel.quatre { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .menu .endroit { flex-direction: column; gap: 2px; }
+  .menu .endroit b { flex: none; }
+}

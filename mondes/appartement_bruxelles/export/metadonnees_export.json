@@ -1,0 +1,171 @@
+{
+ "source": "BRUSSELS_APARTMENT_3D_V001.6.blend",
+ "copie": "COPIE_TRAVAIL_V001.6_P002.7.blend",
+ "blender": "5.2.2 LTS",
+ "date": "2026-12-04 01:58:08",
+ "glb": "appartement_V001.6_visite.glb",
+ "glb_sha256": "73cac6a237a1c9f09f5e78534fd0982dd8f67b1107f2ebd34acb101d13ae4beb",
+ "objets_exportes": 113,
+ "sommets": 59709,
+ "adaptations_materiaux": [
+  {
+   "materiau": "11 · Papier floral du mur du fond",
+   "adaptations": [
+    "échelle UV 1.493 × 1.923 appliquée aux coordonnées"
+   ]
+  },
+  {
+   "materiau": "12 · Crédence rétro · mur cuisson",
+   "adaptations": [
+    "masque par position [(1, 0.75), (2, 0.8999999761581421), (2, 1.5)] -> 1 faces texturées / 5 faces en aplat (couleur (0.356, 0.056, 0.028))",
+    "échelle UV 3.333 × 3.333 appliquée aux coordonnées",
+    "relief procédural (Bump) non exporté"
+   ]
+  },
+  {
+   "materiau": "12 · Crédence rétro · retour près du passage",
+   "adaptations": [
+    "masque par position [(1, -1.2200000286102295), (2, 0.8999999761581421), (2, 1.5)] -> 1 faces texturées / 8 faces en aplat (couleur (0.356, 0.056, 0.028))",
+    "échelle UV 3.333 × 3.333 appliquée aux coordonnées",
+    "relief procédural (Bump) non exporté"
+   ]
+  },
+  {
+   "materiau": "12 · Crédence rétro · retour évier",
+   "adaptations": [
+    "masque par position [(2, 0.8999999761581421), (2, 1.5)] -> 1 faces texturées / 2 faces en aplat (couleur (0.356, 0.056, 0.028))",
+    "échelle UV 3.333 × 3.333 appliquée aux coordonnées",
+    "relief procédural (Bump) non exporté"
+   ]
+  },
+  {
+   "materiau": "13 · Faïence bleu pétrole et crème",
+   "adaptations": [
+    "masque par position [(2, 1.350000023841858)] -> 36 faces texturées / 9 faces en aplat (couleur (0.863, 0.784, 0.665))",
+    "échelle UV 6.667 × 6.667 appliquée aux coordonnées",
+    "relief procédural (Bump) non exporté"
+   ]
+  },
+  {
+   "materiau": "14 · Parquet miel — salon et patio",
+   "adaptations": [
+    "échelle UV 1.042 × 0.397 appliquée aux coordonnées",
+    "relief procédural (Bump) non exporté"
+   ]
+  },
+  {
+   "materiau": "15 · Sol clair moucheté — cuisine et bain",
+   "adaptations": [
+    "échelle UV 1.136 × 1.136 appliquée aux coordonnées",
+    "relief procédural (Bump) non exporté"
+   ]
+  },
+  {
+   "materiau": "16 · Terre cuite — terrasse sèche",
+   "adaptations": [
+    "échelle UV 1.136 × 1.136 appliquée aux coordonnées",
+    "relief procédural (Bump) non exporté"
+   ]
+  },
+  {
+   "materiau": "17 · Béton extérieur granuleux",
+   "adaptations": [
+    "échelle UV 2.381 × 2.381 appliquée aux coordonnées",
+    "relief procédural (Bump) non exporté"
+   ]
+  },
+  {
+   "materiau": "18 · Brique brune — jambages extérieurs",
+   "adaptations": [
+    "échelle UV 2.273 × 3.571 appliquée aux coordonnées",
+    "relief procédural (Bump) non exporté"
+   ]
+  },
+  {
+   "materiau": "V001.2 · verre",
+   "adaptations": [
+    "mélange transparent -> alpha 0.105"
+   ]
+  },
+  {
+   "materiau": "V001.3 · Bois brun de la table",
+   "adaptations": [
+    "bois procédural conservé pour précalcul en texture image"
+   ]
+  },
+  {
+   "materiau": "V001.3 · Chêne ambré de la vitrine",
+   "adaptations": [
+    "bois procédural conservé pour précalcul en texture image"
+   ]
+  },
+  {
+   "materiau": "V001.3 · Chêne brun du living",
+   "adaptations": [
+    "bois procédural conservé pour précalcul en texture image"
+   ]
+  },
+  {
+   "materiau": "V001.3 · Moulures de chêne",
+   "adaptations": [
+    "bois procédural conservé pour précalcul en texture image"
+   ]
+  },
+  {
+   "materiau": "V001.3 · Placage imitation noyer",
+   "adaptations": [
+    "bois procédural conservé pour précalcul en texture image"
+   ]
+  },
+  {
+   "materiau": "V001.3 · Verre ancien de vitrine",
+   "adaptations": [
+    "mélange transparent -> alpha 0.150"
+   ]
+  },
+  {
+   "materiau": "V001.5 · Bois brun clair des étagères",
+   "adaptations": [
+    "bois procédural conservé pour précalcul en texture image"
+   ]
+  },
+  {
+   "materiau": "V001.6 · Toile turquoise",
+   "adaptations": [
+    "relief procédural (Bump) non exporté"
+   ]
+  }
+ ],
+ "lightmap": {
+  "fichier": "lightmap.png",
+  "taille": 2048,
+  "echantillons": 192,
+  "echelle": 0.10086663634364275,
+  "percentile_99_5": 9.418376922607422,
+  "uv": "TEXCOORD_1 (Lightmap)"
+ },
+ "bois": {
+  "fichier": "bois_atlas.jpg",
+  "taille": 1024,
+  "objets": [
+   "Meuble 1 · Vitrine en chêne",
+   "Salon · Armoire à miroir et tiroirs",
+   "Salon · Living rustique en chêne",
+   "Table · Plateau compact et piètement",
+   "Étagères en bois"
+  ],
+  "materiaux": [
+   "V001.3 · Bois brun de la table",
+   "V001.3 · Chêne ambré de la vitrine",
+   "V001.3 · Chêne brun du living",
+   "V001.3 · Moulures de chêne",
+   "V001.3 · Placage imitation noyer",
+   "V001.5 · Bois brun clair des étagères"
+  ]
+ },
+ "ouvertures": {
+  "baie": "fraction_ouverte = 1.0 (course 1,246 m)",
+  "porte_salle_de_bain": "rotation -90° autour de l'axe des paumelles"
+ },
+ "repere": "glTF Y-haut : X_three = X_blender, Y_three = Z_blender, Z_three = -Y_blender"
+}

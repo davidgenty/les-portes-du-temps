@@ -1,0 +1,1175 @@
+{
+ "source": "ROOM_1990-2000_V001.5.blend",
+ "copie": "COPIE_TRAVAIL_V001.5.blend",
+ "blender": "5.2.2 LTS",
+ "date": "2026-12-05 01:26:47",
+ "glb": "grenier_V001.5_visite.glb",
+ "glb_sha256": "4189fc5c19bb2de148945ba3ac047029d312c1bc59c7ead2566555e8a2bc5a4a",
+ "maillages_exportes": 342,
+ "triangles": 558714,
+ "fusions": [
+  [
+   "EXT · EXTERIEUR_BATIMENTS_PROCHES",
+   410
+  ],
+  [
+   "EXT · EXTERIEUR_HORIZON",
+   35
+  ],
+  [
+   "GROTTE_RANCOR",
+   75
+  ],
+  [
+   "FIGURINES_PLAYMOBIL",
+   154
+  ],
+  [
+   "EXT · EXTERIEUR_BATIMENTS_INTERMEDIAIRES",
+   482
+  ],
+  [
+   "03 ESCALIER ET GARDE-CORPS",
+   83
+  ],
+  [
+   "EXT · EXTERIEUR_GEOMETRIE",
+   11
+  ],
+  [
+   "CHATEAU_PLAYMOBIL",
+   1014
+  ],
+  [
+   "Placards sous pente et rayonnage",
+   99
+  ],
+  [
+   "EXT · EXTERIEUR_VEGETATION",
+   451
+  ],
+  [
+   "Bureau original · meuble commun",
+   26
+  ],
+  [
+   "Porte à trois panneaux",
+   23
+  ],
+  [
+   "06 · Casque-micro",
+   16
+  ],
+  [
+   "03 · Clavier PC AZERTY",
+   10
+  ],
+  [
+   "Cloison lambrissée et passage",
+   89
+  ],
+  [
+   "08 · Cordons du poste",
+   6
+  ],
+  [
+   "EXT · EXTERIEUR_TOITURE_PROCHE",
+   45
+  ],
+  [
+   "02 · Moniteur CRT 17 pouces",
+   19
+  ],
+  [
+   "05 · Enceintes multimédias",
+   25
+  ],
+  [
+   "Chaise de bureau · référence actuelle",
+   38
+  ],
+  [
+   "01 · Fujitsu Pentium 166",
+   34
+  ],
+  [
+   "04 RADIATEURS",
+   184
+  ],
+  [
+   "Lustre à deux globes · palier",
+   26
+  ],
+  [
+   "SUPPORT_HIFI",
+   7
+  ],
+  [
+   "Moquette unie provisoire",
+   5
+  ],
+  [
+   "Rampants lambrissés et pannes",
+   92
+  ],
+  [
+   "Pignons et limites basses de coupe",
+   5
+  ],
+  [
+   "Planchers et trémie",
+   5
+  ],
+  [
+   "04 · Souris à boule",
+   7
+  ],
+  [
+   "Spots orientables · pièce",
+   16
+  ]
+ ],
+ "exterieur": [
+  "Dôme de ciel",
+  "EXT · EXTERIEUR_BATIMENTS_INTERMEDIAIRES",
+  "EXT · EXTERIEUR_BATIMENTS_PROCHES",
+  "EXT · EXTERIEUR_GEOMETRIE",
+  "EXT · EXTERIEUR_HORIZON",
+  "EXT · EXTERIEUR_TOITURE_PROCHE",
+  "EXT · EXTERIEUR_VEGETATION"
+ ],
+ "adaptations_materiaux": {
+  "Enduit ivoire légèrement granuleux": [
+   "couleur procédurale -> précalcul en texture (atlas)",
+   "relief procédural (Bump 0.18) non exporté"
+  ],
+  "MAT_Bois_Escalier_Contremarches": [
+   "teinte multiplicative [0.93, 0.98, 1.04] -> appliquée dans la visite (material.color)",
+   "relief image (force 0.20) -> bumpMap dans la visite",
+   "vernis 0.11 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "MAT_Bois_Escalier_Limons": [
+   "teinte multiplicative [0.91, 0.86, 0.8] -> appliquée dans la visite (material.color)",
+   "relief image (force 0.20) -> bumpMap dans la visite",
+   "vernis 0.16 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "MAT_Bois_Escalier_Marches": [
+   "teinte multiplicative [1.16, 1.2, 1.21] -> appliquée dans la visite (material.color)",
+   "relief image (force 0.20) -> bumpMap dans la visite",
+   "vernis 0.12 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "MAT_Bois_GardeCorps_Lisses": [
+   "teinte multiplicative [0.99, 0.96, 0.85] -> appliquée dans la visite (material.color)",
+   "relief image (force 0.20) -> bumpMap dans la visite",
+   "vernis 0.21 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "MAT_Bois_GardeCorps_Montants": [
+   "teinte multiplicative [1.2, 1.12, 0.98] -> appliquée dans la visite (material.color)",
+   "relief image (force 0.20) -> bumpMap dans la visite",
+   "vernis 0.16 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "MAT_Bois_Lambris_Cloison": [
+   "teinte multiplicative [1.08, 1.1, 1.11] -> appliquée dans la visite (material.color)",
+   "relief image (force 0.20) -> bumpMap dans la visite",
+   "vernis 0.17 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "MAT_Bois_Lambris_Rampants": [
+   "relief image (force 0.20) -> bumpMap dans la visite",
+   "vernis 0.20 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "MAT_Bois_Placards_Cadres": [
+   "teinte multiplicative [1.08, 1.04, 0.89] -> appliquée dans la visite (material.color)",
+   "relief image (force 0.20) -> bumpMap dans la visite",
+   "vernis 0.18 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "MAT_Bois_Placards_Panneaux": [
+   "relief image (force 0.20) -> bumpMap dans la visite",
+   "vernis 0.13 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "MAT_Bois_Porte_Cadres": [
+   "teinte multiplicative [1.11, 1.09, 1.05] -> appliquée dans la visite (material.color)",
+   "relief image (force 0.20) -> bumpMap dans la visite",
+   "vernis 0.18 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "MAT_Bois_Porte_Panneaux": [
+   "relief image (force 0.20) -> bumpMap dans la visite",
+   "vernis 0.14 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "MAT_Bois_Poutres": [
+   "relief image (force 0.20) -> bumpMap dans la visite",
+   "vernis 0.14 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "MAT_Bois_Radiateur_Encadrement": [
+   "teinte multiplicative [1.14, 1.06, 0.87] -> appliquée dans la visite (material.color)",
+   "relief image (force 0.20) -> bumpMap dans la visite",
+   "vernis 0.18 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "MAT_Bois_Rayonnage": [
+   "teinte multiplicative [1.26, 1.2, 1.13] -> appliquée dans la visite (material.color)",
+   "relief image (force 0.20) -> bumpMap dans la visite",
+   "vernis 0.12 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "MAT_Bois_Velux_Bois": [
+   "teinte multiplicative [0.99, 0.98, 1.06] -> appliquée dans la visite (material.color)",
+   "relief image (force 0.20) -> bumpMap dans la visite",
+   "vernis 0.20 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "MAT_Moquette_Unie": [
+   "relief image (force 0.29) -> bumpMap dans la visite"
+  ],
+  "MAT_Mur_Oignon": [
+   "relief image (force 0.39) -> bumpMap dans la visite"
+  ],
+  "MAT_Radiateur_Grille": [
+   "relief image (force 0.50) -> bumpMap dans la visite"
+  ],
+  "MAT_Radiateur_Traverse_Basse_palier": [
+   "alpha par position -> 18 faces masquées supprimées (coupes Generated X [0.028, 0.057, 0.443, 0.472, 0.528, 0.943])",
+   "teinte multiplicative [1.14, 1.06, 0.87] -> appliquée dans la visite (material.color)",
+   "relief image (force 0.20) -> bumpMap dans la visite",
+   "vernis 0.18 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "MAT_Radiateur_Traverse_Basse_piece": [
+   "alpha par position -> 18 faces masquées supprimées (coupes Generated X [0.025, 0.051, 0.449, 0.475, 0.525, 0.949])",
+   "teinte multiplicative [1.14, 1.06, 0.87] -> appliquée dans la visite (material.color)",
+   "relief image (force 0.20) -> bumpMap dans la visite",
+   "vernis 0.18 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "MAT_Velux_Vitrage_Clair": [
+   "vernis 0.09 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "Rancor Tripo · tripo_material_01a242c2-696b-73e9-bee6-68645805eafd": [
+   "vernis 0.06 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.2 · Bois cintré du lustre": [
+   "teinte multiplicative [0.63, 0.51, 0.41] -> appliquée dans la visite (material.color)",
+   "relief image (force 0.18) -> bumpMap dans la visite",
+   "vernis 0.21 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.2 · Boutons tournés · bois brun": [
+   "vernis 0.20 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.2 · Caissons · bois brun": [
+   "relief image (force 0.18) -> bumpMap dans la visite",
+   "vernis 0.11 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.2 · Chants · bois miel": [
+   "vernis 0.16 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.2 · Filets du bois tourné": [
+   "vernis 0.22 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.2 · Nylon noir · fauteuil": [
+   "vernis 0.07 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.2 · Opaline palier": [
+   "vernis 0.13 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.2 · Plateau · chêne miel": [
+   "relief image (force 0.18) -> bumpMap dans la visite",
+   "vernis 0.11 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.2 · Textile chiné gris taupe": [
+   "couleur procédurale -> précalcul en texture (atlas)",
+   "relief procédural (Bump 0.24) non exporté"
+  ],
+  "V001.2 · Tirage mural · Papillon": [
+   "vernis 0.11 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.2 · Tirage mural · Portrait du chien": [
+   "vernis 0.11 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.3 · ABS beige informatique": [
+   "relief procédural (Bump 0.18) non exporté",
+   "vernis 0.10 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.3 · ABS clair des périphériques": [
+   "relief procédural (Bump 0.16) non exporté",
+   "vernis 0.11 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.3 · Mousse noire du casque": [
+   "relief procédural (Bump 0.41) non exporté"
+  ],
+  "V001.3 · Nokia · LCD olive éteint": [
+   "vernis 0.10 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.3 · Nokia · argent satiné": [
+   "relief procédural (Bump 0.11) non exporté",
+   "vernis 0.13 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.3 · Nokia · bord gris": [
+   "vernis 0.06 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.3 · Nokia · plastique gris argent": [
+   "vernis 0.11 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.3 · Plastique ivoire des baies": [
+   "vernis 0.05 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.3 · Tissu acoustique gris taupe": [
+   "relief procédural (Bump 0.62) non exporté"
+  ],
+  "V001.3 · Touches ivoire mat": [
+   "relief procédural (Bump 0.12) non exporté",
+   "vernis 0.06 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.3 · Tôle peinte beige grisée": [
+   "vernis 0.08 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.3 · Verre cathodique sombre": [
+   "vernis 0.31 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.3 · Voyant vert ancien": [
+   "vernis 0.23 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · Argent mat moulé des chevaliers": [
+   "vernis 0.17 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · Capot transparent légèrement fumé": [
+   "mélange transparent -> alpha 0.240"
+  ],
+  "V001.4 · Ceintures et cheveux châtains": [
+   "vernis 0.08 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · Chevauchement des tuiles rouges": [
+   "vernis 0.12 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · Cordes et bottes": [
+   "vernis 0.08 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · Feuillage gris des jardins": [
+   "couleur procédurale -> précalcul en texture (atlas)",
+   "relief procédural (Bump 0.44) non exporté",
+   "vernis 0.01 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · Feuillage jaune vert": [
+   "couleur procédurale -> précalcul en texture (atlas)",
+   "relief procédural (Bump 0.44) non exporté",
+   "vernis 0.01 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · Feuillage lointain gris-brun": [
+   "couleur procédurale -> précalcul en texture (atlas)",
+   "relief procédural (Bump 0.44) non exporté",
+   "vernis 0.01 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · Feuillage olivâtre": [
+   "couleur procédurale -> précalcul en texture (atlas)",
+   "relief procédural (Bump 0.44) non exporté",
+   "vernis 0.01 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · Fond de cavité en plastique brun": [
+   "couleur procédurale -> précalcul en texture (atlas)",
+   "relief procédural (Bump 0.44) non exporté",
+   "vernis 0.07 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · Grille de la tanière": [
+   "vernis 0.12 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · Hi-fi · ABS blanc chaud": [
+   "vernis 0.18 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · Hi-fi · axes et commandes brossés": [
+   "vernis 0.16 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · Hi-fi · caoutchouc des haut-parleurs": [
+   "vernis 0.06 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · Hi-fi · cavités et joints": [
+   "vernis 0.03 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · Hi-fi · plastique noir de façade": [
+   "vernis 0.20 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · Hi-fi · repère rouge du tuner": [
+   "vernis 0.13 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · Hi-fi · tissu acoustique noir": [
+   "couleur procédurale -> précalcul en texture (atlas)",
+   "relief procédural (Bump 0.44) non exporté",
+   "vernis 0.02 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · Hi-fi · étiquette papier crème": [
+   "vernis 0.02 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · Héraldique et tuniques bleues": [
+   "vernis 0.16 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · Désert au couchant · affiche sur papier satiné": [
+   "vernis 0.06 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · Interrupteurs rouge brun": [
+   "vernis 0.20 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · Os et griffes en plastique ivoire": [
+   "vernis 0.13 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · Passerelles et portes brun miel": [
+   "couleur procédurale -> précalcul en texture (atlas)",
+   "relief procédural (Bump 0.44) non exporté",
+   "vernis 0.11 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · Nuit sur la grille · affiche sur papier satiné": [
+   "vernis 0.06 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · Roche brune moulée": [
+   "couleur procédurale -> précalcul en texture (atlas)",
+   "relief procédural (Bump 0.44) non exporté",
+   "vernis 0.09 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · Rondins bruns dans les creux": [
+   "couleur procédurale -> précalcul en texture (atlas)",
+   "relief procédural (Bump 0.44) non exporté",
+   "vernis 0.12 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · Rondins moulés bruns": [
+   "couleur procédurale -> précalcul en texture (atlas)",
+   "relief procédural (Bump 0.44) non exporté",
+   "vernis 0.15 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · Saillies gris-brun moulées": [
+   "couleur procédurale -> précalcul en texture (atlas)",
+   "relief procédural (Bump 0.44) non exporté",
+   "vernis 0.08 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · Support hi-fi · placage brun": [
+   "couleur procédurale -> précalcul en texture (atlas)",
+   "relief procédural (Bump 0.44) non exporté",
+   "vernis 0.15 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · Teint pêche plastique": [
+   "vernis 0.22 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · Toits rouges moulés": [
+   "couleur procédurale -> précalcul en texture (atlas)",
+   "relief procédural (Bump 0.44) non exporté",
+   "vernis 0.20 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · Tunique rouge": [
+   "vernis 0.20 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · Veste du civil": [
+   "vernis 0.17 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · Vinyle noir et sillons": [
+   "relief procédural (Bump 0.19) non exporté",
+   "vernis 0.21 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · Vinyle · macaron terre rouge": [
+   "vernis 0.10 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · allee": [
+   "vernis 0.01 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · balcon": [
+   "vernis 0.01 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · blanc": [
+   "couleur procédurale -> précalcul en texture (atlas)",
+   "relief procédural (Bump 0.44) non exporté",
+   "vernis 0.01 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · brique": [
+   "vernis 0.01 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · creme": [
+   "couleur procédurale -> précalcul en texture (atlas)",
+   "relief procédural (Bump 0.44) non exporté",
+   "vernis 0.01 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · encadre": [
+   "vernis 0.01 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · gris": [
+   "couleur procédurale -> précalcul en texture (atlas)",
+   "relief procédural (Bump 0.44) non exporté",
+   "vernis 0.01 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · gris_ardoise": [
+   "vernis 0.01 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · jardin": [
+   "couleur procédurale -> précalcul en texture (atlas)",
+   "relief procédural (Bump 0.44) non exporté",
+   "vernis 0.01 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · noir": [
+   "vernis 0.01 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · pierre": [
+   "vernis 0.01 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · rose": [
+   "couleur procédurale -> précalcul en texture (atlas)",
+   "relief procédural (Bump 0.44) non exporté",
+   "vernis 0.01 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · rouge": [
+   "vernis 0.01 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · sable": [
+   "couleur procédurale -> précalcul en texture (atlas)",
+   "relief procédural (Bump 0.44) non exporté",
+   "vernis 0.01 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · sol": [
+   "couleur procédurale -> précalcul en texture (atlas)",
+   "relief procédural (Bump 0.44) non exporté",
+   "vernis 0.01 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · tour": [
+   "vernis 0.01 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · tronc": [
+   "vernis 0.01 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · tuile_bord": [
+   "vernis 0.01 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · tuile_rouge": [
+   "vernis 0.01 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · vitre": [
+   "vernis 0.01 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · vitre_claire": [
+   "vernis 0.01 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · zinc": [
+   "vernis 0.01 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.4 · Écussons et fanions or jouet": [
+   "vernis 0.17 -> non exporté (finition satinée par la rugosité)"
+  ],
+  "V001.5 · Ciel doux à nuages étirés": [
+   "émission procédurale -> précalcul en image"
+  ],
+  "V001.5 · Couverture Ardoise": [
+   "relief image (force 0.55) -> bumpMap dans la visite"
+  ],
+  "V001.5 · Couverture Brun": [
+   "relief image (force 0.55) -> bumpMap dans la visite"
+  ],
+  "V001.5 · Couverture Terracotta": [
+   "relief image (force 0.55) -> bumpMap dans la visite"
+  ],
+  "V001.5 · Verre des deux Velux · clair avec reflet": [
+   "mélange transparent -> alpha 0.034"
+  ]
+ },
+ "teintes": {
+  "MAT_Bois_Escalier_Contremarches": [
+   0.93,
+   0.98,
+   1.04
+  ],
+  "MAT_Bois_Escalier_Limons": [
+   0.91,
+   0.86,
+   0.8
+  ],
+  "MAT_Bois_Escalier_Marches": [
+   1.16,
+   1.2,
+   1.21
+  ],
+  "MAT_Bois_GardeCorps_Lisses": [
+   0.99,
+   0.96,
+   0.85
+  ],
+  "MAT_Bois_GardeCorps_Montants": [
+   1.2,
+   1.12,
+   0.98
+  ],
+  "MAT_Bois_Lambris_Cloison": [
+   1.08,
+   1.1,
+   1.11
+  ],
+  "MAT_Bois_Placards_Cadres": [
+   1.08,
+   1.04,
+   0.89
+  ],
+  "MAT_Bois_Porte_Cadres": [
+   1.11,
+   1.09,
+   1.05
+  ],
+  "MAT_Bois_Radiateur_Encadrement": [
+   1.14,
+   1.06,
+   0.87
+  ],
+  "MAT_Bois_Rayonnage": [
+   1.26,
+   1.2,
+   1.13
+  ],
+  "MAT_Bois_Velux_Bois": [
+   0.99,
+   0.98,
+   1.06
+  ],
+  "MAT_Radiateur_Traverse_Basse_palier": [
+   1.14,
+   1.06,
+   0.87
+  ],
+  "MAT_Radiateur_Traverse_Basse_piece": [
+   1.14,
+   1.06,
+   0.87
+  ],
+  "V001.2 · Bois cintré du lustre": [
+   0.63,
+   0.51,
+   0.41
+  ]
+ },
+ "reliefs": {
+  "MAT_Bois_Escalier_Contremarches": {
+   "fichier": null,
+   "force": 0.20000000298023224,
+   "source": "texture de couleur"
+  },
+  "MAT_Bois_Escalier_Limons": {
+   "fichier": null,
+   "force": 0.20000000298023224,
+   "source": "texture de couleur"
+  },
+  "MAT_Bois_Escalier_Marches": {
+   "fichier": null,
+   "force": 0.20000000298023224,
+   "source": "texture de couleur"
+  },
+  "MAT_Bois_GardeCorps_Lisses": {
+   "fichier": null,
+   "force": 0.20000000298023224,
+   "source": "texture de couleur"
+  },
+  "MAT_Bois_GardeCorps_Montants": {
+   "fichier": null,
+   "force": 0.20000000298023224,
+   "source": "texture de couleur"
+  },
+  "MAT_Bois_Lambris_Cloison": {
+   "fichier": null,
+   "force": 0.20000000298023224,
+   "source": "texture de couleur"
+  },
+  "MAT_Bois_Lambris_Rampants": {
+   "fichier": null,
+   "force": 0.20000000298023224,
+   "source": "texture de couleur"
+  },
+  "MAT_Bois_Placards_Cadres": {
+   "fichier": null,
+   "force": 0.20000000298023224,
+   "source": "texture de couleur"
+  },
+  "MAT_Bois_Placards_Panneaux": {
+   "fichier": null,
+   "force": 0.20000000298023224,
+   "source": "texture de couleur"
+  },
+  "MAT_Bois_Porte_Cadres": {
+   "fichier": null,
+   "force": 0.20000000298023224,
+   "source": "texture de couleur"
+  },
+  "MAT_Bois_Porte_Panneaux": {
+   "fichier": null,
+   "force": 0.20000000298023224,
+   "source": "texture de couleur"
+  },
+  "MAT_Bois_Poutres": {
+   "fichier": null,
+   "force": 0.20000000298023224,
+   "source": "texture de couleur"
+  },
+  "MAT_Bois_Radiateur_Encadrement": {
+   "fichier": null,
+   "force": 0.20000000298023224,
+   "source": "texture de couleur"
+  },
+  "MAT_Bois_Rayonnage": {
+   "fichier": null,
+   "force": 0.20000000298023224,
+   "source": "texture de couleur"
+  },
+  "MAT_Bois_Velux_Bois": {
+   "fichier": null,
+   "force": 0.20000000298023224,
+   "source": "texture de couleur"
+  },
+  "MAT_Moquette_Unie": {
+   "fichier": "reliefs/Moquette_relief.png",
+   "force": 0.28999999165534973,
+   "source": "Moquette_relief.png"
+  },
+  "MAT_Mur_Oignon": {
+   "fichier": "reliefs/Mur_oignon_relief.png",
+   "force": 0.38999998569488525,
+   "source": "Mur_oignon_relief.png"
+  },
+  "MAT_Radiateur_Grille": {
+   "fichier": "reliefs/Radiateur_grille_relief.png",
+   "force": 0.5,
+   "source": "Radiateur_grille_relief.png"
+  },
+  "MAT_Radiateur_Traverse_Basse_palier": {
+   "fichier": null,
+   "force": 0.20000000298023224,
+   "source": "texture de couleur"
+  },
+  "MAT_Radiateur_Traverse_Basse_piece": {
+   "fichier": null,
+   "force": 0.20000000298023224,
+   "source": "texture de couleur"
+  },
+  "V001.2 · Bois cintré du lustre": {
+   "fichier": null,
+   "force": 0.18000000715255737,
+   "source": "texture de couleur"
+  },
+  "V001.2 · Caissons · bois brun": {
+   "fichier": null,
+   "force": 0.18000000715255737,
+   "source": "texture de couleur"
+  },
+  "V001.2 · Plateau · chêne miel": {
+   "fichier": null,
+   "force": 0.18000000715255737,
+   "source": "texture de couleur"
+  },
+  "V001.5 · Couverture Ardoise": {
+   "fichier": "reliefs/Couverture_Relief.png",
+   "force": 0.550000011920929,
+   "source": "Couverture_Relief.png"
+  },
+  "V001.5 · Couverture Brun": {
+   "fichier": "reliefs/Couverture_Relief.png",
+   "force": 0.550000011920929,
+   "source": "Couverture_Relief.png"
+  },
+  "V001.5 · Couverture Terracotta": {
+   "fichier": "reliefs/Couverture_Relief.png",
+   "force": 0.550000011920929,
+   "source": "Couverture_Relief.png"
+  }
+ },
+ "atlas": [
+  {
+   "fichier": "atlas_interieur.jpg",
+   "taille": 2048,
+   "objets": 15,
+   "materiaux": [
+    "Enduit ivoire légèrement granuleux",
+    "V001.2 · Textile chiné gris taupe",
+    "V001.4 · Fond de cavité en plastique brun",
+    "V001.4 · Hi-fi · tissu acoustique noir",
+    "V001.4 · Passerelles et portes brun miel",
+    "V001.4 · Roche brune moulée",
+    "V001.4 · Rondins bruns dans les creux",
+    "V001.4 · Rondins moulés bruns",
+    "V001.4 · Saillies gris-brun moulées",
+    "V001.4 · Support hi-fi · placage brun",
+    "V001.4 · Toits rouges moulés"
+   ]
+  },
+  {
+   "fichier": "atlas_exterieur.jpg",
+   "taille": 1024,
+   "objets": 4,
+   "materiaux": [
+    "V001.4 · Feuillage gris des jardins",
+    "V001.4 · Feuillage jaune vert",
+    "V001.4 · Feuillage lointain gris-brun",
+    "V001.4 · Feuillage olivâtre",
+    "V001.4 · blanc",
+    "V001.4 · creme",
+    "V001.4 · gris",
+    "V001.4 · jardin",
+    "V001.4 · rose",
+    "V001.4 · sable",
+    "V001.4 · sol"
+   ]
+  }
+ ],
+ "ciel": {
+  "fichier": "ciel.jpg",
+  "taille": 1024,
+  "objets": [
+   "Dôme de ciel"
+  ]
+ },
+ "lightmaps": {
+  "lightmap_interieur": {
+   "fichier": "lightmap_interieur.png",
+   "taille": 4096,
+   "echelle": 0.268813895500453,
+   "percentile_98": 3.53404349961663,
+   "objets": [
+    "01 · Fujitsu Pentium 166",
+    "02 · Moniteur CRT 17 pouces",
+    "03 ESCALIER ET GARDE-CORPS",
+    "03 · Clavier PC AZERTY",
+    "04 RADIATEURS",
+    "05 · Enceintes multimédias",
+    "Bague du réglage",
+    "Bague imprimée du macaron",
+    "Bague métallique du plateau",
+    "Bouton moleté du tuner",
+    "Bureau original · meuble commun",
+    "Cadre de grille noire",
+    "Cadre de grille noire.001",
+    "Caisson blanc de la chaîne",
+    "Capot transparent fumé · enveloppe",
+    "Chaise de bureau · référence actuelle",
+    "Cloison lambrissée et passage",
+    "Coffret blanc arrondi",
+    "Coffret blanc arrondi.001",
+    "Coque de cassette derrière le volet",
+    "Coque de cassette derrière le volet.001",
+    "Cuvette de cassette 1",
+    "Cuvette de cassette 2",
+    "Disque vinyle 33 tours",
+    "Fenêtre noire des fréquences",
+    "Fond optique de grille",
+    "Fond optique de grille.001",
+    "GROTTE_RANCOR",
+    "Désert au couchant · illustration intégrale",
+    "Joint horizontal du bloc",
+    "Joint horizontal du bloc.001",
+    "Logement de platine blanc",
+    "Macaron rouge de la face A",
+    "Membrane sous la trame",
+    "Membrane sous la trame.002",
+    "Moquette unie provisoire",
+    "Nokia · bord interne de l’écran",
+    "Nokia · coque arrière argentée",
+    "Nokia · face avant argentée",
+    "Nokia · interstice de carrosserie",
+    "Nokia · plaque de façade satinée",
+    "Photographie murale · Papillon",
+    "Photographie murale · Portrait du chien",
+    "Pignon pièce",
+    "Pignons et limites basses de coupe",
+    "Placards sous pente et rayonnage",
+    "Planchers et trémie",
+    "Plateau rainuré de la platine",
+    "Porte à trois panneaux",
+    "Rampants lambrissés et pannes",
+    "Nuit sur la grille · illustration intégrale",
+    "Support mural · Papillon",
+    "Support mural · Portrait du chien",
+    "SUPPORT_HIFI",
+    "Surface sous le capot",
+    "Suspension sombre du haut-parleur",
+    "Suspension sombre du haut-parleur.001",
+    "Suspension sombre du haut-parleur.002",
+    "Suspension sombre du haut-parleur.003",
+    "Traverse du volet",
+    "Traverse du volet.001",
+    "Traverse du volet.002",
+    "Traverse du volet.003",
+    "Velux Palier • barre de manœuvre",
+    "Velux Palier • joint de vitrage",
+    "Velux Palier • montant 1",
+    "Velux Palier • montant 2",
+    "Velux Palier • traverse basse",
+    "Velux Palier • traverse haute",
+    "Velux Palier • vitrage",
+    "Velux Pièce principale • barre de manœuvre",
+    "Velux Pièce principale • joint de vitrage",
+    "Velux Pièce principale • montant 1",
+    "Velux Pièce principale • montant 2",
+    "Velux Pièce principale • traverse basse",
+    "Velux Pièce principale • traverse haute",
+    "Velux Pièce principale • vitrage",
+    "Voyant fumé du logement",
+    "Voyant fumé du logement.001",
+    "Étiquette de cassette",
+    "Étiquette de cassette.001"
+   ]
+  },
+  "sommets_interieur": {
+   "attribut": "Lumiere",
+   "echelle": 0.268813895500453,
+   "objets": [
+    "04 · Souris à boule",
+    "06 · Casque-micro",
+    "08 · Cordons du poste",
+    "Aiguille rouge du cadran",
+    "Articulation du bras",
+    "Axe de la cassette",
+    "Axe de la cassette.001",
+    "Axe de la cassette.002",
+    "Axe de la cassette.003",
+    "Axe du plateau",
+    "Bande du tuner",
+    "Bande du tuner.001",
+    "Bande égaliseur",
+    "Bande égaliseur.001",
+    "Bande égaliseur.002",
+    "Bande égaliseur.003",
+    "Bande égaliseur.004",
+    "Bande égaliseur.005",
+    "Bobine visible",
+    "Bobine visible.001",
+    "Bobine visible.002",
+    "Bobine visible.003",
+    "Cache-noyau du haut-parleur",
+    "Cache-noyau du haut-parleur.001",
+    "Cache-noyau du haut-parleur.002",
+    "Cache-noyau du haut-parleur.003",
+    "Charnière du capot",
+    "Charnière du capot.001",
+    "CHATEAU_PLAYMOBIL",
+    "Commande mécanique",
+    "Commande mécanique.001",
+    "Commande mécanique.002",
+    "Commande mécanique.003",
+    "Commande mécanique.004",
+    "Commande mécanique.005",
+    "Commande mécanique.006",
+    "Commande mécanique.007",
+    "Commande mécanique.008",
+    "Commande mécanique.009",
+    "Commande mécanique.010",
+    "Commande mécanique.011",
+    "Contrepoids",
+    "Coque de cellule",
+    "Crête claire du curseur",
+    "Crête claire du curseur.001",
+    "Crête claire du curseur.002",
+    "Crête claire du curseur.003",
+    "Crête claire du curseur.004",
+    "Crête claire du curseur.005",
+    "Fente de ventilation au dos",
+    "Fente de ventilation au dos.001",
+    "Fente de ventilation au dos.002",
+    "Fente de ventilation au dos.003",
+    "Fente de ventilation au dos.004",
+    "Fente de ventilation au dos.005",
+    "Fente de ventilation au dos.006",
+    "Fente de ventilation au dos.007",
+    "Fente de ventilation au dos.008",
+    "Fente de ventilation au dos.009",
+    "FIGURINES_PLAYMOBIL",
+    "Fréquence imprimée",
+    "Fréquence imprimée.001",
+    "Fréquence imprimée.002",
+    "Fréquence imprimée.003",
+    "Fréquence imprimée.004",
+    "Fréquence imprimée.005",
+    "Fréquence imprimée.006",
+    "Fréquence imprimée.007",
+    "Fréquence imprimée.008",
+    "Fréquence imprimée.009",
+    "Fréquence imprimée.010",
+    "Fréquence imprimée.011",
+    "Graduation du tuner",
+    "Graduation du tuner.001",
+    "Graduation du tuner.002",
+    "Graduation du tuner.003",
+    "Graduation du tuner.004",
+    "Graduation du tuner.005",
+    "Graduation du tuner.006",
+    "Graduation du tuner.007",
+    "Graduation du tuner.008",
+    "Graduation du tuner.009",
+    "Graduation du tuner.010",
+    "Graduation du tuner.011",
+    "Graduation du tuner.012",
+    "Graduation du tuner.013",
+    "Graduation du tuner.014",
+    "Graduation du tuner.015",
+    "Graduation du tuner.016",
+    "Graduation du tuner.017",
+    "Graduation du tuner.018",
+    "Graduation du tuner.019",
+    "Graduation du tuner.020",
+    "Graduation du tuner.021",
+    "Graduation du tuner.022",
+    "Graduation du tuner.023",
+    "Graduation du tuner.024",
+    "Graduation du tuner.025",
+    "Graduation du tuner.026",
+    "Graduation du tuner.027",
+    "Graduation du tuner.028",
+    "Graduation du tuner.029",
+    "Graduation du tuner.030",
+    "Graduation du tuner.031",
+    "Graduation du tuner.032",
+    "Graduation du tuner.033",
+    "Graduation du tuner.034",
+    "Graduation du tuner.035",
+    "Graduation du tuner.036",
+    "Graduation du tuner.037",
+    "Graduation du tuner.038",
+    "Graduation du tuner.039",
+    "Graduation du tuner.040",
+    "Graduation du tuner.041",
+    "Graduation du tuner.042",
+    "Graduation du tuner.043",
+    "Graduation du tuner.044",
+    "Graduation du tuner.045",
+    "Graduation du tuner.046",
+    "Graduation du tuner.047",
+    "Graduation du tuner.048",
+    "Graduation du tuner.049",
+    "Graduation du tuner.050",
+    "Graduation du tuner.051",
+    "Graduation du tuner.052",
+    "Graduation du tuner.053",
+    "Graduation du tuner.054",
+    "Graduation du tuner.055",
+    "Graduation du tuner.056",
+    "Graduation du tuner.057",
+    "Graduation du tuner.058",
+    "Graduation du tuner.059",
+    "Gravure de l’égaliseur",
+    "Gravure de l’égaliseur.001",
+    "Gravure de l’égaliseur.002",
+    "Gravure de l’égaliseur.003",
+    "Gravure de l’égaliseur.004",
+    "Gravure de l’égaliseur.005",
+    "Gravure de l’égaliseur.006",
+    "Gravure de l’égaliseur.007",
+    "Gravure de l’égaliseur.008",
+    "Gravure de l’égaliseur.009",
+    "Gravure de l’égaliseur.010",
+    "Gravure de l’égaliseur.011",
+    "Gravure de l’égaliseur.012",
+    "Gravure de l’égaliseur.013",
+    "Gravure de l’égaliseur.014",
+    "Gravure de l’égaliseur.015",
+    "Gravure de l’égaliseur.016",
+    "Gravure de l’égaliseur.017",
+    "Gravure de l’égaliseur.018",
+    "Gravure de l’égaliseur.019",
+    "Gravure de l’égaliseur.020",
+    "Gravure de l’égaliseur.021",
+    "Gravure de l’égaliseur.022",
+    "Gravure de l’égaliseur.023",
+    "Gravure de l’égaliseur.024",
+    "Gravure de l’égaliseur.025",
+    "Gravure de l’égaliseur.026",
+    "Gravure de l’égaliseur.027",
+    "Gravure de l’égaliseur.028",
+    "Gravure de l’égaliseur.029",
+    "Index du réglage",
+    "Interrupteur mécanique",
+    "Jonc fin du capot",
+    "Jonc fin du capot.001",
+    "Lustre à deux globes · palier",
+    "Marquage alimentation",
+    "Marquages imprimés · ink.002",
+    "Marquages imprimés · weak.004",
+    "Membrane sous la trame.001",
+    "Membrane sous la trame.003",
+    "Montant du volet",
+    "Montant du volet.001",
+    "Montant du volet.002",
+    "Montant du volet.003",
+    "Nokia · centre de navigation",
+    "Nokia · dalle LCD olive",
+    "Nokia · ouverture du microphone",
+    "Nokia · ouvertures de l’écouteur",
+    "Nokia · pictogramme de combiné",
+    "Nokia · pictogramme de combiné.001",
+    "Nokia · quadrilatère de navigation",
+    "Nokia · touche #",
+    "Nokia · touche *",
+    "Nokia · touche 0",
+    "Nokia · touche 1",
+    "Nokia · touche 2",
+    "Nokia · touche 3",
+    "Nokia · touche 4",
+    "Nokia · touche 5",
+    "Nokia · touche 6",
+    "Nokia · touche 7",
+    "Nokia · touche 8",
+    "Nokia · touche 9",
+    "Nokia · touche de fonction",
+    "Nokia · touche de fonction.001",
+    "Nokia · touche de fonction.002",
+    "Nokia · touche de fonction.003",
+    "Patin du coffret",
+    "Patin du coffret.001",
+    "Patin du coffret.002",
+    "Patin du coffret.003",
+    "Patin du coffret.004",
+    "Patin du coffret.005",
+    "Patin du coffret.006",
+    "Patin du coffret.007",
+    "Petite molette de volume",
+    "Pied gris intégré au caisson",
+    "Pied gris intégré au caisson.001",
+    "Pied gris intégré au caisson.002",
+    "Pied gris intégré au caisson.003",
+    "Pointe de lecture",
+    "Prise du curseur",
+    "Prise du curseur.001",
+    "Prise du curseur.002",
+    "Prise du curseur.003",
+    "Prise du curseur.004",
+    "Prise du curseur.005",
+    "Prise fine en façade du capot",
+    "Rail égaliseur",
+    "Rail égaliseur.001",
+    "Rail égaliseur.002",
+    "Rail égaliseur.003",
+    "Rail égaliseur.004",
+    "Rail égaliseur.005",
+    "Rancor_StarWars_Tripo_V001_4_1 · 01",
+    "Repose-bras",
+    "Repère de lecture",
+    "Repère de lecture.001",
+    "Socle du bras",
+    "Source sérigraphiée",
+    "Source sérigraphiée.001",
+    "Source sérigraphiée.002",
+    "Spots orientables · pièce",
+    "Symbole de commande",
+    "Symbole de commande.001",
+    "Symbole de commande.002",
+    "Symbole de commande.003",
+    "Symbole de commande.004",
+    "Symbole de commande.005",
+    "Symbole de commande.006",
+    "Symbole de commande.007",
+    "Symbole de commande.008",
+    "Symbole de commande.009",
+    "Symbole de commande.010",
+    "Symbole de commande.011",
+    "Sérigraphie égaliseur",
+    "Touche de source",
+    "Touche de source.001",
+    "Touche de source.002",
+    "Tube coudé du bras",
+    "Unité de fréquence",
+    "Unité de fréquence.001"
+   ]
+  },
+  "lightmap_exterieur": {
+   "fichier": "lightmap_exterieur.png",
+   "taille": 1024,
+   "echelle": 0.9703278982901539,
+   "percentile_98": 0.9790504855874242,
+   "objets": [
+    "EXT · EXTERIEUR_BATIMENTS_INTERMEDIAIRES",
+    "EXT · EXTERIEUR_BATIMENTS_PROCHES",
+    "EXT · EXTERIEUR_GEOMETRIE",
+    "EXT · EXTERIEUR_HORIZON",
+    "EXT · EXTERIEUR_TOITURE_PROCHE",
+    "EXT · EXTERIEUR_VEGETATION"
+   ]
+  }
+ },
+ "repere": "glTF Y-haut : X_three = X_blender, Y_three = Z_blender, Z_three = -Y_blender",
+ "duree_s": 2178.6
+}

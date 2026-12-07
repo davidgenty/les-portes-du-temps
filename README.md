@@ -1,0 +1,122 @@
+# Les Portes du Temps
+
+*Un univers de Daewolf.*
+
+![Écran d'accueil des Portes du Temps](apercu/accueil.jpg)
+
+Deux lieux qui ont compté, recréés en 3D et reliés par de vraies portes :
+**le grenier familial des années 1990–2000** et **l'appartement de Bruxelles** où j'ai vécu.
+On descend l'escalier du grenier… et on arrive dans l'entrée de l'appartement.
+On ouvre la porte de l'appartement… et on se retrouve en haut de l'escalier du grenier.
+
+### ▶ Visiter
+
+Le lien de la visite est indiqué dans la colonne **About** de cette page (rubrique *Website*).
+Rien à installer : un ordinateur, Chrome ou Edge, un clavier et une souris.
+
+Le premier chargement télécharge environ 100 Mo : il faut donc un peu de patience. Une carte graphique,
+même modeste, rend la visite bien plus fluide.
+
+---
+
+## Les deux lieux
+
+**Le grenier — 1990–2000.** Les boiseries, les jouets, le fort, le Rancor, les photographies de mon père au mur.
+Le Pentium 166 s'allume : BIOS, démarrage de Windows 95 reconstitué, bureau, Bloc-notes. La chaîne hi-fi
+fonctionne : cassettes, platine vinyle, égaliseur.
+
+![Le grenier](apercu/grenier_mur.jpg)
+
+**L'appartement de Bruxelles.** Le salon, la cuisine, la terrasse et la vue, la lumière. Un téléviseur dans lequel
+on peut lire ses propres vidéos, et une bande originale : *Là où demeure mon âme*.
+
+![L'appartement de Bruxelles](apercu/bruxelles.jpg)
+
+## Les passages
+
+Un seul lieu est chargé à la fois. En partant, le lieu s'assombrit et le son s'éloigne. Le suivant apparaît
+ensuite en fondu.
+Ce qu'on y avait laissé est retrouvé au retour : le Pentium allumé, le texte du Bloc-notes, la cassette ou la
+vidéo à la même position.
+
+| La porte de l'appartement s'ouvre… | …le passage vers l'autre lieu |
+|---|---|
+| ![La porte s'ouvre](apercu/porte.jpg) | ![Le passage](apercu/passage.jpg) |
+
+## Commandes
+
+| | |
+|---|---|
+| **Z Q S D** ou flèches | se déplacer (**Maj** : plus vite) |
+| **Souris** | regarder autour de soi |
+| **Clic** ou **E** | agir sur ce que vise le point central (chaise, Pentium, chaîne hi-fi, télévision, porte) |
+| **C** · **Espace** | s'accroupir · se hisser sur la pointe des pieds |
+| **M** · **T** | musique · télécommande de la télévision (à Bruxelles) |
+| **Échap** | pause et menu du lieu |
+
+![Le menu d'un lieu](apercu/menu.jpg)
+
+---
+
+## Comment c'est né
+
+Je ne suis ni ingénieur, ni développeur. Juste quelqu'un de nostalgique, qui avait envie de retrouver des lieux,
+une époque, des sensations.
+
+Tout est parti de quelques photos, de beaucoup de souvenirs et de descriptions très précises. J'ai travaillé avec
+une intelligence artificielle (Claude, d'Anthropic) : je décrivais ce que je voulais voir et ressentir, elle
+le construisait, je testais, je corrigeais, je validais. Étape par étape.
+
+**1. Les lieux en 3D.** Chaque lieu a d'abord été modélisé dans Blender, d'après les photos et les souvenirs :
+les volumes, les matières, le mobilier, la lumière.
+
+**2. L'appartement de Bruxelles, visitable.** Une première visite dans le navigateur, puis une série de versions
+(P001 à P002.7) : la lumière précalculée, la vue depuis la terrasse, la bande originale, le téléviseur,
+l'équipement du salon.
+
+**3. Le grenier, visitable.** Même démarche (P001.0 à P001.5.1). Le Pentium 166 a demandé le plus de soin :
+BIOS, démarrage de Windows 95, bureau et Bloc-notes reconstitués. Puis vinrent la chaîne hi-fi et ses cassettes,
+la chaise de bureau qui pivote, et le regard libre une fois assis.
+
+**4. Les Portes du Temps.** Relier les deux lieux sans les dénaturer. Chaque lieu reste tel qu'il a été validé ;
+un « orchestrateur » charge un lieu, le décharge complètement au départ (pour rester léger sur une carte
+graphique de 2017) et garde en mémoire ce qu'on y a laissé.
+
+**La méthode, à chaque étape :**
+
+* un cahier des charges écrit, détaillé : ce que je veux voir, entendre, ressentir ;
+* des versions numérotées, jamais modifiées une fois validées : chaque évolution est une nouvelle version ;
+* une validation personnelle avant d'aller plus loin ;
+* des originaux protégés : des empreintes (SHA-256) vérifient avant et après chaque étape que rien n'a été
+  abîmé ;
+* des captures réelles et des mesures honnêtes, y compris de ce qui ne marche pas encore.
+
+## Version en ligne et version complète
+
+Cette page présente la **version en ligne**. La version complète tourne sur mon PC, avec un petit serveur
+local, et ajoute :
+
+* la vraie navigation Internet dans le Pentium (Internet Explorer y ouvre de vrais sites, YouTube compris) ;
+* la radio de la chaîne hi-fi ;
+* tous mes albums sur la chaîne hi-fi (ici, un seul morceau).
+
+Pour une publication publique, quelques éléments ont aussi été remplacés : les deux affiches de films du grenier
+sont devenues des affiches originales, sans marque, et l'image et les sons de démarrage de Windows 95 ne sont pas
+inclus.
+
+## Technique
+
+HTML, JavaScript et [three.js](https://threejs.org) (r187) pour la 3D dans le navigateur ; maquettes créées dans
+Blender et exportées en glTF. Aucun cadriciel, aucune installation : des fichiers servis tels quels.
+
+## Crédits et droits
+
+* Conception, souvenirs, photographies des lieux, musique : **Daewolf**.
+* Photographies murales du grenier : mon père.
+* Réalisation en collaboration avec **Claude** (Anthropic).
+* three.js © 2010–2026 Three.js Authors, licence MIT (fichier `LICENSE` inclus dans chaque dossier `vendor/three/`).
+* Windows 95 et Internet Explorer sont des marques de Microsoft ; Award BIOS, d'Award Software. Leur
+  reconstitution est un hommage. Aucun fichier d'origine de ces logiciels n'est inclus.
+
+Les lieux, les images et la musique de ce projet sont personnels : **tous droits réservés**. Ils sont partagés
+ici pour être visités, pas pour être réutilisés.

@@ -1,0 +1,15 @@
+{
+  "_lisez_moi": "Liste de lecture de la visite. Pour ajouter une chanson : copier le fichier dans ce dossier (assets/audio), puis ajouter une entrée dans « morceaux ». Les fichiers sont lus tels quels, sans recompression. Une entrée dont le fichier est absent est ignorée.",
+  "morceaux": [
+    {
+      "titre": "Là où demeure mon âme",
+      "artiste": "Daewolf",
+      "fichier": "Là où demeure mon âme.mp3",
+      "langue": "fr"
+    }
+  ],
+  "_exemples_a_venir": [
+    { "titre": "Dove dimora l'anima mia", "artiste": "Daewolf", "fichier": "Dove dimora l'anima mia.mp3", "langue": "it" },
+    { "titre": "(composition instrumentale)", "artiste": "Daewolf", "fichier": "nom_du_fichier.mp3", "langue": "" }
+  ]
+}

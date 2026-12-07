@@ -1,0 +1,46 @@
+{
+ "basilique": {
+  "source": "Terrasse/Vue_basilique_terrasse2.webp",
+  "recadrage": [
+   945,
+   990,
+   1331,
+   1435
+  ],
+  "texture": [
+   1024,
+   1024
+  ],
+  "zone": [
+   126,
+   126,
+   772,
+   890
+  ],
+  "tours_px_source": [
+   995,
+   1140
+  ],
+  "croix_px_source_y": 997
+ },
+ "feuillage": {
+  "source": "Terrasse/Vue_terrasse_1.webp",
+  "zone": [
+   300,
+   1250,
+   1300,
+   1900
+  ]
+ },
+ "ciel": {
+  "source": "Terrasse/Vue_terrasse_1.webp",
+  "zone": [
+   330,
+   0,
+   1536,
+   760
+  ],
+  "couleur_haut": "#dfe5ec",
+  "couleur_bas": "#d4dae0"
+ }
+}

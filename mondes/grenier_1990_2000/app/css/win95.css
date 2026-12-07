@@ -1,0 +1,173 @@
+/* ROOM 1990–2000 · P001.1 — Écran du Pentium 166 : BIOS Award, Windows 95 (simulation), effets cathodiques. */
+
+/* ------------------------------------------------------------------ couche 3D (sous la toile WebGL) */
+#couche-crt { position: fixed; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; visibility: hidden; }
+#couche-crt .crt-camera { position: absolute; left: 0; top: 0; transform-style: preserve-3d; pointer-events: none; }
+#ecran-pentium { position: absolute; left: 0; top: 0; background: #000; overflow: hidden; pointer-events: auto;
+  --curseur: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='19' shape-rendering='crispEdges'%3E%3Cpath d='M0.5 0.5 V16.5 L4.5 12.5 L7.5 18.5 L9.5 17.5 L6.5 11.5 H11.5 Z' fill='%23fff' stroke='%23000'/%3E%3C/svg%3E") 0 0, default;
+  cursor: var(--curseur); user-select: none; -webkit-user-select: none; }
+.ecran-contenu { position: absolute; overflow: hidden; background: #000; }
+.ecran-effets { position: absolute; inset: 0; pointer-events: none; z-index: 100;
+  background:
+    linear-gradient(128deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,0) 34%),
+    repeating-linear-gradient(to bottom, rgba(0,0,0,.13) 0 1px, rgba(0,0,0,0) 1px 3px),
+    radial-gradient(ellipse 78% 72% at 50% 50%, rgba(0,0,0,0) 62%, rgba(0,0,0,.42) 100%); }
+#ecran-pentium.sans-lignes .ecran-effets { background:
+    linear-gradient(128deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,0) 34%),
+    radial-gradient(ellipse 78% 72% at 50% 50%, rgba(0,0,0,0) 62%, rgba(0,0,0,.42) 100%); }
+#ecran-pentium.sans-effets .ecran-effets { display: none; }
+/* mise en chauffe du tube à l'allumage */
+#ecran-pentium.chauffe .ecran-contenu { animation: chauffe 1.3s ease-out; }
+@keyframes chauffe { 0% { filter: brightness(0); transform: scaleY(.02); } 12% { filter: brightness(2.2); transform: scaleY(.04); } 30% { transform: scaleY(1); filter: brightness(.6); } 100% { filter: brightness(1); transform: none; } }
+
+/* ------------------------------------------------------------------ BIOS Award (80 × 25, 640 × 400 étiré en 4:3) */
+.bios { position: absolute; inset: 0; background: #000; }
+.bios-texte { position: absolute; left: 0; top: 0; width: 640px; height: 400px; transform: scale(1.25, 1.5); transform-origin: 0 0;
+  font: 14.4px/16px "Lucida Console", Consolas, "Courier New", monospace; color: #b8b8b8; letter-spacing: -0.65px; padding: 8px 0 0 8px; }
+.bios-lignes > div { white-space: pre; height: 16px; }
+.bios .b { color: #fff; }
+.bios .avec-logo, .bios .decale-logo { padding-left: 18px; position: relative; }
+.bios .avec-logo { margin-top: 10px; }
+.bios-award { position: absolute; left: 1px; top: 0; width: 12px; height: 30px; }
+.bios-energy { position: absolute; right: 10px; top: 14px; width: 150px; }
+.bios-pied { position: absolute; left: 40px; bottom: 18px; }
+.bios-pied > div { white-space: pre; }
+
+/* ------------------------------------------------------------------ écrans de démarrage / arrêt de Windows 95 */
+.w95-splash { position: absolute; inset: 0; background: #2a6fd6; }
+.w95-splash img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.w95-splash-barre { position: absolute; left: 0; right: 0; bottom: 0; height: 9px;
+  background: repeating-linear-gradient(90deg, #0b2f80 0, #2b7bff 120px, #9fd0ff 200px, #2b7bff 280px, #0b2f80 400px);
+  background-size: 400px 9px; animation: defile 1.6s linear infinite; }
+.w95-splash.arret .w95-splash-barre { display: none; }
+@keyframes defile { from { background-position: 0 0; } to { background-position: 400px 0; } }
+.w95-splash-texte { position: absolute; left: 0; right: 0; bottom: 70px; text-align: center; font: bold 25px Arial, sans-serif; color: #fff; text-shadow: 1px 1px 2px #002060; }
+.w95-fin { position: absolute; inset: 0; background: #000; display: flex; align-items: center; justify-content: center; }
+.w95-fin p { font: bold 31px Arial, sans-serif; color: #f0a000; text-align: center; max-width: 620px; line-height: 1.3; }
+
+/* ------------------------------------------------------------------ Windows 95 : bureau */
+.w95 { position: absolute; inset: 0; background: #008080; font: 11px "Microsoft Sans Serif", Tahoma, Arial, sans-serif; color: #000; }
+.w95.occupe, .w95.occupe * { cursor: progress !important; }
+.w95-zone { position: absolute; left: 0; top: 0; right: 0; bottom: 28px; overflow: hidden; }
+.w95 button, .w95 input, .w95 textarea { font: inherit; color: inherit; cursor: var(--curseur); border-radius: 0; }
+.w95-icone { position: absolute; width: 74px; text-align: center; color: #fff; padding: 2px; }
+.w95-icone-img { position: relative; width: 32px; height: 32px; margin: 0 auto 3px; }
+.w95-icone-img .fleche { position: absolute; left: 0; bottom: 0; }
+.w95-icone span { display: inline-block; padding: 1px 2px; line-height: 13px; }
+.w95-icone.sel span { background: #000080; color: #fff; outline: 1px dotted #ffff80; }
+.w95-icone.sel .ico { filter: brightness(.6) sepia(1) hue-rotate(190deg) saturate(4); }
+.w95-icone.dans-fenetre { position: static; color: #000; display: inline-block; vertical-align: top; margin: 4px 2px; }
+
+/* reliefs */
+.w95-bouton, .w95-bt, .w95-fen, .w95-menu, .w95-barre .w95-demarrer, .w95-tache {
+  background: #c0c0c0; border: 1px solid; border-color: #fff #000 #000 #fff; box-shadow: inset -1px -1px #808080, inset 1px 1px #dfdfdf; }
+.w95-bouton { padding: 3px 10px; min-width: 72px; }
+.w95-bouton:active, .w95-bouton.enfonce, .w95-tache.enfonce, .w95-demarrer.enfonce {
+  border-color: #000 #fff #fff #000; box-shadow: inset 1px 1px #808080, inset -1px -1px #dfdfdf; }
+.w95-tache.enfonce { background: repeating-conic-gradient(#c0c0c0 0 25%, #fff 0 50%) 0 0 / 2px 2px; font-weight: bold; }
+
+/* barre des tâches */
+.w95-barre { position: absolute; left: 0; right: 0; bottom: 0; height: 28px; background: #c0c0c0; border-top: 1px solid #dfdfdf; box-shadow: inset 0 1px #fff;
+  display: flex; align-items: center; gap: 3px; padding: 2px; z-index: 5000; }
+.w95-demarrer { height: 22px; display: flex; align-items: center; gap: 3px; padding: 0 5px 0 3px; font-weight: bold; }
+.w95-demarrer b { font-size: 11px; }
+.w95-taches { flex: 1; display: flex; gap: 3px; overflow: hidden; }
+.w95-tache { height: 22px; width: 150px; display: flex; align-items: center; gap: 3px; padding: 0 4px; text-align: left; }
+.w95-tache span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.w95-notif { height: 22px; display: flex; align-items: center; gap: 6px; padding: 0 8px; border: 1px solid; border-color: #808080 #fff #fff #808080; }
+.w95-hp { font-size: 11px; filter: grayscale(1); }
+
+/* menus */
+.w95-menu { position: absolute; z-index: 6000; display: flex; padding: 2px; border-width: 1px; }
+.w95-menu.principal { min-width: 175px; }
+.w95-bandeau { width: 21px; background: linear-gradient(to top, #000080, #1084d0); position: relative; }
+.w95-menu.principal .w95-bandeau { background: #808080; }
+.w95-bandeau span { position: absolute; left: 1px; bottom: 6px; transform: rotate(-90deg); transform-origin: 9px 9px; white-space: nowrap; font: 18px Arial, sans-serif; color: #fff; width: 18px; }
+.w95-bandeau b { color: #c0c0c0; font-weight: 900; margin-right: 1px; }
+.w95-menu-liste { display: flex; flex-direction: column; min-width: 140px; }
+.w95-item { display: flex; align-items: center; gap: 6px; padding: 3px 18px 3px 4px; white-space: nowrap; position: relative; }
+.w95-menu.principal > .w95-menu-liste > .w95-item { height: 32px; padding-left: 6px; }
+.w95-item i { position: absolute; right: 4px; font-style: normal; font-size: 8px; }
+.w95-item.survol { background: #000080; color: #fff; }
+.w95-item.inactif { color: #808080; text-shadow: 1px 1px #fff; }
+.w95-sep { height: 0; border-top: 1px solid #808080; border-bottom: 1px solid #fff; margin: 3px 2px; }
+
+/* fenêtres */
+.w95-fen { position: absolute; display: flex; flex-direction: column; padding: 3px; min-width: 120px; }
+.w95-titre { height: 18px; flex: none; display: flex; align-items: center; gap: 3px; padding: 0 2px; background: #000080; color: #fff; font-weight: bold; }
+.w95-fen.inactive > .w95-titre { background: #808080; color: #c0c0c0; }
+.w95-titre span { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.w95-bt { width: 16px; height: 14px; padding: 0; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: bold; line-height: 1; color: #000; }
+.w95-bt.fermer { margin-left: 2px; }
+.w95-bt.reduire i { width: 6px; height: 2px; background: #000; margin-top: 6px; }
+.w95-bt.agrandir i { width: 9px; height: 8px; border: 1px solid #000; border-top-width: 2px; }
+.w95-barre-menus { display: flex; padding: 2px 0; flex: none; }
+.w95-barre-menus span { padding: 1px 6px; }
+.w95-barre-menus span:hover { box-shadow: inset 1px 1px #fff, inset -1px -1px #808080; }
+.w95-menu.deroulant .w95-item { padding-left: 18px; }
+.w95-corps { flex: 1; min-height: 0; display: flex; flex-direction: column; margin-top: 2px; }
+.w95-vue-icones { flex: 1; background: #fff; border: 1px solid; border-color: #808080 #fff #fff #808080; box-shadow: inset 1px 1px #000; overflow: auto; padding: 4px; }
+.w95-etat { flex: none; height: 18px; margin-top: 2px; padding: 2px 4px; border: 1px solid; border-color: #808080 #fff #fff #808080; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* dialogues */
+.w95-dialogue .w95-corps { padding: 8px; }
+.w95-msg { display: flex; gap: 14px; align-items: flex-start; padding: 6px 6px 10px; }
+.w95-msg p { margin: 0; line-height: 15px; }
+.w95-msg label { display: block; margin: 5px 0; }
+.w95-msg label.inactif { color: #808080; }
+.w95-sym { flex: none; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font: bold 20px "Times New Roman", serif; color: #fff; }
+.w95-sym.info { background: #fff; color: #0000c0; border: 2px solid #0000c0; font-style: italic; }
+.w95-sym.erreur { background: #e00000; font: bold 18px Arial; }
+.w95-sym.question { background: #fff; color: #0000c0; border: 2px solid #0000c0; }
+.w95-sym.alerte { background: #ffff00; color: #000; border-radius: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); padding-top: 8px; }
+.w95-boutons { display: flex; justify-content: center; gap: 6px; padding-top: 4px; }
+.w95-champ { display: flex; align-items: center; gap: 6px; margin: 4px 2px; }
+.w95-champ label { display: flex; align-items: center; gap: 6px; flex: 1; }
+.w95-champ input, .w95-ie-adresse input { flex: 1; height: 20px; padding: 1px 3px; background: #fff; border: 1px solid; border-color: #808080 #fff #fff #808080; box-shadow: inset 1px 1px #000; outline: none; cursor: text; }
+.w95-note { margin: 2px 4px; color: #404040; }
+.w95-liste { flex: 1; overflow: auto; background: #fff; border: 1px solid; border-color: #808080 #fff #fff #808080; padding: 2px; min-height: 60px; }
+.w95-liste div { display: flex; align-items: center; gap: 4px; padding: 1px; }
+.w95-liste i { color: #606060; margin-left: auto; }
+.w95-voile { position: absolute; inset: 0; z-index: 7000; background: repeating-conic-gradient(rgba(0,0,0,.55) 0 25%, rgba(0,0,0,0) 0 50%) 0 0 / 2px 2px; }
+.w95-texte { flex: 1; overflow: auto; background: #ffffe8; padding: 8px 12px; border: 1px solid #808080; line-height: 15px; }
+.w95-texte h3 { margin: 2px 0 8px; font-size: 13px; color: #000080; }
+
+/* Bloc-notes */
+.w95-blocnotes textarea { flex: 1; resize: none; background: #fff; border: 1px solid; border-color: #808080 #fff #fff #808080; box-shadow: inset 1px 1px #000;
+  font: 12px/14px "Lucida Console", "Courier New", monospace; padding: 2px 4px; outline: none; cursor: text; white-space: pre-wrap; }
+
+/* Internet Explorer */
+.w95-ie-outils { display: flex; align-items: stretch; gap: 1px; padding: 2px 2px 3px; border-bottom: 1px solid #808080; box-shadow: 0 1px #fff; flex: none; }
+.w95-ie-bt { background: transparent; border: 1px solid transparent; padding: 1px 4px; display: flex; flex-direction: column; align-items: center; min-width: 50px; font-size: 10px; }
+.w95-ie-bt:hover { border-color: #fff #808080 #808080 #fff; }
+.w95-ie-bt:active { border-color: #808080 #fff #fff #808080; }
+.w95-ie-bt .sym { font: 17px/19px "Segoe UI Symbol", "Segoe UI", sans-serif; color: #004080; }
+.w95-ie-logo { margin-left: auto; width: 40px; display: flex; align-items: center; justify-content: center; background: #000; border: 1px solid; border-color: #808080 #fff #fff #808080; }
+.w95-ie.charge .w95-ie-logo svg { animation: tourne 1.2s linear infinite; }
+@keyframes tourne { to { transform: rotate(360deg); } }
+.w95-ie-adresse { display: flex; align-items: center; gap: 4px; padding: 3px 2px; flex: none; }
+.w95-ie-page { flex: 1; position: relative; background: #fff; border: 1px solid; border-color: #808080 #fff #fff #808080; box-shadow: inset 1px 1px #000; min-height: 0; }
+.w95-ie-page iframe { position: absolute; inset: 1px; width: calc(100% - 2px); height: calc(100% - 2px); border: 0; background: #fff; }
+.w95-ie-toile { position: absolute; inset: 1px; width: calc(100% - 2px); height: calc(100% - 2px); display: block; background: #fff; outline: none; }
+.w95-ie-toile[hidden] { display: none; }
+.w95-ie-bt.inactif { color: #808080; pointer-events: none; }
+.w95-ie-bt.inactif .sym { color: #a0a0a0; text-shadow: 1px 1px #fff; }
+.w95-ie-etat .son { padding: 0 6px; border-left: 1px solid #808080; }
+.w95-ie-refus { position: absolute; inset: 1px; background: #fff; padding: 16px 22px; font: 12px Arial, sans-serif; overflow: auto; }
+.w95-ie-refus h2 { display: flex; align-items: center; gap: 10px; font-size: 16px; color: #000080; margin: 0 0 12px; }
+.w95-ie-refus .petit { color: #606060; font-size: 11px; }
+.w95-ie-etat { display: flex; gap: 8px; }
+.w95-ie-etat .txt { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+.w95-ie-etat .zone { display: flex; align-items: center; gap: 3px; padding-left: 6px; border-left: 1px solid #808080; }
+
+/* P001.3 — vidéo en plein écran sur le CRT : la page couvre tout l'écran de Windows 95 (barre des tâches comprise) */
+.w95-ie-toile.w95-plein-ecran { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 6500; background: #000; }
+
+/* P001.4 — liste déroulante d'une page du vrai navigateur, au style de Windows 95 */
+.w95-liste { position: absolute; z-index: 7000; background: #fff; border: 1px solid #000; overflow-y: auto; font: 12px/18px "MS Sans Serif", Tahoma, Arial, sans-serif; color: #000; box-sizing: border-box; padding: 1px 0; }
+.w95-liste-option { padding: 0 6px; white-space: nowrap; height: 18px; overflow: hidden; text-overflow: ellipsis; cursor: default; }
+.w95-liste-option.en-groupe { padding-left: 16px; }
+.w95-liste-option:hover, .w95-liste-option.choisie:hover { background: #000080; color: #fff; }
+.w95-liste-option.choisie { background: #d4d0c8; }
+.w95-liste-option.inactive { color: #808080; }
+.w95-liste-groupe { padding: 0 6px; font-weight: bold; height: 18px; }
